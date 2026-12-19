@@ -113,29 +113,56 @@ window.TO_OVA_MODULES.push({
       { icon: 'fa-0', frontTitle: 'Cero (0.0) vs. Vacío (-)', frontHint: 'Clic para recordar', backTitle: 'Diferencia clave en promedios', backText: 'El 0.0 sí entra al promedio porque fue una entrega reprobada o vencida. El guion "-" se excluye porque corresponde a semanas futuras aún no evaluadas.' },
       { icon: 'fa-user-shield', frontTitle: 'Ley 1581 / WASM', frontHint: 'Clic para recordar', backTitle: 'Privacidad estudiantil', backText: 'El procesamiento en navegador (Pyodide) evita exponer listados de notas y datos sensibles fuera del equipo institucional.' }
     ],
-    imageGallery: [
-      { src: 'assets/ai-agents/multi-agent-filtering.png', caption: 'Arquitectura multiagente (Lección 08 de Microsoft): equivalente conceptual al reparto de roles Harvester / Evaluator / Notifier / Coordinator en SAT-V.', credit: 'microsoft/ai-agents-for-beginners · 08-multi-agent' },
-      { src: 'assets/ai-agents/human-in-the-loop.png', caption: 'Supervisión humana en alertas de permanencia (Lección 06): los datos orientan, pero Consejería y el docente deciden y acompañan.', credit: 'microsoft/ai-agents-for-beginners · 06-building-trustworthy-agents' }
-    ],
+    imageGallery: [],
+    interactiveDiagram: {
+      title: 'Diagrama interactivo: Flujo Multiagente SAT-V 2026 en Moodle',
+      instructions: 'Toca cada etapa del sistema de alertas tempranas en español y verifica cómo actúa el Veto Aprobatorio.',
+      svgKey: 'diag-m4',
+      hotspots: [
+        { id: 'm4-hs1', x: 14, y: 42, label: '1. Agente Recolector (Cruce izquierdo)', text: 'Toma la sábana oficial de notas como universo absoluto (cruce izquierdo exacto), filtra cuentas de docentes o soporte, incluye 0.0 reales y excluye guiones "-" de semanas futuras.' },
+        { id: 'm4-hs2', x: 38, y: 42, label: '2. Agente Evaluador (Umbrales y Veto)', text: 'Aplica umbral 3.0 en pregrado y 3.5 en posgrado. Si el estudiante aprueba pero supera los días permitidos sin ingresar, activa Alerta Amarilla por Veto Aprobatorio.', check: { question: 'Un estudiante de posgrado tiene promedio 3.2 y 2 días de inactividad. ¿En qué color lo clasifica el SAT-V 2026?', options: ['ROJO, porque el umbral aprobatorio en posgrado es 3.5.', 'VERDE, porque supera el mínimo de 3.0 de pregrado.'], correct: 0, feedbackOk: 'Exacto: el umbral asimétrico exige 3.5 en posgrado, por eso 3.2 activa alerta roja.', feedbackRetry: 'Recuerda el umbral asimétrico: pregrado aprueba desde 3.0 y posgrado desde 3.5.' } },
+        { id: 'm4-hs3', x: 62, y: 42, label: '3. Notificador y Ley 1581', text: 'Genera informes de trazabilidad y protege la privacidad procesando los archivos localmente en el navegador sin enviar datos personales a servidores ajenos.' },
+        { id: 'm4-hs4', x: 86, y: 42, label: '4. Intervención humana por color', text: 'Rojo lo lidera Consejería Académica con derivación según la causal; Amarillo y Verde los acompaña el docente de aula.', check: { question: 'Si un estudiante aprueba con 3.4 en pregrado pero lleva 8 días sin entrar a Moodle (tope 5 d), ¿quién lidera el contacto preventivo?', options: ['El docente de aula mediante seguimiento preventivo (Alerta Amarilla).', 'Ninguno, porque ya está aprobando el curso.'], correct: 0, feedbackOk: 'Muy bien: el Veto Aprobatorio enciende alerta amarilla para que el docente actúe a tiempo.', feedbackRetry: 'Aprobar con inactividad prolongada activa Alerta Amarilla a cargo del docente.' } }
+      ]
+    },
     video: {
-      title: 'Memoria en agentes de IA para acompañamiento estudiantil continuo',
-      youtubeId: 'QrYbHesIxpw',
-      lessonRef: 'microsoft/ai-agents-for-beginners · Lección 13',
-      duration: 'Guion breve 3 min + video oficial',
-      description: 'Cómo la memoria estructurada y los agentes coordinados ayudan a sostener el seguimiento de un estudiante a lo largo de todo el bloque sin perder su historia.',
+      title: 'Cápsula SCORM: Bienestar preventivo y alertas tempranas SAT-V 2026',
+      duration: '3 min interactivos · Voz es-CO',
+      description: 'Recorrido audiovisual en español de Colombia sobre permanencia, Ley 1581 y alertas tempranas, con dos pausas interactivas obligatorias.',
       scriptScenes: [
-        { time: '00:00', title: 'Lo que un chat suelto olvida', narration: 'Si cada semana arrancas desde cero, pierdes el rastro de si un estudiante ya había tenido una alerta en la Unidad 1. La memoria agéntica evita ese vacío.', visualNote: 'Comparativa entre tabla estática e historial longitudinal.' },
-        { time: '01:00', title: 'Del dato a la llamada humana', narration: 'El SAT-V detecta días de inactividad, ceros reales y ráfagas de descarga. Pero quien pregunta "¿cómo estás y en qué te apoyo?" sigue siendo el docente o el consejero.', visualNote: 'Flujo ROJO / AMARILLO / VERDE con actores reales.' },
-        { time: '02:00', title: 'Cuidar los datos', narration: 'Usar memoria nunca significa acumular datos innecesarios ni exponer notas. La Ley 1581 y la ética de cuidado mandan en todo momento.', visualNote: 'Checklist Habeas Data en bienestar virtual.' }
+        { time: '00:00', title: 'Acompañar antes de la despedida', narration: 'Una nota de tres con cuatro puede ocultar una semana entera sin ingresar al aula. El bienestar bajo el Decreto 1330 y el Acuerdo 01 de 2025 es preventivo, nunca solo reactivo.', visualNote: 'Enfoque preventivo y 6 dimensiones de permanencia TO.', image: 'assets/illustrations/m4_bienestar.jpg' },
+        { time: '00:45', title: 'Datos limpios para decisiones justas', narration: 'Al cruzar los registros de Moodle con la sábana oficial mediante cruce izquierdo, eliminamos filas fantasma de docentes, incluimos los ceros reales y excluimos las semanas futuras vacías.', visualNote: 'Cohorte validada de 85 estudiantes sin distorsiones.', image: 'assets/illustrations/m2_calidad.jpg' },
+        { time: '01:30', title: 'Semaforización y Veto Aprobatorio', narration: 'Pregrado aprueba desde tres cero y posgrado desde tres cinco. Si alguien aprueba pero supera el límite de días inactivo, el Veto Aprobatorio enciende alerta amarilla para actuar a tiempo.', visualNote: 'Semáforo Rojo (Consejería), Amarillo (Docente) y Verde.', image: 'assets/illustrations/m4_bienestar.jpg' },
+        { time: '02:15', title: 'Privacidad y calidez humana', narration: 'El aplicativo SAT procesa los archivos en el mismo navegador cumpliendo la Ley 1581 de Habeas Data. Los datos te señalan la ruta; tu mensaje cercano sostiene al estudiante.', visualNote: 'Cuidado de datos sensibles y llamada empática.', image: 'assets/illustrations/hero_docente_to.jpg' }
+      ],
+      checkpoints: [
+        {
+          id: 'm4-cp1',
+          afterScene: 1,
+          question: '¿Cómo trata el Agente Recolector del SAT-V una celda vacía ("-") de una semana futura que aún no se ha evaluado?',
+          options: ['La excluye del promedio para no bajar artificialmente la nota.', 'La convierte en 0.0 automáticamente.', 'La cuenta como 5.0 de bonificación.'],
+          correct: 0,
+          feedbackOk: 'Exacto: solo entran al promedio las actividades ya evaluadas (incluyendo ceros reales 0.0).',
+          feedbackRetry: 'Las semanas futuras vacías ("-") se excluyen para no distorsionar el promedio acumulado.'
+        },
+        {
+          id: 'm4-cp2',
+          afterScene: 3,
+          question: '¿Por qué nunca debes subir una sábana de notas y tamizaje psicosocial a un sitio web gratuito desconocido?',
+          options: ['Porque vulnera la Ley 1581 de protección de datos personales (Habeas Data).', 'Porque los archivos de Excel no abren en internet.', 'Porque solo se pueden graficar cursos presenciales.'],
+          correct: 0,
+          feedbackOk: 'Correcto: la información estudiantil y de salud mental exige entornos seguros o procesamiento local.',
+          feedbackRetry: 'Los datos personales y notas están protegidos por la Ley 1581 (Habeas Data).'
+        }
       ]
     }
   },
   laboratorio: {
     title: 'Laboratorio interactivo: prueba en vivo el motor SAT-V 2026',
-    intro: 'Mueve los controles del simulador para comprobar cómo cambian el semáforo, la regla aplicada y el actor responsable según nivel académico, promedio y slider de inactividad.',
+    intro: 'Mueve los controles del simulador para comprobar cómo cambian el semáforo, la regla aplicada y el actor responsable según nivel académico, promedio y días sin ingreso.',
     aiConnection: [
-      { lesson: '04-tool-use', concept: 'Invocación de reglas exactas', teacherUse: 'Delegar el cálculo de promedios y el Left Join de Moodle a funciones deterministas en Python en lugar de estimarlos con texto.' },
-      { lesson: '13-agent-memory', concept: 'Historial longitudinal', teacherUse: 'Registrar intervenciones previas de Consejería y acuerdos de tutoría para evaluar si la alerta baja o reincide.' }
+      { lesson: 'Lección 04 · Uso de herramientas', concept: 'Invocación de reglas exactas', teacherUse: 'Delegar el cálculo de promedios y el cruce izquierdo de Moodle a funciones exactas en Python en lugar de estimarlos con texto.' },
+      { lesson: 'Lección 13 · Memoria para agentes', concept: 'Historial longitudinal', teacherUse: 'Registrar intervenciones previas de Consejería y acuerdos de tutoría para evaluar si la alerta baja o reincide.' }
     ],
     simulatorId: 'sim-m4'
   },

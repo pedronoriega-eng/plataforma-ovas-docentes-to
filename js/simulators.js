@@ -153,7 +153,7 @@
     el.innerHTML = `
       <div class="sim-box">
         <h4><i class="fas fa-traffic-light"></i> Simulador en Vivo: Motor de Semaforización SAT-V 2026</h4>
-        <p style="font-size:0.88rem;color:var(--to-slate);">Reproduce la lógica exacta de <code>EvaluatorAgent</code> en <em>sat-moodle-service/agents.py</em>: umbral asimétrico (3.0 pregrado / 3.5 posgrado), slider dinámico de inactividad crítica y regla de <strong>Veto Aprobatorio</strong>.</p>
+        <p style="font-size:0.88rem;color:var(--to-slate);">Reproduce la lógica exacta del Agente Evaluador en SAT-V 2026: umbral asimétrico (3.0 pregrado / 3.5 posgrado), control deslizante de inactividad crítica y regla de <strong>Veto Aprobatorio</strong>.</p>
         <div class="sim-controls">
           <div class="sim-field">
             <label>Nivel académico</label>
@@ -171,7 +171,7 @@
             <input type="range" min="0" max="15" step="1" value="7" id="m4-inac">
           </div>
           <div class="sim-field">
-            <label>Inactividad crítica permitida (slider SAT): <span id="m4-vmax">5</span> d</label>
+            <label>Inactividad crítica permitida (control SAT): <span id="m4-vmax">5</span> d</label>
             <input type="range" min="2" max="14" step="1" value="5" id="m4-max">
           </div>
         </div>
@@ -311,22 +311,22 @@
     el.innerHTML = `
       <div class="sim-box">
         <h4><i class="fas fa-robot"></i> Laboratorio: Constructor de Arquitectura de Agente Docente</h4>
-        <p style="font-size:0.88rem;color:var(--to-slate);">Combina los patrones de <code>microsoft/ai-agents-for-beginners</code> para definir un agente que apoye tu asignatura sin reemplazar tu criterio pedagógico.</p>
+        <p style="font-size:0.88rem;color:var(--to-slate);">Combina los patrones del curso de Agentes de IA en español para definir un asistente que apoye tu asignatura sin reemplazar tu criterio pedagógico.</p>
         <div class="sim-controls">
           <div class="sim-field">
             <label>Rol del agente</label>
             <select id="ia-rol">
               <option value="tutor">Tutor socrático de repaso (sin dar respuestas hechas)</option>
-              <option value="rag">Asistente bibliográfico sobre PDFs del syllabus (Agentic RAG)</option>
+              <option value="rag">Asistente bibliográfico sobre PDFs del syllabus (RAG agéntico)</option>
               <option value="sat">Detector de señales de riesgo de deserción (Multiagente SAT)</option>
               <option value="rub">Asistente de retroalimentación formativa alineado a rúbrica</option>
             </select>
           </div>
           <div class="sim-field">
-            <label>Nivel de autonomía humana (Lección 06)</label>
+            <label>Nivel de supervisión humana (Lección 06)</label>
             <select id="ia-hitl">
-              <option value="alto">Supervisión obligatoria (Human-in-the-Loop antes de enviar)</option>
-              <option value="borrador">Solo genera borrador que el docente revisa y firma</option>
+              <option value="alto">Supervisión humana obligatoria antes de enviar cualquier respuesta</option>
+              <option value="borrador">Solo genera borrador que el docente revisa y aprueba</option>
             </select>
           </div>
         </div>

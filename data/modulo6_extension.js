@@ -103,24 +103,51 @@ window.TO_OVA_MODULES.push({
     ],
     flipCards: [
       { icon: 'fa-eye', frontTitle: 'Observabilidad (Lección 10)', frontHint: 'Clic para revisar', backTitle: 'Agentes en producción', backText: 'Cuando un asistente sale hacia estudiantes o empresas, mide latencia, errores, costo y calidad de respuestas en vivo.' },
-      { icon: 'fa-cubes', frontTitle: 'Microsoft Agent Framework (14)', frontHint: 'Clic para revisar', backTitle: 'Arquitectura mantenible', backText: 'Estandariza herramientas, flujos y estado para que un prototipo de aula pueda escalar a un proyecto de extensión sin reescribirlo todo.' },
-      { icon: 'fa-window-maximize', frontTitle: 'Agentes CUA / Browser (15)', frontHint: 'Clic para revisar', backTitle: 'Uso de navegador con cautela', backText: 'Automatizan tareas repetitivas en portales web, pero exigen permisos limitados y supervisión humana ante acciones irreversibles.' },
+      { icon: 'fa-cubes', frontTitle: 'Marco de Agentes (Lección 14)', frontHint: 'Clic para revisar', backTitle: 'Arquitectura mantenible', backText: 'Estandariza herramientas, flujos y estado para que un prototipo de aula pueda escalar a un proyecto de extensión sin reescribirlo todo.' },
+      { icon: 'fa-window-maximize', frontTitle: 'Agentes de navegador (Lección 15)', frontHint: 'Clic para revisar', backTitle: 'Automatización web con cautela', backText: 'Apoyan tareas repetitivas en portales web, pero exigen permisos limitados y aprobación humana antes de acciones irreversibles.' },
       { icon: 'fa-microchip', frontTitle: 'Agentes Locales (Lección 17)', frontHint: 'Clic para revisar', backTitle: 'Soberanía y costo cero', backText: 'Corren modelos ligeros en el equipo local: gran opción para pymes, colegios rurales o datos protegidos por Habeas Data.' }
     ],
-    imageGallery: [
-      { src: 'assets/ai-agents/A2A-Diagram.png', caption: 'Interacción Agent-to-Agent (Lección 11): cómo dialogan sistemas distintos en un ecosistema interinstitucional.', credit: 'microsoft/ai-agents-for-beginners · 11-agentic-protocols' },
-      { src: 'assets/ai-agents/agent-components.png', caption: 'Componentes de un agente desplegable (Lección 14): instrucciones, herramientas, memoria y evaluación antes de transferirlo al sector externo.', credit: 'microsoft/ai-agents-for-beginners · 14-microsoft-agent-framework' }
-    ],
+    imageGallery: [],
+    interactiveDiagram: {
+      title: 'Diagrama interactivo: Los 5 Ejes de Extensión y Despliegue Territorial',
+      instructions: 'Haz clic en los puntos numerados para recorrer la relación con el entorno en Santander y decidir entre agente local o nube.',
+      svgKey: 'diag-m6',
+      hotspots: [
+        { id: 'm6-hs1', x: 13, y: 38, label: 'Eje 1: Solución de problemas', text: 'Articula proyectos sociales, investigación aplicada y prácticas profesionales para atender necesidades concretas del oriente colombiano.' },
+        { id: 'm6-hs2', x: 50, y: 38, label: 'Eje 3: Calidad de vida y Graduados', text: 'Impulsa educación continua, talleres de inserción laboral y trámites de licencias en últimos semestres, además de participación de graduados en órganos de gobierno.' },
+        { id: 'm6-hs3', x: 69, y: 38, label: 'Eje 4: Transformación de productos', text: 'Acompaña a empresas y pymes mediante consultorías, asesorías técnicas y proyectos de cooperación e innovación.', check: { question: 'Si un programa realiza consultoría técnica para mejorar el control de costos de panaderías en Bucaramanga, ¿a qué eje del PEI aporta?', options: ['Transformación de productos (cooperación, innovación y asesoría técnica).', 'Patrimonio cultural exclusivamente.'], correct: 0, feedbackOk: 'Exacto: la página 40 del PEI ubica consultorías y asesorías en Transformación de productos.', feedbackRetry: 'Revisa los cinco ejes del PEI (p. 40): consultorías e innovación productiva corresponden a Transformación de productos.' } },
+        { id: 'm6-hs4', x: 26, y: 78, label: 'Agente local vs. agente en nube', text: 'Cuando una fundación rural tiene baja conectividad o maneja datos sensibles, un agente local (Lección 17) protege la privacidad y opera sin costo mensual de API.', check: { question: 'Para una asociación comunitaria rural sin internet estable y con presupuesto cero, ¿qué despliegue agéntico conviene?', options: ['Agente local ejecutado en su equipo (privacidad y operación sin conexión).', 'Arquitectura masiva en la nube de pago por cada consulta.'], correct: 0, feedbackOk: 'Muy bien: adaptar la tecnología al contexto real es la esencia de la extensión responsable.', feedbackRetry: 'Sin conectividad estable ni presupuesto de nube, el agente local (Lección 17) es la salida pertinente.' } }
+      ]
+    },
     video: {
-      title: 'Agentes de IA en producción: observabilidad y evaluación antes de transferirlos',
-      youtubeId: 'l4TP6IyJxmQ',
-      lessonRef: 'microsoft/ai-agents-for-beginners · Lección 10',
-      duration: 'Guion breve 3 min + video oficial',
-      description: 'No basta con que un prototipo funcione en la demo del salón: revisa qué debes medir antes de entregarlo a una comunidad o empresa.',
+      title: 'Cápsula SCORM: Proyección social en Santander y transferencia tecnológica',
+      duration: '3 min interactivos · Voz es-CO',
+      description: 'Cápsula audiovisual en español de Colombia sobre los 5 ejes de extensión, graduados, metas ASC y despliegue seguro de agentes, con dos pausas interactivas.',
       scriptScenes: [
-        { time: '00:00', title: 'Del salón a la calle', narration: 'Una demo en clase aguanta un fallo; una herramienta en manos de una pyme o de egresados, no. Por eso la extensión responsable exige pruebas previas.', visualNote: 'Comparativa demo vs. producción.' },
-        { time: '01:00', title: 'Medir, no adivinar', narration: 'La Lección 10 enseña observabilidad: registrar qué responde el agente, cuánto tarda, cuánto cuesta y cuándo necesita derivar a una persona real.', visualNote: 'Tablero de métricas de calidad y costo.' },
-        { time: '02:00', title: 'Local o en nube según el territorio', narration: 'Con la Lección 17 puedes entregar agentes locales a organizaciones con poca conectividad o datos sensibles. Extensión es adaptar la tecnología al contexto real.', visualNote: 'Mapa de Santander con conectividad diversa.' }
+        { time: '00:00', title: 'Del salón de clase a la realidad santandereana', narration: 'Con más de veintitrés años en Bucaramanga y el oriente colombiano, nuestra extensión conecta el eje interno con el sector productivo y las comunidades a través de cinco ejes claros.', visualNote: 'Cinco ejes del PEI (p. 40) conectados con Santander.', image: 'assets/illustrations/m6_extension.jpg' },
+        { time: '00:45', title: 'Graduados como puente vivo', narration: 'El vínculo con los graduados no termina en la entrega del título. Incluye talleres previos de inserción laboral, educación continua y su voz activa en comités para mantener vigente el currículo.', visualNote: 'Sección 4.4 del PEI: seguimiento laboral y retorno curricular.', image: 'assets/illustrations/hero_docente_to.jpg' },
+        { time: '01:30', title: 'Medir antes de entregar a la comunidad', narration: 'Un prototipo que funcionó dos veces en clase todavía no está listo para el público. Antes de transferirlo, aplica observabilidad: mide fallos, costos y deja siempre un canal de atención humana.', visualNote: 'Observabilidad y evaluación en producción (Lección 10).', image: 'assets/illustrations/m7_agentes_ia.jpg' },
+        { time: '02:15', title: 'Tecnología local para territorio real', narration: 'Cuando trabajas con veredas, pymes o datos protegidos por la Ley 1581, los agentes locales te permiten transferir soluciones útiles sin depender de pagos mensuales en la nube.', visualNote: 'Agentes locales (Lección 17) al servicio de la región.', image: 'assets/illustrations/m6_extension.jpg' }
+      ],
+      checkpoints: [
+        {
+          id: 'm6-cp1',
+          afterScene: 1,
+          question: 'Según el Gantt del Proyecto Macro Integrador, ¿qué soporte exige la meta de Apropiación Social del Conocimiento (ASC)?',
+          options: ['Al menos 3 socializaciones con actas y mínimo 6 productos de ASC por programa.', 'Una charla informal sin actas ni sistematización.'],
+          correct: 0,
+          feedbackOk: 'Exacto: la trazabilidad con actas, listas y 6 experiencias significativas por programa respalda la meta.',
+          feedbackRetry: 'El Gantt exige evidencias documentadas: ≥3 socializaciones y ≥6 productos de ASC por programa.'
+        },
+        {
+          id: 'm6-cp2',
+          afterScene: 3,
+          question: 'Antes de abrir un asistente digital de orientación a emprendedores en la web pública, ¿qué exige la Lección 10?',
+          options: ['Observabilidad, evaluación de errores, control de costos y canal de escalamiento humano.', 'Publicarlo de inmediato tras dos pruebas rápidas sin registro de fallos.'],
+          correct: 0,
+          feedbackOk: 'Muy bien: en producción siempre se monitorea calidad, costo y derivación a una persona real.',
+          feedbackRetry: 'Sin evaluación ni observabilidad, un agente en producción puede entregar orientaciones erróneas.'
+        }
       ]
     }
   },
@@ -128,11 +155,11 @@ window.TO_OVA_MODULES.push({
     title: 'Laboratorio de proyección social y transferencia tecnológica',
     intro: 'Elige un eje institucional del PEI y el nivel de sensibilidad de datos para definir la mejor ruta de impacto regional y despliegue de agente.',
     aiConnection: [
-      { lesson: '10-ai-agents-production', concept: 'Observabilidad y evaluación', teacherUse: 'Monitorear calidad, errores y costos antes de entregar un agente de asesoría a una pyme o comunidad.' },
-      { lesson: '14-microsoft-agent-framework', concept: 'Componentes modulares', teacherUse: 'Convertir proyectos destacados de clase en soluciones reutilizables de educación continua o consultoría.' },
-      { lesson: '15-browser-use', concept: 'Agentes de navegador (CUA)', teacherUse: 'Apoyar pruebas controladas de accesibilidad y verificación de portales web institucionales.' },
-      { lesson: '16-deploying-scalable-agents', concept: 'Despliegue escalable', teacherUse: 'Atender picos de demanda en ferias de egresados, convocatorias o cursos masivos abiertos.' },
-      { lesson: '17-creating-local-ai-agents', concept: 'Modelos locales', teacherUse: 'Llevar soluciones de IA sin costo de API y con máxima privacidad a organizaciones santandereanas.' }
+      { lesson: 'Lección 10 · Agentes en producción', concept: 'Observabilidad y evaluación', teacherUse: 'Monitorear calidad, errores y costos antes de entregar un agente de asesoría a una pyme o comunidad.' },
+      { lesson: 'Lección 14 · Marco de trabajo de agentes', concept: 'Componentes modulares', teacherUse: 'Convertir proyectos destacados de clase en soluciones reutilizables de educación continua o consultoría.' },
+      { lesson: 'Lección 15 · Agentes de navegador', concept: 'Interacción web controlada', teacherUse: 'Apoyar pruebas controladas de accesibilidad y verificación de portales web institucionales.' },
+      { lesson: 'Lección 16 · Agentes escalables', concept: 'Despliegue en nube', teacherUse: 'Atender picos de demanda en ferias de egresados, convocatorias o cursos masivos abiertos.' },
+      { lesson: 'Lección 17 · Agentes de IA locales', concept: 'Modelos locales', teacherUse: 'Llevar soluciones de IA sin costo de API y con máxima privacidad a organizaciones santandereanas.' }
     ],
     simulatorId: 'sim-m6'
   },

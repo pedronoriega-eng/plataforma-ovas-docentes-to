@@ -110,25 +110,54 @@ window.TO_OVA_MODULES.push({
     flipCards: [
       { icon: 'fa-code-branch', frontTitle: 'Ingresos N1–N6', frontHint: 'Clic para recordar', backTitle: 'Completar grupos existentes', backText: 'N1/N4 entran 4 semanas antes; N2/N5 al abrir semestre; N3/N6 en semana 9. Los ingresos intermedios llenan grupos ya ofertados, no abren nuevos.' },
       { icon: 'fa-sliders-h', frontTitle: 'Ajuste Razonable (PIAR)', frontHint: 'Clic para recordar', backTitle: 'Inclusión en el diseño', backText: 'No baja la exigencia académica: ofrece rutas, formatos y tiempos accesibles para que cada estudiante alcance el mismo Resultado de Aprendizaje.' },
-      { icon: 'fa-tools', frontTitle: 'Patrón Tool Use (Lección 04)', frontHint: 'Clic para recordar', backTitle: 'Agente conectado a herramientas', backText: 'Permite que un asistente consulte una calculadora de créditos, una rúbrica JSON o un banco de lecturas en lugar de calcular "a ojo".' },
+      { icon: 'fa-tools', frontTitle: 'Uso de herramientas (Lección 04)', frontHint: 'Clic para recordar', backTitle: 'Agente conectado a herramientas', backText: 'Permite que un asistente consulte una calculadora de créditos, una rúbrica oficial o un banco de lecturas en lugar de estimar cifras "a ojo".' },
       { icon: 'fa-memory', frontTitle: 'Memoria del agente (Lección 13)', frontHint: 'Clic para recordar', backTitle: 'Seguimiento personalizado', backText: 'Guarda qué temas le costaron más a un estudiante durante la Unidad 1 para ajustar las preguntas de repaso en la Unidad 2.' }
     ],
     imageGallery: [
-      { src: 'assets/infografia_curricular.png', caption: 'Infografía local de alineación curricular y Resultados de Aprendizaje.', credit: 'Documentos TO · Inducción docentes' },
+      { src: 'assets/infografia_curricular.png', caption: 'Infografía institucional de alineación curricular y Resultados de Aprendizaje.', credit: 'Documentos TO · Inducción docentes' },
       { src: 'assets/infografia_experiencias.png', caption: 'Infografía institucional de Experiencias Significativas.', credit: 'Documentos TO · Inducción docentes' },
-      { src: 'assets/ejemplo_experiencia.png', caption: 'Ejemplo visual de sistematización de experiencia significativa en aula.', credit: 'Documentos TO · Inducción docentes' },
-      { src: 'assets/ai-agents/agentic-design-principles.png', caption: 'Principios de diseño agéntico (Lección 03 de Microsoft) aplicados al diseño de actividades.', credit: 'microsoft/ai-agents-for-beginners · 03-agentic-design-patterns' }
+      { src: 'assets/ejemplo_experiencia.png', caption: 'Ejemplo visual de sistematización de experiencia significativa en aula.', credit: 'Documentos TO · Inducción docentes' }
     ],
+    interactiveDiagram: {
+      title: 'Diagrama interactivo: Bloques de 8 Semanas, Créditos y Tutoría IA',
+      instructions: 'Explora los componentes del diseño microcurricular en la Tecnológica del Oriente y valida cada contraste.',
+      svgKey: 'diag-m3',
+      hotspots: [
+        { id: 'm3-hs1', x: 26, y: 36, label: 'Presencial (1 : 2)', text: 'Por cada hora de acompañamiento directo se planean dos horas de trabajo independiente. Al cursarse en 8 semanas, la intensidad semanal se duplica.' },
+        { id: 'm3-hs2', x: 74, y: 36, label: 'Virtual (1 : 3) e ingresos N1–N6', text: 'Relación 1 hora directa por 3 autónomas, encuentro sincrónico semanal de 1 hora y 3 unidades en el LMS. Los ingresos intermedios completan grupos existentes.', check: { question: 'En una materia virtual de 3 créditos (144 h), ¿cuántas horas corresponden a acompañamiento directo y cuántas a trabajo independiente?', options: ['36 horas directas y 108 horas independientes (relación 1:3).', '72 horas directas y 72 horas independientes (relación 1:1).'], correct: 0, feedbackOk: 'Exacto: 144 dividido en 4 partes da 36 horas de acompañamiento y 108 de trabajo autónomo.', feedbackRetry: 'Recuerda la relación virtual 1:3: 1 parte directa (36 h) por 3 partes autónomas (108 h).' } },
+        { id: 'm3-hs3', x: 50, y: 74, label: 'Experiencia Significativa (antes, durante, después)', text: 'Parte de un problema real del entorno, se vincula a una línea de investigación y documenta evidencias tangibles para apropiación social.' },
+        { id: 'm3-hs4', x: 82, y: 74, label: 'Agente tutor con herramientas y memoria', text: 'Delega cálculos exactos a herramientas (Lección 04) y recuerda los tropiezos previos del estudiante (Lección 13) para dar pistas sin entregar la tarea hecha.', check: { question: '¿Qué hace un tutor agéntico bien diseñado cuando un estudiante se atasca en un taller?', options: ['Recuerda dónde falló antes y ofrece una pista guiada sin entregar la respuesta final.', 'Entrega el taller resuelto completo desde el primer mensaje.'], correct: 0, feedbackOk: 'Muy bien: la memoria y el enfoque socrático fortalecen la autorregulación del aprendizaje.', feedbackRetry: 'Entregar el taller hecho bloquea el desarrollo real del Resultado de Aprendizaje.' } }
+      ]
+    },
     video: {
-      title: 'Patrones de diseño agéntico para estructurar actividades y tutorías',
-      youtubeId: 'm9lM8qqoOEA',
-      lessonRef: 'microsoft/ai-agents-for-beginners · Lección 03',
-      duration: 'Guion breve 3 min + video oficial',
-      description: 'Cómo pasar de pedir "hazme un taller" en un chat a diseñar flujos agénticos de planificación, herramientas y memoria alineados a tus RA.',
+      title: 'Cápsula SCORM: Planeación en 8 semanas, RA y agentes tutores en clase',
+      duration: '3 min interactivos · Voz es-CO',
+      description: 'Recorrido audiovisual en español de Colombia con dos pausas interactivas obligatorias sobre créditos, Resultados de Aprendizaje y diseño de tutores con IA.',
       scriptScenes: [
-        { time: '00:00', title: 'El problema de la velocidad', narration: 'En un bloque de ocho semanas no alcanza el tiempo para improvisar guías ni para dar feedback tardío. La planeación microcurricular te devuelve el control.', visualNote: 'Calendario de dos momentos (S1–S8 y S9–S16).' },
-        { time: '01:00', title: 'Planificación + Herramientas', narration: 'Las lecciones 04 y 07 de Microsoft explican cómo dividir una meta grande en subtareas medibles y usar herramientas reales. Así ayudas a que el estudiante desglose su proyecto integrador.', visualNote: 'Diagrama functioncalling-diagram / agentic-design-principles.' },
-        { time: '02:00', title: 'Memoria al servicio del aprendiz', narration: 'Con memoria estructurada (Lección 13), un tutor de apoyo recuerda dudas previas y sugiere recursos de la unidad exacta sin entregar la tarea resuelta.', visualNote: 'Ejemplo de diálogo socrático alineado a rúbrica.' }
+        { time: '00:00', title: 'El ritmo de los bloques de ocho semanas', narration: 'Nuestros semestres de dieciséis semanas se organizan en dos momentos intensivos de ocho. Planear el alistamiento, el cronograma y las tres unidades desde el día uno evita correr al cierre.', visualNote: 'Calendario de dos momentos (S1–S8 y S9–S16) con ingresos N1–N6.', image: 'assets/illustrations/m3_curricular.jpg' },
+        { time: '00:45', title: 'Resultados de Aprendizaje observables', narration: 'Un Resultado de Aprendizaje no describe lo que el profesor explica en diapositivas. Describe lo que el estudiante analiza, evalúa o diseña con evidencia concreta y rúbrica.', visualNote: 'Verbo observable + objeto conceptual + contexto real.', image: 'assets/infografia_curricular.png' },
+        { time: '01:30', title: 'Sistematizar la Experiencia Significativa', narration: 'Cuando tus estudiantes resuelven un problema real y documentas el antes, el durante y el después, esa clase trasciende la anécdota y suma a la investigación formativa.', visualNote: 'Ruta antes → durante → después con evidencias.', image: 'assets/infografia_experiencias.png' },
+        { time: '02:15', title: 'Herramientas, planificación y memoria con IA', narration: 'Un tutor digital útil usa herramientas exactas para no inventar cálculos, desglosa el proyecto en pasos semanales y guarda memoria de las dudas de cada estudiante.', visualNote: 'Agente tutor en español respetando la mediación docente.', image: 'assets/illustrations/m7_agentes_ia.jpg' }
+      ],
+      checkpoints: [
+        {
+          id: 'm3-cp1',
+          afterScene: 1,
+          question: '¿Cuál de estas frases está redactada correctamente como Resultado de Aprendizaje?',
+          options: ['El docente explicará normas de calidad en cuatro sesiones.', 'Evalúa riesgos operativos de una pyme local mediante una matriz verificable.', 'Conocer vagamente la historia de la administración.'],
+          correct: 1,
+          feedbackOk: 'Exacto: se centra en el estudiante, usa verbo observable y define evidencia en contexto real.',
+          feedbackRetry: 'El Resultado de Aprendizaje siempre describe un desempeño verificable del estudiante, no del profesor.'
+        },
+        {
+          id: 'm3-cp2',
+          afterScene: 3,
+          question: '¿Para qué sirve conectar el patrón de Uso de Herramientas en un tutor digital de finanzas o costos?',
+          options: ['Para delegar sumas y fórmulas a código exacto sin que el modelo invente cifras.', 'Para eliminar la rúbrica de evaluación del bloque.', 'Para reemplazar al docente en el encuentro sincrónico semanal.'],
+          correct: 0,
+          feedbackOk: 'Muy bien: las herramientas deterministas evitan errores aritméticos del modelo de lenguaje.',
+          feedbackRetry: 'El Uso de Herramientas conecta el agente con funciones exactas para calcular sin adivinar.'
+        }
       ]
     }
   },
@@ -136,11 +165,11 @@ window.TO_OVA_MODULES.push({
     title: 'Laboratorio curricular: créditos, RA y tutores agénticos',
     intro: 'Usa la calculadora para comprobar la dedicación semanal real de una asignatura de 8 semanas y arma un Resultado de Aprendizaje observable.',
     aiConnection: [
-      { lesson: '02-explore-agentic-frameworks', concept: 'Selección de marcos agénticos', teacherUse: 'Comparar opciones sencillas vs. flujos estructurados antes de elegir una herramienta de clase.' },
-      { lesson: '03-agentic-design-patterns', concept: 'Patrones de diseño', teacherUse: 'Separar instrucciones pedagógicas, criterios de rúbrica y ejemplos reales en una guía docente reutilizable.' },
-      { lesson: '04-tool-use', concept: 'Llamada a funciones/herramientas', teacherUse: 'Conectar un asistente a calculadoras, listas de verificación de RA o glosarios oficiales de la materia.' },
-      { lesson: '07-planning-design', concept: 'Descomposición de metas', teacherUse: 'Guiar al estudiante para dividir un proyecto de 8 semanas en entregables verificables semana a semana.' },
-      { lesson: '13-agent-memory', concept: 'Memoria de corto y largo plazo', teacherUse: 'Rastrear conceptos pendientes por estudiante para personalizar refuerzos formativos.' }
+      { lesson: 'Lección 02 · Marcos de trabajo agénticos', concept: 'Selección de herramientas', teacherUse: 'Comparar opciones sencillas frente a flujos estructurados antes de elegir una herramienta de clase.' },
+      { lesson: 'Lección 03 · Principios de diseño de agentes', concept: 'Patrones de diseño', teacherUse: 'Separar instrucciones pedagógicas, criterios de rúbrica y ejemplos reales en una guía docente reutilizable.' },
+      { lesson: 'Lección 04 · Uso de herramientas', concept: 'Llamada a funciones exactas', teacherUse: 'Conectar un asistente a calculadoras, listas de verificación de RA o glosarios oficiales de la materia.' },
+      { lesson: 'Lección 07 · Diseño de planificación', concept: 'Descomposición de metas', teacherUse: 'Guiar al estudiante para dividir un proyecto de 8 semanas en entregables verificables semana a semana.' },
+      { lesson: 'Lección 13 · Memoria para agentes', concept: 'Memoria de corto y largo plazo', teacherUse: 'Rastrear conceptos pendientes por estudiante para personalizar refuerzos formativos.' }
     ],
     simulatorId: 'sim-m3'
   },

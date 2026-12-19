@@ -112,29 +112,56 @@ window.TO_OVA_MODULES.push({
       { icon: 'fa-users-cog', frontTitle: 'Rol de los Egresados', frontHint: 'Clic para revisar', backTitle: 'Cable a tierra laboral', backText: 'Valida si el perfil de egreso funciona en el mundo real o si el currículo se quedó atrás frente al mercado.' },
       { icon: 'fa-money-check-alt', frontTitle: 'PEP y Presupuesto', frontHint: 'Clic para revisar', backTitle: 'Gestión de recursos', backText: 'Sirve para argumentar técnicamente inversiones (laboratorios, simuladores, bibliografía) indispensables para cumplir los RA prometidos.' }
     ],
-    imageGallery: [
-      { src: 'assets/ai-agents/context-types.png', caption: 'Ingeniería de contexto (Lección 12 de Microsoft): cómo organizar normas, actas y syllabus antes de consultar un agente.', credit: 'microsoft/ai-agents-for-beginners · 12-context-engineering' },
-      { src: 'assets/ai-agents/importance-of-metacognition.png', caption: 'Metacognición en agentes (Lección 09): verificar si una respuesta normativa se apoya en evidencia o en supuestos.', credit: 'microsoft/ai-agents-for-beginners · 09-metacognition' }
-    ],
+    imageGallery: [],
+    interactiveDiagram: {
+      title: 'Diagrama interactivo: Ruta de Aseguramiento de la Calidad (SIAC)',
+      instructions: 'Explora los cuatro eslabones del sistema de calidad en español y valida los contrastes.',
+      svgKey: 'diag-m2',
+      hotspots: [
+        { id: 'm2-hs1', x: 14, y: 55, label: '1. Base legal habilitante', text: 'La Ley 30 de 1992, la Ley 1188 de 2008 y el DUR 1075 de 2015 establecen que ofrecer educación superior requiere registro calificado obligatorio para cada programa y sede.' },
+        { id: 'm2-hs2', x: 38, y: 55, label: '2. Decreto 1330 de 2019', text: 'Coloca los Resultados de Aprendizaje en el centro de la evaluación académica y exige coherencia verificable en el SIAC.', check: { question: '¿Un programa acreditado en alta calidad queda exento de demostrar Resultados de Aprendizaje al renovar su registro?', options: ['No: el Decreto 1330 sigue siendo obligatorio para todo programa.', 'Sí: la acreditación reemplaza las condiciones de registro calificado.'], correct: 0, feedbackOk: 'Correcto: ambas normas concurren; la acreditación no exime el cumplimiento del Decreto 1330.', feedbackRetry: 'Recuerda: la acreditación es un reconocimiento adicional, pero el registro calificado (Decreto 1330) siempre exige Resultados de Aprendizaje.' } },
+        { id: 'm2-hs3', x: 63, y: 55, label: '3. PEP vivo y colegiado', text: 'El PEP se construye con 8 insumos, 10 secciones estructurales y aval colegiado del Comité Curricular, el Consejo Académico, egresados y sector productivo.' },
+        { id: 'm2-hs4', x: 86, y: 55, label: '4. Acuerdo 01 de 2025 CESU', text: 'Evalúa capacidades, logros e impacto social en el territorio. Al apoyarse en IA, exige ingeniería de contexto y chequeo metacognitivo contra la norma real.', check: { question: '¿Qué distingue un informe alineado al Acuerdo 01 de 2025 de uno obsoleto?', options: ['Demostrar impactos reales, logros y capacidades más allá de listar equipos comprados.', 'Listar únicamente el inventario físico de computadores y sillas.'], correct: 0, feedbackOk: 'Exacto: el modelo 2025 valora los insumos, pero el juicio central está en el impacto y los resultados.', feedbackRetry: 'El Acuerdo 01 de 2025 supera la lista de insumos físicos y pide probar impactos en la región.' } }
+      ]
+    },
     video: {
-      title: 'Metacognición e ingeniería de contexto para auditoría de calidad SIAC',
-      youtubeId: 'His9R6gw6Ec',
-      lessonRef: 'microsoft/ai-agents-for-beginners · Lección 09',
-      duration: 'Guion breve 3 min + video oficial',
-      description: 'Descubre cómo aplicar la metacognición agéntica al revisar informes de autoevaluación y matrices de coherencia del PEP.',
+      title: 'Cápsula SCORM: Calidad viva, PEP y auditoría documental con IA',
+      duration: '3 min interactivos · Voz es-CO',
+      description: 'Cápsula narrada en español de Colombia con dos pausas interactivas obligatorias sobre el Decreto 1330, el PEP y el control de contexto en IA.',
       scriptScenes: [
-        { time: '00:00', title: '¿Por qué fallan los resúmenes automáticos?', narration: 'Cuando le pegas un texto sin contexto normativo a un chat común, te devuelve frases bonitas pero inventa requisitos. En calidad educativa eso cuesta observaciones en sala.', visualNote: 'Comparativa entre informe genérico e informe con citas exactas.' },
-        { time: '01:00', title: 'Contexto curado primero', narration: 'La Lección 12 enseña a separar reglas fijas (Decreto 1330, PEI), memoria del programa (actas previas) y datos del periodo. Eso evita mezclar normativas derogadas.', visualNote: 'Diagrama context-types.png.' },
-        { time: '02:00', title: 'Paso de autochequeo', narration: 'Antes de aprobar un capítulo del PEP, aplica metacognición: pide revisar si cada afirmación tiene un soporte real en el repositorio y valida tú el hallazgo.', visualNote: 'Diagrama importance-of-metacognition.png.' }
+        { time: '00:00', title: 'Más allá de la carpeta de papeles', narration: 'Cuando llegan pares evaluadores no preguntan solo cuántos salones hay. Preguntan cómo comprobamos que nuestros estudiantes logran el perfil de egreso y aportan a Santander.', visualNote: 'Contraste entre lista de insumos y evidencias reales de aprendizaje.', image: 'assets/illustrations/m2_calidad.jpg' },
+        { time: '00:45', title: 'Las diez secciones del PEP', narration: 'Cada sección tiene un lugar claro: el contexto histórico relata cómo nació el programa, mientras la fundamentación sustenta sus bases científicas y teóricas. Mezclarlas resta rigor.', visualNote: 'Estructura ordenada del Proyecto Educativo del Programa.', image: 'assets/illustrations/m1_institucional.jpg' },
+        { time: '01:30', title: 'Ingeniería de contexto en calidad', narration: 'Si consultas una IA sin entregarle el Decreto 1330 ni el PEI vigente, inventa artículos con tono convincente. Primero ordenas las fuentes reales; solo después pides revisión.', visualNote: 'Separación limpia de normas vigentes, actas y evidencias.', image: 'assets/illustrations/m7_agentes_ia.jpg' },
+        { time: '02:15', title: 'Autochequeo metacognitivo', narration: 'Antes de aprobar un capítulo de autoevaluación, verifica que cada afirmación tenga soporte en el repositorio. La autorregulación humana siempre cierra el ciclo.', visualNote: 'Verificación de evidencias por Comité Curricular y Consejo Académico.', image: 'assets/illustrations/m2_calidad.jpg' }
+      ],
+      checkpoints: [
+        {
+          id: 'm2-cp1',
+          afterScene: 1,
+          question: 'En un PEP, ¿en qué sección se explica bajo qué teorías científicas se construye la disciplina?',
+          options: ['En Contexto Histórico.', 'En Fundamentación epistemológica y teórica.', 'En la lista de salones físicos.'],
+          correct: 1,
+          feedbackOk: 'Exacto: el Contexto Histórico narra hitos fundacionales; la Fundamentación sustenta el marco teórico.',
+          feedbackRetry: 'No confundas la crónica histórica con la Fundamentación epistemológica del programa.'
+        },
+        {
+          id: 'm2-cp2',
+          afterScene: 3,
+          question: '¿Cómo evitas que un agente de IA invente artículos al revisar un informe de autoevaluación?',
+          options: ['Cargando las normas oficiales vigentes (ingeniería de contexto) y verificando cada cita.', 'Pidiéndole que sea más creativo cuando falte evidencia.', 'Quitando los decretos de referencia para que escriba más rápido.'],
+          correct: 0,
+          feedbackOk: 'Muy bien: contexto curado + autochequeo metacognitivo eliminan las alucinaciones normativas.',
+          feedbackRetry: 'Sin cargar las fuentes oficiales ni contrastar citas, cualquier modelo puede inventar normas.'
+        }
       ]
     }
   },
   laboratorio: {
     title: 'Laboratorio práctico: coherencia PEP e ingeniería de contexto',
-    intro: 'Pon a prueba distintos escenarios frente a visitas de pares y revisa cómo las lecciones 09 y 12 de Microsoft ayudan a auditar documentos SIAC con rigor.',
+    intro: 'Pon a prueba distintos escenarios frente a visitas de pares y revisa cómo la metacognición y la ingeniería de contexto ayudan a auditar documentos SIAC con rigor.',
     aiConnection: [
-      { lesson: '09-metacognition', concept: 'Autoevaluación y reflexión en bucle', teacherUse: 'Detectar afirmaciones sin evidencia probatoria dentro de borradores de autoevaluación antes de enviarlos al Comité de Calidad.' },
-      { lesson: '12-context-engineering', concept: 'Estructuración limpia de contexto', teacherUse: 'Separar Decreto 1330, Acuerdo 01 de 2025, PEI y actas vigentes para evitar respuestas ambiguas o desactualizadas.' }
+      { lesson: 'Lección 09 · Metacognición en agentes', concept: 'Autoevaluación y reflexión en bucle', teacherUse: 'Detectar afirmaciones sin evidencia probatoria dentro de borradores de autoevaluación antes de enviarlos al Comité de Calidad.' },
+      { lesson: 'Lección 12 · Ingeniería de contexto', concept: 'Estructuración limpia de fuentes', teacherUse: 'Separar Decreto 1330, Acuerdo 01 de 2025, PEI y actas vigentes para evitar respuestas ambiguas o desactualizadas.' }
     ],
     simulatorId: 'sim-m2'
   },

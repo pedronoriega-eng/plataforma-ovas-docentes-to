@@ -124,25 +124,55 @@ window.TO_OVA_MODULES.push({
       { src: 'assets/logo_oficial.png', caption: 'Emblema oficial de la Tecnológica del Oriente: la U naranja (educación superior y calidez) y el anillo con esmeralda verde.', credit: 'Archivo oficial local · PEI 1.6.1.1' },
       { src: 'assets/header_institucional.png', caption: 'Membrete oficial con el sello Vigilada Mineducación y la Resolución 2680 del 5 de Agosto de 1998.', credit: 'Identidad institucional TO' }
     ],
+    interactiveDiagram: {
+      title: 'Mapa interactivo: Gobierno Colegiado, Estatuto e IFT-10-00',
+      instructions: 'Haz clic en cada número del diagrama para revisar el sustento normativo y responder los contrastes rápidos.',
+      svgKey: 'diag-m1',
+      hotspots: [
+        { id: 'm1-hs1', x: 50, y: 27, label: 'Asamblea General y Consejo Superior', text: 'La Asamblea General de Corporados es la máxima instancia de vigilancia y control (Resolución 4838 de 2004). El Consejo Superior traza las políticas generales y el Código de Buen Gobierno orienta la rendición de cuentas.' },
+        { id: 'm1-hs2', x: 19, y: 62, label: 'Consejo Académico y comités', text: 'Los profesores tienen representación activa en el Consejo Académico y en comités curriculares, de autoevaluación, permanencia e investigación.', check: { question: '¿Qué exige el Estatuto Docente para postularse como representante profesoral al Consejo Académico?', options: ['Evaluación docente "Alto grado" y cero sanciones disciplinarias.', 'Tener únicamente contrato ocasional por horas cátedra.'], correct: 0, feedbackOk: 'Exacto: el Parágrafo 1 del Estatuto exige valoración de alto grado y no registrar sanciones.', feedbackRetry: 'Recuerda el Parágrafo 1 del Estatuto Docente: pide evaluación en alto grado y cero sanciones.' } },
+        { id: 'm1-hs3', x: 50, y: 62, label: 'Evaluación 360° y Escalafón', text: 'La evaluación combina autoevaluación, coevaluación del líder de área y heteroevaluación estudiantil. En vinculación, la rúbrica pondera 25 % formación, 25 % experiencia, 20 % pedagogía, 15 % tecnología y 15 % investigación.' },
+        { id: 'm1-hs4', x: 81, y: 62, label: 'Sistema IFT-10-00 y supervisión humana', text: 'El encuadre pedagógico y las notas oportunas son deberes expresos. Si un estudiante no presenta habilitación se marca "N", siempre bajo criterio humano.', check: { question: 'Si vence la fecha límite del corte en IFT-10-00, ¿qué ocurre con los campos de notas?', options: ['Se bloquean automáticamente y requieren trámite institucional.', 'Se mantienen abiertos hasta el final del año calendario.'], correct: 0, feedbackOk: 'Correcto: IFT-10-00 bloquea los campos al cumplirse la fecha límite de cada corte.', feedbackRetry: 'Según IFT-10-00 sección 8.2.1, los campos del corte se bloquean apenas vence el plazo.' } }
+      ]
+    },
     video: {
-      title: 'Introducción a los agentes de IA y límites de confianza en instituciones',
-      youtubeId: '3zgm60bXmQk',
-      lessonRef: 'microsoft/ai-agents-for-beginners · Lección 01',
-      duration: 'Guion breve 3 min + video oficial',
-      description: 'Mientras ves el video oficial de Microsoft sobre qué es un agente de IA, revisa cómo aterrizarlo sin saltarte el Estatuto Docente ni el Código de Buen Gobierno.',
+      title: 'Cápsula SCORM: Identidad institucional, Estatuto Docente y límites de la IA',
+      duration: '3 min interactivos · Voz es-CO',
+      description: 'Recorre las cuatro escenas narradas en español de Colombia. La cápsula se pausará en dos momentos para contrastar tu criterio antes de continuar.',
       scriptScenes: [
-        { time: '00:00', title: 'Del papel al aula', narration: 'El PEI y el Estatuto Docente no están guardados para las visitas externas. Te respaldan cuando acuerdas reglas claras con tu grupo y registras notas en IFT-10-00.', visualNote: 'Encuadre pedagógico y syllabus firmado en Campus Virtual.' },
-        { time: '01:00', title: '¿Qué suma un agente de IA?', narration: 'Un agente puede organizar dudas frecuentes sobre fechas de corte, reglamentos o entregas del syllabus. Nunca decide calificaciones finales ni sustituye la voz del docente en un conflicto.', visualNote: 'Diagrama what-are-ai-agents con filtro de supervisión humana.' },
-        { time: '02:00', title: 'Gobernanza y transparencia', narration: 'Si usas un asistente digital en tu clase, dile abiertamente a tus estudiantes qué hace y qué revisas tú personalmente. Eso es Respeto Activo y ética profesional.', visualNote: 'Checklist rápido de transparencia docente.' }
+        { time: '00:00', title: 'Del reglamento al salón de clase', narration: 'El PEI y el Estatuto Docente no están guardados para las visitas externas. Te respaldan cuando haces el encuadre pedagógico, proteges tu propiedad intelectual y registras notas en IFT-10-00.', visualNote: 'Encuadre pedagógico y syllabus socializado desde la primera sesión.', image: 'assets/illustrations/m1_institucional.jpg' },
+        { time: '00:45', title: 'Valores de Adela Cortina en acción', narration: 'Responsabilidad, Igualdad y Respeto Activo cobran vida cuando escuchas una excusa verificable de un estudiante que trabaja turnos nocturnos, sin perder rigor académico.', visualNote: 'Equidad real y acompañamiento humano en la Tecnológica del Oriente.', image: 'assets/illustrations/hero_docente_to.jpg' },
+        { time: '01:30', title: '¿Qué puede apoyar un agente de IA?', narration: 'Un agente de inteligencia artificial puede resolver dudas frecuentes sobre horarios de tutoría, fechas de corte y lectura del syllabus. Así te libera tiempo para lo humano.', visualNote: 'Asistente de apoyo logístico bajo reglas claras del curso.', image: 'assets/illustrations/m7_agentes_ia.jpg' },
+        { time: '02:15', title: 'Supervisión humana obligatoria', narration: 'Ningún asistente digital puede registrar una calificación definitiva ni marcar "N" en habilitaciones por su cuenta. La decisión académica y ética siempre es del docente.', visualNote: 'Control humano obligatorio en decisiones que afectan derechos.', image: 'assets/illustrations/m1_institucional.jpg' }
+      ],
+      checkpoints: [
+        {
+          id: 'm1-cp1',
+          afterScene: 1,
+          question: 'Según el Estatuto Docente (Art. 2), ¿qué debes dejar evidenciado al iniciar cualquier asignatura?',
+          options: ['La socialización del syllabus mediante el encuadre pedagógico.', 'Solo un saludo verbal sin registro en el aula virtual.', 'El cambio unilateral de los porcentajes en la última semana.'],
+          correct: 0,
+          feedbackOk: 'Muy bien: el encuadre pedagógico da reglas claras y respaldo para estudiantes y docentes.',
+          feedbackRetry: 'Revisa el literal f del Art. 2: debes socializar el syllabus y dejar evidencia del encuadre.'
+        },
+        {
+          id: 'm1-cp2',
+          afterScene: 3,
+          question: '¿Cuál límite ético aplica al usar un agente de IA junto al sistema académico IFT-10-00?',
+          options: ['Permitir que cierre cortes de notas sin revisión docente.', 'Mantener supervisión humana directa antes de cualquier registro académico vinculante.', 'Usarlo únicamente para eliminar correos de estudiantes.'],
+          correct: 1,
+          feedbackOk: 'Exacto: la supervisión humana protege los derechos estudiantiles y tu responsabilidad docente.',
+          feedbackRetry: 'Las decisiones que afectan notas o inasistencias nunca se delegan en automático.'
+        }
       ]
     }
   },
   laboratorio: {
-    title: 'Laboratorio práctico y gobernanza de agentes de IA',
+    title: 'Laboratorio práctico y gobernanza responsable de agentes de IA',
     intro: 'Antes de llevar IA a la gestión académica, conviene ubicarla dentro del Estatuto Docente y la rúbrica de vinculación. Experimenta con la calculadora oficial abajo.',
     aiConnection: [
-      { lesson: '01-intro-to-ai-agents', concept: 'Agente vs. automatización simple', teacherUse: 'Responder preguntas frecuentes sobre calendario, cortes del servidor IFT-10-00 y encuadre pedagógico sin inventar fechas.' },
-      { lesson: '06-building-trustworthy-agents', concept: 'Supervisión humana (Human-in-the-Loop)', teacherUse: 'Mantener bajo firma docente cualquier decisión disciplinaria, de habilitación ("N") o de evaluación 360°.' }
+      { lesson: 'Lección 01 · Introducción a agentes de IA', concept: 'Agente vs. automatización simple', teacherUse: 'Responder preguntas frecuentes sobre calendario, cortes del servidor IFT-10-00 y encuadre pedagógico sin inventar fechas.' },
+      { lesson: 'Lección 06 · Agentes de IA confiables', concept: 'Supervisión humana directa', teacherUse: 'Mantener bajo revisión docente cualquier decisión disciplinaria, de habilitación ("N") o de evaluación 360°.' }
     ],
     simulatorId: 'sim-m1'
   },

@@ -10,6 +10,7 @@
   let currentView = 'dashboard';
   let speechSynth = window.speechSynthesis || null;
   let activeModId = null;
+  let stopActiveScormVideo = null;
 
   function escapeHtml(str) {
     return String(str || '')
@@ -45,6 +46,10 @@
   }
 
   function stopSpeech() {
+    if (typeof stopActiveScormVideo === 'function') {
+      stopActiveScormVideo();
+      stopActiveScormVideo = null;
+    }
     if (speechSynth && speechSynth.speaking) {
       speechSynth.cancel();
     }
@@ -225,7 +230,7 @@
         <div>
           <div class="dash-hero-kicker"><i class="fas fa-star"></i> Aprender a convertirse · Ruta Docente</div>
           <h1>Hola, ${escapeHtml(sess.teacherName)}</h1>
-          <p>Este recorrido reúne los documentos oficiales de la Tecnológica del Oriente y el curso <em>AI Agents for Beginners</em> de Microsoft. El reconocimiento es exclusivo mediante medallas e insignias digitales temáticas por cada módulo aprobado.</p>
+          <p>Este recorrido reúne los documentos oficiales de la Tecnológica del Oriente y las 18 lecciones de Agentes de IA adaptadas al español de Colombia, con cápsulas audiovisuales e imágenes interactivas tipo SCORM. El reconocimiento es exclusivo mediante medallas e insignias digitales temáticas por cada módulo aprobado.</p>
           <div class="dash-stats" style="margin-top:18px;">
             <div class="stat-tile"><div class="num">${earnedCount}/${totalBadges}</div><div class="lbl">Medallas ganadas</div></div>
             <div class="stat-tile"><div class="num">${mods.length}</div><div class="lbl">Rutas OVA activas</div></div>
@@ -349,12 +354,18 @@
     const flipCards = (mod.multimedia && mod.multimedia.flipCards) || [];
     const timeline = (mod.multimedia && mod.multimedia.timeline) || [];
 
+    const scormSum = window.TO_SCORM ? window.TO_SCORM.getModuleScormSummary(mod) : { totalCP: 0, passedCP: 0, totalHS: 0, visitedHS: 0 };
+
     wrap.innerHTML = `
       <header class="ova-banner">
         <div>
           <div class="ova-kicker">${escapeHtml(mod.code)} · ${escapeHtml(mod.duration || '45 min')}</div>
           <h1>${escapeHtml(mod.title)}</h1>
           <p>${escapeHtml(mod.heroSubtitle)}</p>
+          <div class="scorm-banner-strip" id="scormBannerStrip_${mod.id}">
+            <span><i class="fas fa-film"></i> Cápsula SCORM: <strong>${scormSum.passedCP}/${scormSum.totalCP}</strong> pausas superadas</span>
+            <span><i class="fas fa-hand-pointer"></i> Diagrama interactivo: <strong>${scormSum.visitedHS}/${scormSum.totalHS}</strong> puntos</span>
+          </div>
         </div>
         <div class="ova-badge-mini">
           <div class="mini-svg" style="${hasBadge ? '' : 'filter:grayscale(1);opacity:0.5;'}">${badge ? window.TO_BADGES.getBadgeSvg(badge.id) : ''}</div>
@@ -438,7 +449,10 @@
 
       <!-- TAB 2: MAPA INTERACTIVO Y MULTIMEDIA -->
       <section class="ova-panel" data-panel="2">
-        <h2>Mapa visual, tarjetas interactivas y cápsula multimedia</h2>
+        <h2>Cápsula audiovisual interactiva SCORM y diagrama en español</h2>
+        <div id="scormVideoContainer_${mod.id}"></div>
+        <div id="scormDiagramContainer_${mod.id}"></div>
+
         ${timeline.length ? `
           <h3>${escapeHtml(mod.multimedia.timelineTitle || 'Recorrido paso a paso')}</h3>
           <div class="ova-timeline">
@@ -477,7 +491,7 @@
         ` : ''}
 
         ${gallery.length ? `
-          <h3>Galería visual y diagramas de referencia</h3>
+          <h3>Infografías institucionales (clic para ampliar)</h3>
           <div class="gallery-grid">
             ${gallery.map(g => `
               <figure class="gallery-fig">
@@ -487,39 +501,6 @@
             `).join('')}
           </div>
         ` : ''}
-
-        ${vid ? `
-          <div class="media-box">
-            <div class="media-head">
-              <div>
-                <h4><i class="fas fa-video" style="color:var(--to-orange);margin-right:8px;"></i>${escapeHtml(vid.title)}</h4>
-                <div style="font-size:0.78rem;color:rgba(255,255,255,0.68);">Referencia oficial: ${escapeHtml(vid.lessonRef || '')} · ${escapeHtml(vid.duration || '')}</div>
-              </div>
-              ${vid.youtubeId ? `<a href="https://youtu.be/${encodeURIComponent(vid.youtubeId)}" target="_blank" rel="noopener" class="btn-media secondary" style="text-decoration:none;"><i class="fab fa-youtube"></i> Abrir en YouTube</a>` : ''}
-            </div>
-            <div class="media-grid">
-              <div class="media-video-wrap">
-                ${vid.youtubeId
-                  ? `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(vid.youtubeId)}" title="${escapeHtml(vid.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
-                  : `<div style="padding:30px;color:#DDD;">Guion interactivo offline disponible en el panel derecho.</div>`}
-              </div>
-              <div class="media-script-pane">
-                <div style="font-size:0.8rem;color:rgba(255,255,255,0.8);">${escapeHtml(vid.description || '')}</div>
-                <div class="script-controls">
-                  <button class="btn-media" id="btnNarrate_${mod.id}"><i class="fas fa-volume-up"></i> Escuchar guion offline</button>
-                  <button class="btn-media secondary" id="btnStopNarrate_${mod.id}"><i class="fas fa-stop"></i> Detener</button>
-                </div>
-                ${(vid.scriptScenes || []).map((sc, i) => `
-                  <div class="scene-card ${i === 0 ? 'active' : ''}" data-scene-idx="${i}">
-                    <div class="sc-time">${escapeHtml(sc.time)} · ${escapeHtml(sc.title)}</div>
-                    <p>${escapeHtml(sc.narration)}</p>
-                    <div style="font-size:0.72rem;color:rgba(255,255,255,0.55);margin-top:4px;">En pantalla: ${escapeHtml(sc.visualNote)}</div>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          </div>
-        ` : ''}
       </section>
 
       <!-- TAB 3: LABORATORIO Y AGENTES IA -->
@@ -527,10 +508,10 @@
         <h2>${escapeHtml(mod.laboratorio.title)}</h2>
         <p style="font-size:0.95rem;color:var(--to-slate);margin-bottom:14px;">${escapeHtml(mod.laboratorio.intro)}</p>
         ${(mod.laboratorio.aiConnection && mod.laboratorio.aiConnection.length) ? `
-          <h3>Puente con <em>microsoft/ai-agents-for-beginners</em></h3>
+          <h3>Puente con Agentes de IA para Principiantes (en español de Colombia)</h3>
           <table class="ai-table">
             <thead>
-              <tr><th>Lección Microsoft</th><th>Concepto agéntico</th><th>Aplicación concreta en la Tecnológica del Oriente</th></tr>
+              <tr><th>Lección en español</th><th>Concepto agéntico</th><th>Aplicación concreta en la Tecnológica del Oriente</th></tr>
             </thead>
             <tbody>
               ${mod.laboratorio.aiConnection.map(row => `
@@ -584,29 +565,19 @@
       img.addEventListener('click', () => openLightbox(img.src, img.alt));
     });
 
-    // Narrate storyboard script offline via Web Speech API
-    const btnNarrate = document.getElementById(`btnNarrate_${mod.id}`);
-    const btnStop = document.getElementById(`btnStopNarrate_${mod.id}`);
-    if (btnNarrate && vid && vid.scriptScenes) {
-      btnNarrate.addEventListener('click', () => {
-        if (!speechSynth) {
-          alert('Tu navegador no incluye síntesis de voz; puedes leer el guion escena por escena aquí mismo.');
-          return;
-        }
-        stopSpeech();
-        const text = vid.scriptScenes.map(s => `${s.title}. ${s.narration}`).join(' ');
-        const utt = new SpeechSynthesisUtterance(text);
-        utt.lang = 'es-CO';
-        utt.rate = 0.98;
-        speechSynth.speak(utt);
-      });
-      btnStop.addEventListener('click', stopSpeech);
-      wrap.querySelectorAll('.scene-card').forEach(sc => {
-        sc.addEventListener('click', () => {
-          wrap.querySelectorAll('.scene-card').forEach(x => x.classList.remove('active'));
-          sc.classList.add('active');
-        });
-      });
+    // SCORM Interactive Video & Spanish Hotspot Diagram
+    if (window.TO_SCORM) {
+      window.TO_SCORM.refreshBanner = (m) => {
+        const strip = document.getElementById(`scormBannerStrip_${m.id}`);
+        if (!strip) return;
+        const s = window.TO_SCORM.getModuleScormSummary(m);
+        strip.innerHTML = `
+          <span><i class="fas fa-film"></i> Cápsula SCORM: <strong>${s.passedCP}/${s.totalCP}</strong> pausas superadas</span>
+          <span><i class="fas fa-hand-pointer"></i> Diagrama interactivo: <strong>${s.visitedHS}/${s.totalHS}</strong> puntos</span>
+        `;
+      };
+      stopActiveScormVideo = window.TO_SCORM.renderInteractiveVideo(mod, document.getElementById(`scormVideoContainer_${mod.id}`));
+      window.TO_SCORM.renderInteractiveDiagram(mod, document.getElementById(`scormDiagramContainer_${mod.id}`));
     }
 
     // Simulator

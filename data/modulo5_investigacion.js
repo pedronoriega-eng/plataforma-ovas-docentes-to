@@ -107,25 +107,52 @@ window.TO_OVA_MODULES.push({
       { step: '04', title: 'Evaluación ética y Repositorio Final', subtitle: 'Comité de Ética y Editorial + Bloqueo', detail: 'Una vez aprobado por Coordinación, el registro queda inalterable para respaldar procesos de calidad y medición ante Minciencias.' }
     ],
     flipCards: [
-      { icon: 'fa-book-atlas', frontTitle: 'Agentic RAG (Lección 05)', frontHint: 'Clic para revisar', backTitle: 'Citar solo lo que existe', backText: 'El agente busca, recupera fragmentos reales, verifica si alcanzan para responder y vuelve a consultar antes de redactar. Reduce alucinaciones bibliográficas.' },
+      { icon: 'fa-book-atlas', frontTitle: 'Búsqueda verificada (RAG agéntico · L05)', frontHint: 'Clic para revisar', backTitle: 'Citar solo lo que existe', backText: 'El agente busca, recupera fragmentos reales, verifica si alcanzan para responder y vuelve a consultar antes de redactar. Reduce alucinaciones bibliográficas.' },
       { icon: 'fa-network-wired', frontTitle: 'MCP y A2A (Lección 11)', frontHint: 'Clic para revisar', backTitle: 'Protocolos abiertos', backText: 'MCP conecta agentes con herramientas/repositorios de forma estándar; A2A permite que un agente bibliográfico colabore con otro verificador de formato.' },
       { icon: 'fa-people-group', frontTitle: 'Patrón Multiagente (Lección 08)', frontHint: 'Clic para revisar', backTitle: 'Dividir para auditar mejor', backText: 'Un agente resume fuentes, otro verifica que cada afirmación tenga soporte y otro revisa APA 7.ª; el investigador siempre conserva la autoría y decisión final.' },
       { icon: 'fa-fingerprint', frontTitle: 'Seguridad y recibos (Lección 18)', frontHint: 'Clic para revisar', backTitle: 'Trazabilidad criptográfica', backText: 'Dejar recibos verificables de qué hizo un agente y qué fuentes leyó fortalece la transparencia en investigación y evita manipulaciones.' }
     ],
-    imageGallery: [
-      { src: 'assets/ai-agents/agentic-rag-core-loop.png', caption: 'Bucle central de Agentic RAG (Lección 05 de Microsoft): recuperar, evaluar suficiencia y volver a buscar antes de afirmar.', credit: 'microsoft/ai-agents-for-beginners · 05-agentic-rag' },
-      { src: 'assets/ai-agents/human-in-the-loop.png', caption: 'Supervisión humana en la cadena científica (Lección 06): autoría y responsabilidad ética del investigador.', credit: 'microsoft/ai-agents-for-beginners · 06-building-trustworthy-agents' }
-    ],
+    imageGallery: [],
+    interactiveDiagram: {
+      title: 'Diagrama interactivo: COLLEGIUM, Portal CTO y RAG Agéntico en Español',
+      instructions: 'Explora los componentes de la ruta investigativa e innovadora en la Tecnológica del Oriente.',
+      svgKey: 'diag-m5',
+      hotspots: [
+        { id: 'm5-hs1', x: 18, y: 38, label: '1. Tres líneas institucionales', text: 'Todo proyecto de aula, semillero o experiencia significativa se cruza con: Gestión Social y Sostenibilidad; Productividad e Innovación; o Educación e Inclusión Social.' },
+        { id: 'm5-hs2', x: 50, y: 38, label: '2. Bucle de RAG agéntico (Lección 05)', text: 'Recupera fragmentos de PDFs y DOIs verificables, evalúa si la evidencia alcanza y evita inventar citas antes de formatear en APA 7.ª edición.', check: { question: '¿Qué diferencia un flujo de RAG agéntico de un chat convencional al construir un estado del arte?', options: ['Consulta fuentes reales, evalúa si la evidencia es suficiente y solo sintetiza con citas comprobables.', 'Inventa títulos de artículos que suenan parecidos a autores conocidos.'], correct: 0, feedbackOk: 'Exacto: el bucle reflexivo de búsqueda y verificación frena las referencias falsas.', feedbackRetry: 'El objetivo del RAG agéntico es anclar cada afirmación en evidencia verificable.' } },
+        { id: 'm5-hs3', x: 82, y: 38, label: '3. Portal CTO e integridad (RLS)', text: 'Radicados EXP- e INN-, autoguardado cada 15 segundos en borrador, filtro mínimo 80 %, anexos hasta 5 MB y bloqueo inalterable al pasar a "aprobado".' },
+        { id: 'm5-hs4', x: 50, y: 76, label: '4. Filtro de innovación (Oslo / Minciencias)', text: 'Solo clasifica como innovación una mejora sustancial verificable. Cambios estéticos o actualizar versiones de formatos quedan excluidos.', check: { question: '¿Actualizar la versión y colores de un formato de asistencia cuenta como innovación de proceso?', options: ['No: cambios estéticos y versiones de documentos internos están excluidos.', 'Sí: todo ajuste visual en un formato institucional es innovación.'], correct: 0, feedbackOk: 'Correcto: la Guía Orientadora descarta expresamente cambios estéticos y versiones documentales rutinarias.', feedbackRetry: 'Según el Manual de Oslo y la Guía TO, cambios estéticos o actualizaciones de formatos no son innovación.' } }
+      ]
+    },
     video: {
-      title: 'Agentic RAG: revisión de literatura verificable sin inventar referencias',
-      youtubeId: 'WcjAARvdL7I',
-      lessonRef: 'microsoft/ai-agents-for-beginners · Lección 05',
-      duration: 'Guion breve 3 min + video oficial',
-      description: 'Mira cómo funciona el ciclo de Agentic RAG y llévalo a la construcción de estados del arte con citas reales en APA 7.ª edición.',
+      title: 'Cápsula SCORM: Del proyecto de aula a producto científico en COLLEGIUM',
+      duration: '3 min interactivos · Voz es-CO',
+      description: 'Cápsula narrada en español de Colombia sobre líneas de investigación, criterio de innovación, Portal CTO y búsqueda verificada con IA, con dos pausas interactivas.',
       scriptScenes: [
-        { time: '00:00', title: 'El pecado mortal de las citas falsas', narration: 'Una sola referencia inventada por un chat daña años de credibilidad investigativa. En investigación, la fluidez sin fuente no vale nada.', visualNote: 'Alerta roja sobre cita inexistente.' },
-        { time: '01:00', title: 'Así opera Agentic RAG', narration: 'Primero consulta un repositorio real, revisa si el fragmento responde la pregunta y, si falta evidencia, reformula la búsqueda. Solo después sintetiza con citas enlazadas.', visualNote: 'Diagrama agentic-rag-core-loop.png.' },
-        { time: '02:00', title: 'Del semillero al Portal CTO', narration: 'Cuando cada hallazgo tiene soporte comprobable y tu semillero lo valida con ética, el salto hacia un producto de apropiación social o innovación queda listo.', visualNote: 'Ficha radicada EXP-/INN- en Portal CTO.' }
+        { time: '00:00', title: 'Evitar que el talento se quede en una carpeta', narration: 'Cada semestre nacen grandes trabajos en clase que se pierden al terminar el bloque. El Proyecto Integrador I+D+i los conecta con las tres líneas institucionales y el grupo COLLEGIUM.', visualNote: 'Puente entre aula, semilleros y grupo COLLEGIUM.', image: 'assets/illustrations/m5_investigacion.jpg' },
+        { time: '00:45', title: '¿Qué sí cuenta como innovación?', narration: 'La Guía Orientadora basada en el Manual de Oslo y Minciencias exige novedad verificable en producto, proceso, organización o comercialización. Un simple cambio estético o de versión no clasifica.', visualNote: 'Filtro de innovación con criterios claros en español.', image: 'assets/illustrations/m2_calidad.jpg' },
+        { time: '01:30', title: 'Búsqueda verificada sin inventar citas', narration: 'En investigación, una sola referencia falsa destruye la credibilidad. El RAG agéntico consulta bases y PDFs reales, comprueba si alcanzan para responder y exige tu revisión final en APA séptima edición.', visualNote: 'Bucle de búsqueda y verificación bibliográfica.', image: 'assets/illustrations/m7_agentes_ia.jpg' },
+        { time: '02:15', title: 'Portal CTO y seguridad auditable', narration: 'En el Portal CTO trabajas en borrador con autoguardado; cuando Coordinación aprueba el radicado EXP o INN, el registro queda inalterable para auditoría de pares y Minciencias.', visualNote: 'Trazabilidad segura y Comité de Ética y Editorial.', image: 'assets/illustrations/m5_investigacion.jpg' }
+      ],
+      checkpoints: [
+        {
+          id: 'm5-cp1',
+          afterScene: 1,
+          question: '¿Qué iniciativa SÍ puede radicarse como innovación en el Portal CTO?',
+          options: ['Un nuevo método de diagnóstico que reduce sustancialmente tiempos y errores en una pyme.', 'Cambiar el color del encabezado de un formato de asistencia.'],
+          correct: 0,
+          feedbackOk: 'Exacto: aporta una mejora sustancial y verificable frente a lo existente.',
+          feedbackRetry: 'Recuerda: los cambios puramente estéticos no cumplen el criterio de innovación.'
+        },
+        {
+          id: 'm5-cp2',
+          afterScene: 3,
+          question: '¿Qué sucede con una ficha en el Portal CTO cuando Coordinación de Investigaciones la pasa a estado "aprobado"?',
+          options: ['Queda abierta para que cualquier visitante la borre o edite.', 'Se bloquea la edición pública y el borrado para garantizar inalterabilidad auditable.'],
+          correct: 1,
+          feedbackOk: 'Muy bien: la seguridad a nivel de fila (RLS) protege la trazabilidad del repositorio final.',
+          feedbackRetry: 'Una vez aprobada en Repositorio Final, la ficha se vuelve inalterable ante edición pública.'
+        }
       ]
     }
   },
@@ -133,10 +160,10 @@ window.TO_OVA_MODULES.push({
     title: 'Laboratorio I+D+i: filtro de innovación y radicado CTO',
     intro: 'Comprueba si una iniciativa califica como innovación según el Manual de Oslo y DANE/Minciencias, y genera su nomenclatura oficial de radicado en el Portal CTO.',
     aiConnection: [
-      { lesson: '05-agentic-rag', concept: 'RAG en bucle reflexivo', teacherUse: 'Fundamentar estados del arte sobre PDFs y artículos verificados sin inventar DOIs ni autores.' },
-      { lesson: '08-multi-agent', concept: 'Roles especializados', teacherUse: 'Separar un agente buscador, un verificador metodológico y un revisor de APA 7.ª edición.' },
-      { lesson: '11-agentic-protocols', concept: 'MCP, A2A y NLWeb', teacherUse: 'Conectar de manera estandarizada los agentes de investigación con bibliotecas digitales y catálogos.' },
-      { lesson: '18-securing-ai-agents', concept: 'Recibos criptográficos / auditoría', teacherUse: 'Registrar qué fuentes consultó y qué cambios propuso el agente para respaldo del Comité de Ética.' }
+      { lesson: 'Lección 05 · Búsqueda verificada (RAG agéntico)', concept: 'Consulta en bucle reflexivo', teacherUse: 'Fundamentar estados del arte sobre PDFs y artículos verificados sin inventar DOIs ni autores.' },
+      { lesson: 'Lección 08 · Patrones multiagente', concept: 'Roles especializados', teacherUse: 'Separar un agente buscador, un verificador metodológico y un revisor de APA 7.ª edición.' },
+      { lesson: 'Lección 11 · Protocolos abiertos (MCP y A2A)', concept: 'Conexión estandarizada', teacherUse: 'Conectar de manera ordenada los agentes de investigación con bibliotecas digitales y catálogos.' },
+      { lesson: 'Lección 18 · Seguridad con recibos verificables', concept: 'Auditoría criptográfica', teacherUse: 'Registrar qué fuentes consultó y qué cambios propuso el agente para respaldo del Comité de Ética.' }
     ],
     simulatorId: 'sim-m5'
   },

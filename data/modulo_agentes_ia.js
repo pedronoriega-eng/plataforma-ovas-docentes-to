@@ -10,11 +10,10 @@ window.TO_OVA_MODULES.push({
   icon: 'fa-robot',
   accentColor: '#006837',
   coverImage: 'assets/illustrations/m7_agentes_ia.jpg',
-  heroSubtitle: 'Mapa completo en español de las 18 lecciones de microsoft/ai-agents-for-beginners, traducidas a casos concretos de clase, bienestar, investigación y extensión.',
+  heroSubtitle: 'Mapa completo en español de Colombia de las 18 lecciones de Agentes de IA para Principiantes (Microsoft), traducidas a casos concretos de clase, bienestar, investigación y extensión.',
   sources: [
-    'microsoft/ai-agents-for-beginners (clon local .vendor/)',
-    'Traducciones oficiales al español (translations/es/)',
-    'Casos aplicados TO: SAT-V 2026 y Portal CTO'
+    'Curso abierto Agentes de IA para Principiantes (Microsoft, versión en español)',
+    'Casos aplicados en la Tecnológica del Oriente: SAT-V 2026 y Portal CTO'
   ],
   aiLessonsLinked: [
     '01-intro-to-ai-agents', '02-explore-agentic-frameworks', '03-agentic-design-patterns',
@@ -69,16 +68,16 @@ window.TO_OVA_MODULES.push({
     ],
     accordions: [
       {
-        title: 'Índice completo de las 18 lecciones en español (repositorio clonado)',
-        badge: '01 a 18 verificadas',
-        body: '<ol style="margin-left:18px;line-height:1.65;font-size:0.86rem;"><li><strong>01-intro-to-ai-agents:</strong> Introducción y casos de uso (<a href="https://youtu.be/3zgm60bXmQk" target="_blank">video</a>).</li><li><strong>02-explore-agentic-frameworks:</strong> Marcos de trabajo agénticos (<a href="https://youtu.be/ODwF-EZo_O8" target="_blank">video</a>).</li><li><strong>03-agentic-design-patterns:</strong> Principios de diseño (<a href="https://youtu.be/m9lM8qqoOEA" target="_blank">video</a>).</li><li><strong>04-tool-use:</strong> Uso de herramientas (<a href="https://youtu.be/vieRiPRx-gI" target="_blank">video</a>).</li><li><strong>05-agentic-rag:</strong> Agentic RAG (<a href="https://youtu.be/WcjAARvdL7I" target="_blank">video</a>).</li><li><strong>06-building-trustworthy-agents:</strong> Agentes confiables (<a href="https://youtu.be/iZKkMEGBCUQ" target="_blank">video</a>).</li><li><strong>07-planning-design:</strong> Diseño de planificación (<a href="https://youtu.be/kPfJ2BrBCMY" target="_blank">video</a>).</li><li><strong>08-multi-agent:</strong> Patrones multiagente (<a href="https://youtu.be/V6HpE9hZEx0" target="_blank">video</a>).</li><li><strong>09-metacognition:</strong> Metacognición (<a href="https://youtu.be/His9R6gw6Ec" target="_blank">video</a>).</li><li><strong>10-ai-agents-production:</strong> Observabilidad y evaluación (<a href="https://youtu.be/l4TP6IyJxmQ" target="_blank">video</a>).</li><li><strong>11-agentic-protocols:</strong> MCP, A2A y NLWeb (<a href="https://youtu.be/X-Dh9R3Opn8" target="_blank">video</a>).</li><li><strong>12-context-engineering:</strong> Ingeniería de contexto (<a href="https://youtu.be/F5zqRV7gEag" target="_blank">video</a>).</li><li><strong>13-agent-memory:</strong> Memoria agéntica (<a href="https://youtu.be/QrYbHesIxpw" target="_blank">video</a>).</li><li><strong>14-microsoft-agent-framework:</strong> Microsoft Agent Framework.</li><li><strong>15-browser-use:</strong> Agentes de computadora/navegador (CUA).</li><li><strong>16-deploying-scalable-agents:</strong> Implementación escalable.</li><li><strong>17-creating-local-ai-agents:</strong> Agentes locales (Foundry Local / Qwen).</li><li><strong>18-securing-ai-agents:</strong> Protección con recibos criptográficos.</li></ol>',
-        sourceRef: '.project_memory/AI_AGENTS_INDEX.json'
+        title: 'Índice completo en español de Colombia de las 18 lecciones de Agentes de IA',
+        badge: '01 a 18 traducidas',
+        body: '<ol style="margin-left:18px;line-height:1.7;font-size:0.88rem;"><li><strong>Lección 01 · Introducción a los agentes de IA:</strong> qué son, cómo operan y cuándo conviene usarlos frente a software tradicional.</li><li><strong>Lección 02 · Marcos de trabajo agénticos:</strong> criterios para elegir entornos de construcción según el problema.</li><li><strong>Lección 03 · Principios de diseño de agentes:</strong> instrucciones claras, límites explícitos y manejo de errores.</li><li><strong>Lección 04 · Uso de herramientas:</strong> llamadas exactas a calculadoras, tablas o servicios externos.</li><li><strong>Lección 05 · Búsqueda verificada (RAG agéntico):</strong> recuperar, validar suficiencia y citar documentos reales.</li><li><strong>Lección 06 · Agentes confiables:</strong> supervisión humana directa, transparencia y reducción de sesgos.</li><li><strong>Lección 07 · Diseño de planificación:</strong> descomponer metas grandes en subtareas revisables.</li><li><strong>Lección 08 · Patrones multiagente:</strong> separar roles especializados (como en SAT-V 2026).</li><li><strong>Lección 09 · Metacognición:</strong> capacidad del agente para autoevaluar si su respuesta tiene soporte real.</li><li><strong>Lección 10 · Agentes en producción:</strong> observabilidad, evaluación continua y control de costos.</li><li><strong>Lección 11 · Protocolos abiertos (MCP, A2A y NLWeb):</strong> interoperabilidad estándar entre herramientas y agentes.</li><li><strong>Lección 12 · Ingeniería de contexto:</strong> organizar normas, historial y evidencias sin ruido.</li><li><strong>Lección 13 · Memoria para agentes:</strong> recordar acuerdos y avances entre sesiones.</li><li><strong>Lección 14 · Marco de Agentes de Microsoft:</strong> componentes reutilizables para escalar proyectos.</li><li><strong>Lección 15 · Agentes de navegador:</strong> automatización web con privilegios mínimos y confirmación humana.</li><li><strong>Lección 16 · Despliegue escalable:</strong> atención de alta demanda con telemetría y respaldo.</li><li><strong>Lección 17 · Agentes de IA locales:</strong> modelos ligeros ejecutados en el equipo local con máxima privacidad.</li><li><strong>Lección 18 · Seguridad con recibos verificables:</strong> auditoría criptográfica de acciones ejecutadas.</li></ol>',
+        sourceRef: 'Adaptación en español de Colombia del curso de Microsoft'
       },
       {
         title: '¿Cuándo NO usar un agente de IA? (Lección 01)',
         badge: 'Criterio práctico',
-        body: '<p>Si una regla se resuelve de forma exacta con una fórmula de Excel, una consulta SQL o un formulario sencillo, no agregues complejidad ni costo con un agente. Los agentes brillan cuando hay ambigüedad controlada, pasos encadenados y necesidad de consultar fuentes o herramientas dinámicas bajo supervisión humana.</p>',
-        sourceRef: '01-intro-to-ai-agents · when-to-use-ai-agents.png'
+        body: '<p>Si una regla se resuelve de forma exacta con una fórmula de Excel, una consulta de base de datos o un formulario sencillo, no agregues complejidad ni costo con un agente. Los agentes brillan cuando hay pasos encadenados, consulta de fuentes dinámicas y necesidad de apoyo flexible bajo supervisión humana.</p>',
+        sourceRef: 'Lección 01 · Introducción a los agentes de IA'
       }
     ]
   },
@@ -92,27 +91,51 @@ window.TO_OVA_MODULES.push({
     ],
     flipCards: [
       { icon: 'fa-robot', frontTitle: 'Modelo vs. Agente', frontHint: 'Clic para distinguir', backTitle: 'Acción guiada', backText: 'Un modelo responde texto. Un agente combina modelo + instrucciones + memoria + herramientas para completar pasos hacia una meta supervisada.' },
-      { icon: 'fa-wrench', frontTitle: 'Function Calling', frontHint: 'Clic para distinguir', backTitle: 'Manos precisas', backText: 'Permite llamar código exacto (por ejemplo, la calculadora de créditos 1:3 o el filtro Left Join de Moodle) sin improvisar aritmética.' },
+      { icon: 'fa-wrench', frontTitle: 'Llamada a herramientas', frontHint: 'Clic para distinguir', backTitle: 'Manos precisas', backText: 'Permite llamar código exacto (por ejemplo, la calculadora de créditos 1:3 o el cruce izquierdo de Moodle) sin improvisar aritmética.' },
       { icon: 'fa-arrows-split-up-and-left', frontTitle: 'Patrón Multiagente', frontHint: 'Clic para distinguir', backTitle: 'Separación de deberes', backText: 'Igual que en SAT-V (Harvester, Evaluator, Notifier, Coordinator), dividir tareas reduce errores y facilita revisar cada etapa.' },
       { icon: 'fa-check-double', frontTitle: 'Recibo criptográfico', frontHint: 'Clic para distinguir', backTitle: 'Auditar sin fe ciega', backText: 'Verifica qué herramienta corrió, con qué entrada y quién autorizó la salida final.' }
     ],
-    imageGallery: [
-      { src: 'assets/ai-agents/repo-thumbnailv3.png', caption: 'Portada oficial del curso AI Agents for Beginners de Microsoft.', credit: 'microsoft/ai-agents-for-beginners' },
-      { src: 'assets/ai-agents/what-are-ai-agents.png', caption: '¿Qué es un agente de IA? (Lección 01).', credit: '01-intro-to-ai-agents' },
-      { src: 'assets/ai-agents/when-to-use-ai-agents.png', caption: '¿Cuándo conviene usar un agente y cuándo basta software tradicional? (Lección 01).', credit: '01-intro-to-ai-agents' },
-      { src: 'assets/ai-agents/functioncalling-diagram.png', caption: 'Flujo de uso de herramientas / Function Calling (Lección 04).', credit: '04-tool-use' },
-      { src: 'assets/ai-agents/defining-goals-tasks.png', caption: 'Descomposición de objetivos en tareas verificables (Lección 07).', credit: '07-planning-design' }
-    ],
+    imageGallery: [],
+    interactiveDiagram: {
+      title: 'Diagrama interactivo: Anatomía de un Agente de IA Docente (100 % en Español)',
+      instructions: 'Explora los cuatro cuadrantes alrededor del docente y responde los contrastes rápidos.',
+      svgKey: 'diag-ia',
+      hotspots: [
+        { id: 'ia-hs1', x: 20, y: 36, label: '1. Fundamentos y herramientas (L01–L04)', text: 'Define primero si realmente necesitas un agente y delega los cálculos o consultas exactas a funciones reales en lugar de estimarlos en texto.', check: { question: 'Si solo necesitas sumar cada viernes una columna fija en una hoja de Excel idéntica, ¿necesitas un enjambre de cuatro agentes?', options: ['No: basta una fórmula o script determinista simple.', 'Sí: entre más agentes autónomos, mejor incluso para una suma fija.'], correct: 0, feedbackOk: 'Exacto: la Lección 01 recomienda usar software simple cuando la regla es fija.', feedbackRetry: 'Los agentes se reservan para flujos con múltiples pasos y herramientas dinámicas, no para una suma fija.' } },
+        { id: 'ia-hs2', x: 80, y: 36, label: '2. Contexto, RAG y memoria (L05, L09, L12, L13)', text: 'Ordena las fuentes oficiales vigentes, recupera fragmentos con cita verificable, hace autochequeo metacognitivo y recuerda avances previos del estudiante.' },
+        { id: 'ia-hs3', x: 20, y: 76, label: '3. Planificación y multiagentes (L06–L08, L11, L14)', text: 'Divide una meta grande en pasos semanales, reparte funciones entre agentes acotados (como SAT-V) y conecta sistemas con protocolos abiertos MCP y A2A.' },
+        { id: 'ia-hs4', x: 80, y: 76, label: '4. Producción local y seguridad (L10, L15–L18)', text: 'Mide desempeño y costos, prioriza agentes locales para datos sensibles y guarda recibos criptográficos auditables.', check: { question: '¿Quién conserva siempre la decisión ética, afectiva y evaluativa final en un flujo agéntico universitario?', options: ['El docente humano mediante supervisión directa.', 'El agente autónomo sin revisión previa.'], correct: 0, feedbackOk: 'Correcto: en educación superior el docente siempre está en el centro.', feedbackRetry: 'Ningún agente reemplaza la responsabilidad ética y pedagógica del docente.' } }
+      ]
+    },
     video: {
-      title: 'Patrones de diseño multiagente (referencia directa para SAT-V e I+D+i)',
-      youtubeId: 'V6HpE9hZEx0',
-      lessonRef: 'microsoft/ai-agents-for-beginners · Lección 08',
-      duration: 'Guion breve 3 min + video oficial',
-      description: 'Observa cómo coordinar varios agentes con responsabilidades acotadas, igual que lo hace la Tecnológica del Oriente en el SAT-V.',
+      title: 'Cápsula SCORM: Cómo diseñar agentes de IA útiles, seguros y humanos',
+      duration: '3 min interactivos · Voz es-CO',
+      description: 'Recorrido audiovisual completo en español de Colombia por las cuatro estaciones del curso de Agentes de IA, con dos pausas interactivas obligatorias.',
       scriptScenes: [
-        { time: '00:00', title: 'Un solo agente haciendo todo se equivoca', narration: 'Cuando pides a un solo prompt que limpie datos, evalúe normas y redacte correos, mezcla pasos y es difícil auditar dónde falló.', visualNote: 'Comparativa agente monolítico vs. roles.' },
-        { time: '01:00', title: 'Divide responsabilidades', narration: 'Uno prepara y limpia la evidencia, otro aplica reglas verificables, otro revisa la redacción. Si un paso falla, corriges solo ese eslabón.', visualNote: 'Diagrama multi-agent-filtering.png.' },
-        { time: '02:00', title: 'Siempre un humano al cierre', narration: 'En educación, el propósito nunca es quitar al docente del centro. El cierre afectivo, ético y evaluativo nos pertenece.', visualNote: 'Sello Human-in-the-Loop.' }
+        { time: '00:00', title: 'Más allá de un chat improvisado', narration: 'Un modelo de lenguaje solo responde texto. Un agente combina instrucciones claras, herramientas exactas, memoria y supervisión humana para ayudarte a resolver pasos concretos de tu labor docente.', visualNote: 'Diferencia entre chat suelto y agente estructurado.', image: 'assets/illustrations/m7_agentes_ia.jpg' },
+        { time: '00:45', title: 'Contexto limpio y búsqueda verificada', narration: 'Cuando ordenas el contexto del curso y aplicas RAG agéntico, el asistente consulta únicamente las lecturas y decretos aprobados, evitando referencias inventadas.', visualNote: 'Ingeniería de contexto + búsqueda verificada en español.', image: 'assets/illustrations/m5_investigacion.jpg' },
+        { time: '01:30', title: 'Dividir roles como en SAT-V', narration: 'En vez de pedirle todo a un solo asistente, separas responsabilidades: uno extrae datos limpios, otro verifica reglas y otro redacta el borrador. Si algo falla, sabes exactamente dónde ajustar.', visualNote: 'Flujo multiagente auditable.', image: 'assets/illustrations/m4_bienestar.jpg' },
+        { time: '02:15', title: 'El docente siempre en el centro', narration: 'Ya sea con agentes locales para cuidar datos o con protocolos abiertos MCP y A2A, la regla de oro no cambia: la última palabra evaluativa y el acompañamiento humano siempre son nuestros.', visualNote: 'Supervisión humana directa y recibos verificables.', image: 'assets/illustrations/hero_docente_to.jpg' }
+      ],
+      checkpoints: [
+        {
+          id: 'ia-cp1',
+          afterScene: 1,
+          question: '¿Qué combinación evita que un asistente de estudio invente definiciones fuera de las lecturas oficiales?',
+          options: ['Ingeniería de contexto + búsqueda verificada (RAG agéntico).', 'Subir al máximo la aleatoriedad del modelo sin anexar lecturas.'],
+          correct: 0,
+          feedbackOk: 'Muy bien: delimitar fuentes y exigir recuperación verificable frena las alucinaciones.',
+          feedbackRetry: 'Sin contexto curado ni recuperación verificable, el modelo tiende a completar de memoria.'
+        },
+        {
+          id: 'ia-cp2',
+          afterScene: 3,
+          question: '¿Para qué sirven los protocolos MCP y A2A junto con los recibos verificables (Lecciones 11 y 18)?',
+          options: ['Para conectar herramientas y agentes de forma estándar y auditar cada acción ejecutada.', 'Para ocultar qué fuentes consultó el agente durante el curso.'],
+          correct: 0,
+          feedbackOk: 'Exacto: interoperabilidad ordenada y trazabilidad verificable para la institución.',
+          feedbackRetry: 'MCP/A2A estandarizan integraciones y los recibos criptográficos garantizan auditoría transparente.'
+        }
       ]
     }
   },
