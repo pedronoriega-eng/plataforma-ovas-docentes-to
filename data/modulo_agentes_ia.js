@@ -1,0 +1,237 @@
+window.TO_OVA_MODULES = window.TO_OVA_MODULES || [];
+window.TO_OVA_MODULES.push({
+  id: 'm7-agentes-ia',
+  order: 7,
+  code: 'Eje Transversal IA',
+  title: 'Laboratorio de Agentes de IA para Docentes Universitarios',
+  shortTitle: 'Agentes de IA',
+  badgeId: 'medalla-agentes-ia',
+  duration: '60 min',
+  icon: 'fa-robot',
+  accentColor: '#006837',
+  coverImage: 'assets/illustrations/m7_agentes_ia.jpg',
+  heroSubtitle: 'Mapa completo en español de las 18 lecciones de microsoft/ai-agents-for-beginners, traducidas a casos concretos de clase, bienestar, investigación y extensión.',
+  sources: [
+    'microsoft/ai-agents-for-beginners (clon local .vendor/)',
+    'Traducciones oficiales al español (translations/es/)',
+    'Casos aplicados TO: SAT-V 2026 y Portal CTO'
+  ],
+  aiLessonsLinked: [
+    '01-intro-to-ai-agents', '02-explore-agentic-frameworks', '03-agentic-design-patterns',
+    '04-tool-use', '05-agentic-rag', '06-building-trustworthy-agents', '07-planning-design',
+    '08-multi-agent', '09-metacognition', '10-ai-agents-production', '11-agentic-protocols',
+    '12-context-engineering', '13-agent-memory', '14-microsoft-agent-framework', '15-browser-use',
+    '16-deploying-scalable-agents', '17-creating-local-ai-agents', '18-securing-ai-agents'
+  ],
+  apertura: {
+    storyTitle: 'Del chat improvisado al diseño consciente de un agente',
+    storyText: 'Muchos docentes ya probaron un chat de IA y terminaron frustrados: inventó una referencia, cambió los criterios de la rúbrica o entregó el taller hecho al estudiante. El problema casi nunca es la idea de usar IA, sino pedirle todo a un prompt suelto sin herramientas, sin contexto curado y sin supervisión humana. El curso abierto AI Agents for Beginners de Microsoft ordena dieciocho piezas claras para que tú decidas qué automatizar, qué auditar y qué nunca delegar.',
+    reflectionPrompt: 'Si tuvieras hoy un asistente confiable trabajando a tu lado, ¿qué tarea repetitiva le cederías para dedicar ese tiempo a conversar con tus estudiantes?',
+    objectives: [
+      'Recorrer en 4 estaciones pedagógicas las 18 lecciones reales de microsoft/ai-agents-for-beginners.',
+      'Diferenciar cuándo basta un prompt simple, cuándo sirve un agente con herramientas/RAG y cuándo conviene un diseño multiagente.',
+      'Construir la ficha de arquitectura de un agente docente supervisado por humanos (Human-in-the-Loop).',
+      'Evaluar casos de riesgo ético, memoria, protocolos MCP/A2A y seguridad antes de llevar IA al aula.'
+    ],
+    keyTakeaway: 'Un buen agente docente no reemplaza tu voz en el aula: absorbe fricción técnica para devolverte tiempo humano.'
+  },
+  marco: {
+    intro: 'Las 18 lecciones del repositorio oficial clonado en .vendor/ai-agents-for-beginners se organizan aquí en cuatro estaciones prácticas.',
+    cards: [
+      {
+        icon: 'fa-seedling',
+        title: 'Estación 1 · Fundamentos (L00–L04)',
+        tag: 'Bases y herramientas',
+        text: 'L00 Configuración, L01 Introducción a agentes y casos de uso, L02 Marcos agénticos, L03 Principios de diseño y L04 Uso de herramientas (function calling) para delegar cálculos y consultas reales.',
+        sourceRef: 'README / translations/es (00–04)'
+      },
+      {
+        icon: 'fa-book-open-reader',
+        title: 'Estación 2 · Conocimiento (L05, L09, L12, L13)',
+        tag: 'RAG, contexto y memoria',
+        text: 'L05 Agentic RAG para buscar con verificación, L09 Metacognición para autochequeo, L12 Ingeniería de contexto para ordenar fuentes y L13 Memoria para seguimiento continuo del estudiante.',
+        sourceRef: 'README / translations/es (05, 09, 12, 13)'
+      },
+      {
+        icon: 'fa-network-wired',
+        title: 'Estación 3 · Coordinación (L06–L08, L11, L14)',
+        tag: 'Confianza y protocolos',
+        text: 'L06 Agentes confiables (Human-in-the-Loop), L07 Diseño de planificación, L08 Patrones multiagente, L11 Protocolos abiertos (MCP, A2A, NLWeb) y L14 Microsoft Agent Framework.',
+        sourceRef: 'README / translations/es (06–08, 11, 14)'
+      },
+      {
+        icon: 'fa-rocket',
+        title: 'Estación 4 · Producción y Seguridad (L10, L15–L18)',
+        tag: 'Despliegue real',
+        text: 'L10 Observabilidad y evaluación en producción, L15 Agentes de uso de navegador (CUA), L16 Agentes escalables, L17 Agentes locales con privacidad y L18 Seguridad con recibos criptográficos.',
+        sourceRef: 'README / translations/es (10, 15–18)'
+      }
+    ],
+    accordions: [
+      {
+        title: 'Índice completo de las 18 lecciones en español (repositorio clonado)',
+        badge: '01 a 18 verificadas',
+        body: '<ol style="margin-left:18px;line-height:1.65;font-size:0.86rem;"><li><strong>01-intro-to-ai-agents:</strong> Introducción y casos de uso (<a href="https://youtu.be/3zgm60bXmQk" target="_blank">video</a>).</li><li><strong>02-explore-agentic-frameworks:</strong> Marcos de trabajo agénticos (<a href="https://youtu.be/ODwF-EZo_O8" target="_blank">video</a>).</li><li><strong>03-agentic-design-patterns:</strong> Principios de diseño (<a href="https://youtu.be/m9lM8qqoOEA" target="_blank">video</a>).</li><li><strong>04-tool-use:</strong> Uso de herramientas (<a href="https://youtu.be/vieRiPRx-gI" target="_blank">video</a>).</li><li><strong>05-agentic-rag:</strong> Agentic RAG (<a href="https://youtu.be/WcjAARvdL7I" target="_blank">video</a>).</li><li><strong>06-building-trustworthy-agents:</strong> Agentes confiables (<a href="https://youtu.be/iZKkMEGBCUQ" target="_blank">video</a>).</li><li><strong>07-planning-design:</strong> Diseño de planificación (<a href="https://youtu.be/kPfJ2BrBCMY" target="_blank">video</a>).</li><li><strong>08-multi-agent:</strong> Patrones multiagente (<a href="https://youtu.be/V6HpE9hZEx0" target="_blank">video</a>).</li><li><strong>09-metacognition:</strong> Metacognición (<a href="https://youtu.be/His9R6gw6Ec" target="_blank">video</a>).</li><li><strong>10-ai-agents-production:</strong> Observabilidad y evaluación (<a href="https://youtu.be/l4TP6IyJxmQ" target="_blank">video</a>).</li><li><strong>11-agentic-protocols:</strong> MCP, A2A y NLWeb (<a href="https://youtu.be/X-Dh9R3Opn8" target="_blank">video</a>).</li><li><strong>12-context-engineering:</strong> Ingeniería de contexto (<a href="https://youtu.be/F5zqRV7gEag" target="_blank">video</a>).</li><li><strong>13-agent-memory:</strong> Memoria agéntica (<a href="https://youtu.be/QrYbHesIxpw" target="_blank">video</a>).</li><li><strong>14-microsoft-agent-framework:</strong> Microsoft Agent Framework.</li><li><strong>15-browser-use:</strong> Agentes de computadora/navegador (CUA).</li><li><strong>16-deploying-scalable-agents:</strong> Implementación escalable.</li><li><strong>17-creating-local-ai-agents:</strong> Agentes locales (Foundry Local / Qwen).</li><li><strong>18-securing-ai-agents:</strong> Protección con recibos criptográficos.</li></ol>',
+        sourceRef: '.project_memory/AI_AGENTS_INDEX.json'
+      },
+      {
+        title: '¿Cuándo NO usar un agente de IA? (Lección 01)',
+        badge: 'Criterio práctico',
+        body: '<p>Si una regla se resuelve de forma exacta con una fórmula de Excel, una consulta SQL o un formulario sencillo, no agregues complejidad ni costo con un agente. Los agentes brillan cuando hay ambigüedad controlada, pasos encadenados y necesidad de consultar fuentes o herramientas dinámicas bajo supervisión humana.</p>',
+        sourceRef: '01-intro-to-ai-agents · when-to-use-ai-agents.png'
+      }
+    ]
+  },
+  multimedia: {
+    timelineTitle: 'Ruta sugerida para un docente que inicia desde cero',
+    timeline: [
+      { step: '01', title: 'Entender el límite', subtitle: 'Lecciones 01 y 06', detail: 'Distinguir qué resuelve un agente y en qué momentos se exige Human-in-the-Loop.' },
+      { step: '02', title: 'Conectar fuentes reales', subtitle: 'Lecciones 04, 05 y 12', detail: 'Evitar inventos usando herramientas exactas, contexto curado y RAG en bucle.' },
+      { step: '03', title: 'Planificar y coordinar', subtitle: 'Lecciones 07, 08, 09, 11 y 13', detail: 'Dividir tareas, recordar progreso y separar roles entre agentes auditables.' },
+      { step: '04', title: 'Desplegar con cuidado', subtitle: 'Lecciones 10, 14–18', detail: 'Medir calidad, priorizar operación local cuando haya datos sensibles y guardar recibos de auditoría.' }
+    ],
+    flipCards: [
+      { icon: 'fa-robot', frontTitle: 'Modelo vs. Agente', frontHint: 'Clic para distinguir', backTitle: 'Acción guiada', backText: 'Un modelo responde texto. Un agente combina modelo + instrucciones + memoria + herramientas para completar pasos hacia una meta supervisada.' },
+      { icon: 'fa-wrench', frontTitle: 'Function Calling', frontHint: 'Clic para distinguir', backTitle: 'Manos precisas', backText: 'Permite llamar código exacto (por ejemplo, la calculadora de créditos 1:3 o el filtro Left Join de Moodle) sin improvisar aritmética.' },
+      { icon: 'fa-arrows-split-up-and-left', frontTitle: 'Patrón Multiagente', frontHint: 'Clic para distinguir', backTitle: 'Separación de deberes', backText: 'Igual que en SAT-V (Harvester, Evaluator, Notifier, Coordinator), dividir tareas reduce errores y facilita revisar cada etapa.' },
+      { icon: 'fa-check-double', frontTitle: 'Recibo criptográfico', frontHint: 'Clic para distinguir', backTitle: 'Auditar sin fe ciega', backText: 'Verifica qué herramienta corrió, con qué entrada y quién autorizó la salida final.' }
+    ],
+    imageGallery: [
+      { src: 'assets/ai-agents/repo-thumbnailv3.png', caption: 'Portada oficial del curso AI Agents for Beginners de Microsoft.', credit: 'microsoft/ai-agents-for-beginners' },
+      { src: 'assets/ai-agents/what-are-ai-agents.png', caption: '¿Qué es un agente de IA? (Lección 01).', credit: '01-intro-to-ai-agents' },
+      { src: 'assets/ai-agents/when-to-use-ai-agents.png', caption: '¿Cuándo conviene usar un agente y cuándo basta software tradicional? (Lección 01).', credit: '01-intro-to-ai-agents' },
+      { src: 'assets/ai-agents/functioncalling-diagram.png', caption: 'Flujo de uso de herramientas / Function Calling (Lección 04).', credit: '04-tool-use' },
+      { src: 'assets/ai-agents/defining-goals-tasks.png', caption: 'Descomposición de objetivos en tareas verificables (Lección 07).', credit: '07-planning-design' }
+    ],
+    video: {
+      title: 'Patrones de diseño multiagente (referencia directa para SAT-V e I+D+i)',
+      youtubeId: 'V6HpE9hZEx0',
+      lessonRef: 'microsoft/ai-agents-for-beginners · Lección 08',
+      duration: 'Guion breve 3 min + video oficial',
+      description: 'Observa cómo coordinar varios agentes con responsabilidades acotadas, igual que lo hace la Tecnológica del Oriente en el SAT-V.',
+      scriptScenes: [
+        { time: '00:00', title: 'Un solo agente haciendo todo se equivoca', narration: 'Cuando pides a un solo prompt que limpie datos, evalúe normas y redacte correos, mezcla pasos y es difícil auditar dónde falló.', visualNote: 'Comparativa agente monolítico vs. roles.' },
+        { time: '01:00', title: 'Divide responsabilidades', narration: 'Uno prepara y limpia la evidencia, otro aplica reglas verificables, otro revisa la redacción. Si un paso falla, corriges solo ese eslabón.', visualNote: 'Diagrama multi-agent-filtering.png.' },
+        { time: '02:00', title: 'Siempre un humano al cierre', narration: 'En educación, el propósito nunca es quitar al docente del centro. El cierre afectivo, ético y evaluativo nos pertenece.', visualNote: 'Sello Human-in-the-Loop.' }
+      ]
+    }
+  },
+  laboratorio: {
+    title: 'Laboratorio transversal: diseña tu propio agente docente responsable',
+    intro: 'Usa el constructor interactivo para combinar rol, lecciones de Microsoft y salvaguardas humanas antes de probar cualquier agente en tu curso.',
+    aiConnection: [
+      { lesson: '01–04', concept: 'Base operativa', teacherUse: 'Responder preguntas de logística del curso y ejecutar cálculos exactos con herramientas.' },
+      { lesson: '05, 09, 12, 13', concept: 'Evidencia y memoria', teacherUse: 'Asistentes de lectura con citas verificables y seguimiento personalizado del avance estudiantil.' },
+      { lesson: '06, 08, 11, 18', concept: 'Confianza y protocolo', teacherUse: 'Flujos multiagente supervisados, integrables vía MCP/A2A y auditables con recibos.' }
+    ],
+    simulatorId: 'sim-ia'
+  },
+  evaluacion: {
+    passingScorePct: 80,
+    intro: 'Seis casos transversales de microsoft/ai-agents-for-beginners aterrizados a la docencia universitaria. Aprueba con 80% (5/6) para ganar la medalla Pionero en Agentes de IA.',
+    questions: [
+      {
+        id: 'ia-q1',
+        competencia: 'Criterio de pertinencia agéntica',
+        afirmacion: 'Determina cuándo conviene construir un agente frente a usar una solución determinista simple.',
+        evidencia: '01-intro-to-ai-agents (when-to-use-ai-agents.png)',
+        contexto: 'Un asistente administrativo solo necesita sumar una columna fija de horas de monitoría cada viernes en un archivo Excel de formato idéntico. Alguien propone contratar cuatro agentes autónomos en la nube para hacer esa suma.',
+        pregunta: 'Con base en la Lección 01 (¿Cuándo usar agentes de IA?), ¿cuál es la recomendación sensata?',
+        opciones: [
+          'Desplegar un agente multi-paso con memoria persistente (Lección 13) para que recuerde la suma del mes anterior y justifique el resultado en prosa.',
+          'Integrar un flujo Agentic RAG (Lección 05) que busque en la web fórmulas de Excel cada viernes antes de calcular la suma de las columnas.',
+          'Configurar un agente de navegador (Lección 15) que abra la hoja de cálculo y haga clic manualmente celda por celda para auditar el total.',
+          'Resolverlo con una fórmula o script determinista simple; los agentes se reservan para flujos con herramientas dinámicas o ambigüedad controlada.'
+        ],
+        correcta: 3,
+        retroalimentacion_correcta: 'La Lección 01 advierte no complicar con agentes aquello que una fórmula o script exacto resuelve de forma más barata, rápida y confiable.',
+        retroalimentacion_distractores: 'Las opciones A, B y C introducen patrones agénticos innecesarios (memoria, RAG y CUA) para una operación aritmética fija.'
+      },
+      {
+        id: 'ia-q2',
+        competencia: 'Diferencia entre modelo y agente con herramientas',
+        afirmacion: 'Explica el valor del patrón Tool Use / Function Calling (Lección 04).',
+        evidencia: '04-tool-use (functioncalling-diagram.png)',
+        contexto: 'Un profesor quiere que su asistente consulte en vivo la disponibilidad real de tutorías y verifique el cálculo de dedicación crediticia 1:3 de una asignatura, pero su chat actual solo inventa horarios plausibles.',
+        pregunta: '¿Qué componente de microsoft/ai-agents-for-beginners habilita esa consulta exacta?',
+        opciones: [
+          'El patrón Tool Use / Function Calling (Lección 04), que invoca funciones o APIs reales en lugar de estimar horarios y cálculos mediante texto.',
+          'La técnica de Ingeniería de Contexto (Lección 12) únicamente, dejando al modelo calcular las horas crediticias y horarios sin conectar APIs.',
+          'Un paso de Metacognición (Lección 09) donde el mismo modelo revisa en prosa si los horarios inventados suenan coherentes con el calendario.',
+          'El uso de Microsoft Agent Framework (Lección 14) sin herramientas configuradas para mantener respuestas rápidas dentro de una sola sesión.'
+        ],
+        correcta: 0,
+        retroalimentacion_correcta: 'Function Calling conecta el modelo con herramientas deterministas y fuentes vivas, devolviendo horarios y cálculos exactos.',
+        retroalimentacion_distractores: 'La B, la C y la D no enlazan al modelo con ningún dato en vivo ni calculadora determinista.'
+      },
+      {
+        id: 'ia-q3',
+        competencia: 'Arquitectura de RAG reflexivo y contexto',
+        afirmacion: 'Integra Ingeniería de Contexto (L12) y Agentic RAG (L05) en tutorías.',
+        evidencia: '05-agentic-rag · 12-context-engineering',
+        contexto: 'Un asistente de estudio debe responder únicamente con base en las lecturas oficiales de la Unidad 2 y el Decreto 1330 de 2019, evitando mezclar blogs sin rigor ni inventar definiciones.',
+        pregunta: '¿Qué diseño responde mejor a ese requisito?',
+        opciones: [
+          'Configurar únicamente un prompt breve de sistema con el nombre del decreto, confiando en la memoria general de entrenamiento del modelo base.',
+          'Implementar una búsqueda RAG estática de un solo paso sobre internet abierto sin restringir las fuentes ni verificar la suficiencia del fragmento.',
+          'Combinar Ingeniería de Contexto (delimitando el alcance del curso) con Agentic RAG (recuperando fragmentos reales y citando documento y página).',
+          'Aumentar la creatividad del modelo para que reformule con analogías libres aunque la fuente oficial no mencione el concepto consultado.'
+        ],
+        correcta: 2,
+        retroalimentacion_correcta: 'La ingeniería de contexto fija el marco exacto del curso y Agentic RAG obliga a recuperar evidencia verificable antes de responder.',
+        retroalimentacion_distractores: 'La A y la D elevan el riesgo de alucinaciones; la B mezcla sitios abiertos sin filtrar fuentes oficiales.'
+      },
+      {
+        id: 'ia-q4',
+        competencia: 'Diseño de planificación y memoria',
+        afirmacion: 'Aplica Planning Design (L07) y Agent Memory (L13) al aprendizaje por proyectos.',
+        evidencia: '07-planning-design · 13-agent-memory',
+        contexto: 'Durante un proyecto de 8 semanas, varios grupos se bloquean porque ven la meta final demasiado grande y el tutor digital olvida en la semana 4 qué acuerdos de mejora se hicieron en la semana 2.',
+        pregunta: '¿Qué pareja de patrones agénticos corrige ambas falencias?',
+        opciones: [
+          'Tool Use (Lección 04) para validar formatos de archivo y Local AI Agents (Lección 17) para ejecutar el proyecto sin conexión a internet.',
+          'Planning Design (Lección 07, desglosando la meta en entregables semanales) y Agent Memory (Lección 13, conservando acuerdos y avances previos).',
+          'Browser Use (Lección 15) para navegar portales educativos y Scalable Agents (Lección 16) para soportar más estudiantes simultáneos.',
+          'Observabilidad en producción (Lección 10) para medir tiempos de respuesta y recibos criptográficos (Lección 18) para firmar cada entrega.'
+        ],
+        correcta: 1,
+        retroalimentacion_correcta: 'Planning Design desglosa metas complejas en hitos manejables y Agent Memory mantiene continuidad real entre sesiones.',
+        retroalimentacion_distractores: 'Las opciones A, C y D citan lecciones reales pero resuelven problemas distintos (conectividad, automatización web y auditoría de producción).'
+      },
+      {
+        id: 'ia-q5',
+        competencia: 'Supervisión y confiabilidad multiagente',
+        afirmacion: 'Comprende cómo separar roles (L08) y aplicar metacognición (L09) con Human-in-the-Loop (L06).',
+        evidencia: '06-building-trustworthy-agents · 08-multi-agent · 09-metacognition',
+        contexto: 'Una escuela quiere automatizar el borrador de alertas de permanencia y comentarios de retroalimentación formativa, evitando que un error del modelo envíe un mensaje frío o injusto al estudiante.',
+        pregunta: '¿Qué arquitectura ofrece mayor confiabilidad pedagógica?',
+        opciones: [
+          'Un agente único sin revisión intermedia que despache los mensajes por correo al estudiante apenas detecte un día de inactividad en Moodle.',
+          'Un par de agentes en cadena que verifiquen exclusivamente ortografía y estilo corporativo antes de enviar la notificación automática definitiva.',
+          'Un modelo local de respuesta instantánea que calcule promedios aproximados en prosa sin aplicar las reglas formales del programa.',
+          'Un flujo multiagente acotado (extracción, reglas, redacción) con autochequeo metacognitivo y aprobación humana obligatoria antes del envío.'
+        ],
+        correcta: 3,
+        retroalimentacion_correcta: 'Separar funciones (L08), añadir autochequeo basado en evidencia (L09) y mantener aprobación humana antes de contactar al estudiante (L06) protege la calidad y el trato digno.',
+        retroalimentacion_distractores: 'La A y la B omiten la validación humana final sobre el contenido; la C reemplaza reglas exactas por texto aproximado.'
+      },
+      {
+        id: 'ia-q6',
+        competencia: 'Protocolos abiertos y seguridad auditable',
+        afirmacion: 'Aplica MCP/A2A (L11) y recibos criptográficos (L18) para escalar agentes con transparencia.',
+        evidencia: '11-agentic-protocols · 18-securing-ai-agents',
+        contexto: 'Una universidad conecta agentes con su biblioteca digital, su sistema de proyectos y su calendario. La dirección de TI pide evitar integraciones improvisadas y exigir trazabilidad de cada consulta ejecutada.',
+        pregunta: '¿Qué par de prácticas del curso de Microsoft cubre esas dos necesidades?',
+        opciones: [
+          'Protocolos estándar MCP/A2A (Lección 11) para interoperabilidad ordenada y seguridad con recibos criptográficos (Lección 18) para auditar acciones.',
+          'Integraciones directas a medida para cada servicio interno y almacenamiento de registros temporales únicamente dentro de la memoria del navegador.',
+          'Despliegue en modelos locales (Lección 17) sin capa de protocolos y control de acceso basado exclusivamente en compartir un enlace privado.',
+          'Uso de agentes de navegación (Lección 15) sobre cada portal institucional para copiar datos de pantalla sin trazabilidad de API.'
+        ],
+        correcta: 0,
+        retroalimentacion_correcta: 'MCP y A2A permiten conectar herramientas y agentes bajo estándares interoperables, mientras la Lección 18 aporta recibos verificables para auditar origen, acción y resultado.',
+        retroalimentacion_distractores: 'La B genera acoplamientos frágiles sin auditoría central; la C y la D omiten interoperabilidad estándar y trazabilidad verificable.'
+      }
+    ]
+  }
+});
