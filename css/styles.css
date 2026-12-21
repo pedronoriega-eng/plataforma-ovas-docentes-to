@@ -3154,3 +3154,118 @@ details.ova-acc .acc-body {
   color: var(--to-slate);
   border: 1px solid var(--to-border);
 }
+
+/* ==================== MOTION GRAPHICS + SUBTÍTULOS DINÁMICOS SINCRONIZADOS ==================== */
+.scorm-stage-img.motion-0 {
+  animation: camPanRight 16s ease-in-out infinite alternate;
+}
+.scorm-stage-img.motion-1 {
+  animation: camPanLeft 16s ease-in-out infinite alternate;
+}
+.scorm-stage-img.motion-2 {
+  animation: camZoomOut 16s ease-in-out infinite alternate;
+}
+.scorm-stage-img.motion-3 {
+  animation: camDiagDrift 16s ease-in-out infinite alternate;
+}
+
+@keyframes camPanRight {
+  0% { transform: scale(1.04) translate(-2%, 0%); }
+  100% { transform: scale(1.14) translate(2.5%, -1.5%); }
+}
+@keyframes camPanLeft {
+  0% { transform: scale(1.04) translate(2.5%, 0%); }
+  100% { transform: scale(1.14) translate(-2.5%, 1.5%); }
+}
+@keyframes camZoomOut {
+  0% { transform: scale(1.16) translate(0%, -1%); }
+  100% { transform: scale(1.02) translate(0%, 1%); }
+}
+@keyframes camDiagDrift {
+  0% { transform: scale(1.05) translate(-2%, 2%); }
+  100% { transform: scale(1.15) translate(2%, -2%); }
+}
+
+.scorm-motion-aura {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at 20% 25%, rgba(243, 146, 0, 0.22), transparent 50%),
+              radial-gradient(circle at 82% 70%, rgba(0, 140, 68, 0.22), transparent 52%);
+  opacity: 0.45;
+  transition: opacity 0.4s ease;
+}
+
+.scorm-stage.is-playing .scorm-motion-aura {
+  opacity: 0.9;
+  animation: auraBreath 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes auraBreath {
+  0% { transform: scale(1); filter: hue-rotate(0deg); }
+  100% { transform: scale(1.08); filter: hue-rotate(8deg); }
+}
+
+.scorm-stage-title.kinetic-in,
+.scorm-stage-visual.kinetic-in {
+  animation: kineticSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scorm-stage-visual {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  background: rgba(17, 20, 24, 0.64);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 6px 12px;
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+}
+
+@keyframes kineticSlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.scorm-captions.cc-pop {
+  animation: ccFadePop 0.32s ease;
+}
+
+@keyframes ccFadePop {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.scorm-pause-notice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #FEF3C7;
+  background: rgba(217, 119, 6, 0.85);
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+
+.btn-badge-resend {
+  margin-top: 8px;
+  border: none;
+  background: var(--to-green);
+  color: var(--to-white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 99px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.18s;
+}
+
+.btn-badge-resend:hover {
+  background: var(--to-orange-deep);
+}

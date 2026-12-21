@@ -9,11 +9,21 @@
    ============================================================================ */
 
 (function () {
-  const SCORM_KEY = 'to_ova_scorm_v3';
+  function getScormKey() {
+    let doc = 'anon';
+    try {
+      const raw = sessionStorage.getItem('to_ova_session_v2');
+      if (raw) {
+        const s = JSON.parse(raw);
+        if (s && s.teacherDoc) doc = String(s.teacherDoc).replace(/[^a-zA-Z0-9_-]/g, '');
+      }
+    } catch (e) { /* ignore */ }
+    return `to_ova_scorm_v4_${doc}`;
+  }
 
   function loadScorm() {
     try {
-      const raw = localStorage.getItem(SCORM_KEY);
+      const raw = localStorage.getItem(getScormKey());
       return raw ? JSON.parse(raw) : {};
     } catch (e) {
       return {};
@@ -22,7 +32,7 @@
 
   function saveScorm(data) {
     try {
-      localStorage.setItem(SCORM_KEY, JSON.stringify(data));
+      localStorage.setItem(getScormKey(), JSON.stringify(data));
     } catch (e) { /* ignore */ }
   }
 
@@ -432,6 +442,48 @@
       return null;
     }
 
+    function splitCaptionChunks(text) {
+      const clean = String(text || '').trim();
+      if (!clean) return [''];
+      const sentences = clean.split(/(?<=[.!?])\s+/).filter(Boolean);
+      const chunks = [];
+      for (const s of sentences) {
+        if (s.length <= 92) {
+          chunks.push(s);
+        } else {
+          const parts = s.split(/(?<=[,;:])\s+/).filter(Boolean);
+          let buf = '';
+          for (const p of parts) {
+            if ((buf + ' ' + p).trim().length <= 92) {
+              buf = (buf + ' ' + p).trim();
+            } else {
+              if (buf) chunks.push(buf);
+              buf = p;
+            }
+          }
+          if (buf) chunks.push(buf);
+        }
+      }
+      return chunks.length ? chunks : [clean];
+    }
+
+    let currentChunks = [''];
+    let lastChunkIdx = -1;
+
+    function updateDynamicCaption(cur, dur) {
+      const caption = container.querySelector('.scorm-captions');
+      if (!caption || !currentChunks.length) return;
+      const ratio = dur > 0 ? Math.min(0.999, Math.max(0, cur / dur)) : 0;
+      const idx = Math.min(currentChunks.length - 1, Math.floor(ratio * currentChunks.length));
+      if (idx !== lastChunkIdx) {
+        lastChunkIdx = idx;
+        caption.classList.remove('cc-pop');
+        void caption.offsetWidth;
+        caption.textContent = currentChunks[idx];
+        caption.classList.add('cc-pop');
+      }
+    }
+
     function stopAll() {
       playing = false;
       if (fallbackInterval) { clearInterval(fallbackInterval); fallbackInterval = null; }
@@ -439,9 +491,11 @@
         audioEl.pause();
       } catch (e) { /* ignore */ }
       const btn = container.querySelector('.scorm-play-btn');
-      if (btn) btn.innerHTML = '<i class="fas fa-play"></i> Reproducir cápsula';
+      if (btn) btn.innerHTML = '<i class="fas fa-play"></i> Reproducir';
       const eq = container.querySelector('.scorm-eq');
       if (eq) eq.classList.remove('playing');
+      const stage = container.querySelector('.scorm-stage');
+      if (stage) stage.classList.remove('is-playing');
     }
 
     function updateAudioMeter(cur, dur) {
@@ -528,19 +582,41 @@
       const stageTag = container.querySelector('.scorm-stage-tag');
       const stageTitle = container.querySelector('.scorm-stage-title');
       const stageVisual = container.querySelector('.scorm-stage-visual');
-      const caption = container.querySelector('.scorm-captions');
+      const pauseNotice = container.querySelector('.scorm-pause-notice');
+
+      currentChunks = splitCaptionChunks(sc.narration);
+      lastChunkIdx = -1;
 
       if (stageImg) {
         stageImg.src = sc.image || mod.coverImage || 'assets/illustrations/hero_docente_to.jpg';
-        stageImg.classList.remove('ken-burns');
+        stageImg.className = `scorm-stage-img motion-${currentScene % 4}`;
         void stageImg.offsetWidth;
-        stageImg.classList.add('ken-burns');
       }
-      if (stageTag) stageTag.textContent = `Escena ${currentScene + 1} de ${scenes.length} · ${sc.time}`;
-      if (stageTitle) stageTitle.textContent = sc.title;
-      if (stageVisual) stageVisual.textContent = sc.visualNote;
-      if (caption) caption.textContent = sc.narration;
+      if (stageTag) stageTag.textContent = `Parte ${currentScene + 1} de ${scenes.length} · ${sc.time}`;
+      if (stageTitle) {
+        stageTitle.classList.remove('kinetic-in');
+        void stageTitle.offsetWidth;
+        stageTitle.textContent = sc.title;
+        stageTitle.classList.add('kinetic-in');
+      }
+      if (stageVisual) {
+        stageVisual.classList.remove('kinetic-in');
+        void stageVisual.offsetWidth;
+        stageVisual.innerHTML = `<i class="fas fa-star" style="color:var(--to-orange);"></i> ${escapeHtml(sc.visualNote)}`;
+        stageVisual.classList.add('kinetic-in');
+      }
 
+      const cpHere = checkpoints.find(c => c.afterScene === currentScene);
+      if (pauseNotice) {
+        if (cpHere && !isCpPassed(cpHere.id)) {
+          pauseNotice.style.display = 'inline-flex';
+          pauseNotice.innerHTML = '<i class="fas fa-hand-paper"></i> Al finalizar esta parte se activará una pausa obligatoria';
+        } else {
+          pauseNotice.style.display = 'none';
+        }
+      }
+
+      updateDynamicCaption(0, 1);
       updateAudioMeter(0, 0);
       updateProgressBar();
     }
@@ -548,11 +624,13 @@
     function openCheckpointModal(cp) {
       stopAll();
       activeCheckpoint = cp;
+      const playBtn = container.querySelector('.scorm-play-btn');
+      if (playBtn) playBtn.disabled = true;
       const overlay = container.querySelector('.scorm-cp-overlay');
       const letters = ['A', 'B', 'C', 'D'];
       overlay.innerHTML = `
         <div class="scorm-cp-card">
-          <div class="scorm-cp-kicker"><i class="fas fa-pause-circle"></i> Pausa de análisis · Responde para continuar</div>
+          <div class="scorm-cp-kicker"><i class="fas fa-pause-circle"></i> Pausa obligatoria · Responde correctamente para continuar</div>
           ${cp.context ? `<div class="scorm-cp-context"><strong>Caso real:</strong> ${escapeHtml(cp.context)}</div>` : ''}
           <h4>${escapeHtml(cp.question)}</h4>
           <div class="scorm-cp-opts">
@@ -577,25 +655,28 @@
             btn.classList.add('right');
             fb.className = 'scorm-cp-fb show right';
             fb.innerHTML = `<strong><i class="fas fa-check-circle"></i> ¡Análisis acertado!</strong> ${escapeHtml(cp.feedbackOk)}
-              <div style="margin-top:10px;"><button type="button" class="btn-primary scorm-resume-btn"><i class="fas fa-play"></i> Continuar cápsula</button></div>`;
+              <div style="margin-top:10px;"><button type="button" class="btn-primary scorm-resume-btn"><i class="fas fa-play"></i> Continuar reproducción</button></div>`;
             updateModState(mod.id, st => {
               if (!st.videoPassed.includes(cp.id)) st.videoPassed.push(cp.id);
             });
-            notifyToast('¡Pausa MBE superada! +25 XP · Siguiente escena desbloqueada', 'success');
+            notifyToast('¡Pausa superada! +25 XP · Reproducción desbloqueada', 'success');
             updateProgressBar();
             fb.querySelector('.scorm-resume-btn').addEventListener('click', () => {
               overlay.classList.remove('show');
               activeCheckpoint = null;
+              if (playBtn) playBtn.disabled = false;
               if (currentScene < scenes.length - 1) {
                 currentScene++;
                 renderScene();
                 playCurrentScene();
+              } else {
+                notifyToast('¡Recurso audiovisual completado! Continúa con el mapa interactivo.', 'success');
               }
             });
           } else {
             btn.classList.add('wrong');
             fb.className = 'scorm-cp-fb show wrong';
-            fb.innerHTML = `<strong><i class="fas fa-times-circle"></i> Contrasta la evidencia:</strong> ${escapeHtml(cp.feedbackRetry)} Analiza de nuevo las opciones para desbloquear el avance.`;
+            fb.innerHTML = `<strong><i class="fas fa-times-circle"></i> Contrasta la evidencia:</strong> ${escapeHtml(cp.feedbackRetry)} Debes acertar para desbloquear la siguiente parte.`;
           }
         });
       });
@@ -607,12 +688,13 @@
         if (!st.scenesWatched.includes(currentScene)) st.scenesWatched.push(currentScene);
       });
       if (!wasWatched) {
-        notifyToast(`Escena ${currentScene + 1}/${scenes.length} verificada en tiempo real (+15 XP)`, 'info');
+        notifyToast(`Parte ${currentScene + 1}/${scenes.length} completada (+15 XP)`, 'info');
       }
       updateProgressBar();
 
       const cpHere = checkpoints.find(c => c.afterScene === currentScene);
       if (cpHere && !isCpPassed(cpHere.id)) {
+        // Detención obligatoria: jamás avanza sin responder correctamente
         openCheckpointModal(cpHere);
         return;
       }
@@ -622,21 +704,22 @@
         if (playing) playCurrentScene();
       } else {
         stopAll();
-        notifyToast('¡Cápsula SCORM completada al 100 %! Continúa con el diagrama interactivo.', 'success');
+        notifyToast('¡Recurso audiovisual completado! Continúa con el mapa interactivo.', 'success');
       }
     }
 
     function startRealtimeFallback(sc) {
-      // Strict real-time pacing (~14 chars/sec, min 10 s) when audio cannot load offline
       fallbackDuration = Math.max(10, Math.round(sc.narration.length / 14));
       fallbackElapsed = 0;
       updateAudioMeter(0, fallbackDuration);
+      updateDynamicCaption(0, fallbackDuration);
       if (fallbackInterval) clearInterval(fallbackInterval);
       fallbackInterval = setInterval(() => {
-        if (!playing) { clearInterval(fallbackInterval); fallbackInterval = null; return; }
+        if (!playing || activeCheckpoint) { clearInterval(fallbackInterval); fallbackInterval = null; return; }
         fallbackElapsed += 1;
         updateModState(mod.id, st => { st.secondsEngaged = (st.secondsEngaged || 0) + 1; });
         updateAudioMeter(fallbackElapsed, fallbackDuration);
+        updateDynamicCaption(fallbackElapsed, fallbackDuration);
         if (fallbackElapsed >= fallbackDuration) {
           clearInterval(fallbackInterval);
           fallbackInterval = null;
@@ -647,11 +730,18 @@
 
     function playCurrentScene() {
       if (activeCheckpoint) return;
+      const blocker = firstBlockingCpBefore(currentScene);
+      if (blocker) {
+        openCheckpointModal(blocker);
+        return;
+      }
       playing = true;
       const playBtn = container.querySelector('.scorm-play-btn');
       if (playBtn) playBtn.innerHTML = '<i class="fas fa-pause"></i> Pausar';
       const eq = container.querySelector('.scorm-eq');
       if (eq) eq.classList.add('playing');
+      const stage = container.querySelector('.scorm-stage');
+      if (stage) stage.classList.add('is-playing');
 
       const sc = scenes[currentScene];
       if (sc.audio) {
@@ -659,17 +749,18 @@
           audioEl.pause();
           audioEl.src = sc.audio;
           audioEl.muted = muted;
-          audioEl.playbackRate = 1.0; // Strictly locked at 1.0x
+          audioEl.playbackRate = 1.0;
           lastSecondStamp = 0;
 
           audioEl.onratechange = () => {
             if (audioEl.playbackRate !== 1.0) audioEl.playbackRate = 1.0;
           };
           audioEl.ontimeupdate = () => {
-            if (!playing) return;
+            if (!playing || activeCheckpoint) return;
             const cur = audioEl.currentTime || 0;
             const dur = audioEl.duration || 0;
             updateAudioMeter(cur, dur);
+            updateDynamicCaption(cur, dur);
             const whole = Math.floor(cur);
             if (whole > lastSecondStamp) {
               const delta = Math.min(2, whole - lastSecondStamp);
@@ -678,16 +769,16 @@
             }
           };
           audioEl.onended = () => {
-            if (playing) afterSceneFinished();
+            if (playing && !activeCheckpoint) afterSceneFinished();
           };
           audioEl.onerror = () => {
-            if (playing) startRealtimeFallback(sc);
+            if (playing && !activeCheckpoint) startRealtimeFallback(sc);
           };
 
           const playPromise = audioEl.play();
           if (playPromise && typeof playPromise.catch === 'function') {
             playPromise.catch(() => {
-              if (playing) startRealtimeFallback(sc);
+              if (playing && !activeCheckpoint) startRealtimeFallback(sc);
             });
           }
         } catch (e) {
@@ -728,11 +819,15 @@
         </div>
 
         <div class="scorm-stage full-cinema">
-          <img class="scorm-stage-img ken-burns" src="${escapeHtml(mod.coverImage || 'assets/illustrations/hero_docente_to.jpg')}" alt="${escapeHtml(cleanTitle)}">
+          <img class="scorm-stage-img motion-0" src="${escapeHtml(mod.coverImage || 'assets/illustrations/hero_docente_to.jpg')}" alt="${escapeHtml(cleanTitle)}">
           <div class="scorm-stage-scrim"></div>
+          <div class="scorm-motion-aura" aria-hidden="true"></div>
           <div class="scorm-stage-hud">
             <div class="scorm-hud-top">
-              <span class="scorm-stage-tag">Parte 1 de ${scenes.length}</span>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="scorm-stage-tag">Parte 1 de ${scenes.length}</span>
+                <span class="scorm-pause-notice" style="display:none;"></span>
+              </div>
               <div class="scorm-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
             </div>
             <h5 class="scorm-stage-title"></h5>

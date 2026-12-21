@@ -368,11 +368,13 @@
       <div class="badge-shelf">
         ${window.TO_BADGES.defs.map(b => {
           const earned = state.earnedBadges.includes(b.id);
+          const sc = state.scores[b.moduleId] || 100;
           return `
             <div class="badge-card ${earned ? 'earned' : 'locked'}" data-goto="${b.moduleId}" title="${escapeHtml(b.description)}">
               <div class="badge-svg-wrap">${window.TO_BADGES.getBadgeSvg(b.id)}</div>
               <h4>${escapeHtml(b.title)}</h4>
               <div class="badge-status">${earned ? 'Desbloqueada' : 'Pendiente'}</div>
+              ${earned ? `<button type="button" class="btn-badge-resend" data-send-badge="${b.id}" data-score="${sc}"><i class="fas fa-paper-plane"></i> PDF / Correo</button>` : ''}
             </div>`;
         }).join('')}
       </div>
@@ -432,7 +434,16 @@
       btn.addEventListener('click', () => showModule(btn.dataset.open));
     });
     wrap.querySelectorAll('[data-goto]').forEach(card => {
-      card.addEventListener('click', () => showModule(card.dataset.goto));
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('[data-send-badge]')) return;
+        showModule(card.dataset.goto);
+      });
+    });
+    wrap.querySelectorAll('[data-send-badge]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        window.TO_BADGES.showCelebration(btn.dataset.sendBadge, Number(btn.dataset.score || 100));
+      });
     });
   }
 
