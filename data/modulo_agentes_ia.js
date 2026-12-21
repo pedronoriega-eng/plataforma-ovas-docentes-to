@@ -98,43 +98,87 @@ window.TO_OVA_MODULES.push({
     imageGallery: [],
     interactiveDiagram: {
       title: 'Diagrama interactivo: Anatomía de un Agente de IA Docente (100 % en Español)',
-      instructions: 'Explora los cuatro cuadrantes alrededor del docente y responde los contrastes rápidos.',
+      instructions: 'Explora los 4 cuadrantes alrededor del docente y resuelve los dos casos MBE de diseño agéntico.',
       svgKey: 'diag-ia',
       hotspots: [
-        { id: 'ia-hs1', x: 20, y: 36, label: '1. Fundamentos y herramientas (L01–L04)', text: 'Define primero si realmente necesitas un agente y delega los cálculos o consultas exactas a funciones reales en lugar de estimarlos en texto.', check: { question: 'Si solo necesitas sumar cada viernes una columna fija en una hoja de Excel idéntica, ¿necesitas un enjambre de cuatro agentes?', options: ['No: basta una fórmula o script determinista simple.', 'Sí: entre más agentes autónomos, mejor incluso para una suma fija.'], correct: 0, feedbackOk: 'Exacto: la Lección 01 recomienda usar software simple cuando la regla es fija.', feedbackRetry: 'Los agentes se reservan para flujos con múltiples pasos y herramientas dinámicas, no para una suma fija.' } },
-        { id: 'ia-hs2', x: 80, y: 36, label: '2. Contexto, RAG y memoria (L05, L09, L12, L13)', text: 'Ordena las fuentes oficiales vigentes, recupera fragmentos con cita verificable, hace autochequeo metacognitivo y recuerda avances previos del estudiante.' },
-        { id: 'ia-hs3', x: 20, y: 76, label: '3. Planificación y multiagentes (L06–L08, L11, L14)', text: 'Divide una meta grande en pasos semanales, reparte funciones entre agentes acotados (como SAT-V) y conecta sistemas con protocolos abiertos MCP y A2A.' },
-        { id: 'ia-hs4', x: 80, y: 76, label: '4. Producción local y seguridad (L10, L15–L18)', text: 'Mide desempeño y costos, prioriza agentes locales para datos sensibles y guarda recibos criptográficos auditables.', check: { question: '¿Quién conserva siempre la decisión ética, afectiva y evaluativa final en un flujo agéntico universitario?', options: ['El docente humano mediante supervisión directa.', 'El agente autónomo sin revisión previa.'], correct: 0, feedbackOk: 'Correcto: en educación superior el docente siempre está en el centro.', feedbackRetry: 'Ningún agente reemplaza la responsabilidad ética y pedagógica del docente.' } }
+        {
+          id: 'ia-hs1', x: 6, y: 26, label: '1. Fundamentos y herramientas (L01–L04)',
+          text: 'Define primero si realmente necesitas un agente y delega los cálculos o consultas exactas a funciones reales en lugar de estimarlos en texto.',
+          check: {
+            context: 'Una coordinación académica quiere automatizar el cálculo semanal de horas de monitoría en una hoja de cálculo de columnas fijas. Un proveedor sugiere contratar una arquitectura de cuatro agentes en nube con memoria persistente.',
+            question: 'Aplicando el criterio de pertinencia de la Lección 01, ¿qué decisión resulta más rigurosa?',
+            options: [
+              'Adoptar los cuatro agentes para que justifiquen en prosa cada suma y aprendan patrones de meses anteriores.',
+              'Usar una fórmula o script determinista simple, reservando los agentes para flujos con ambigüedad y herramientas dinámicas.',
+              'Implementar un solo agente con RAG agéntico que consulte tutoriales de Excel cada viernes antes de calcular.',
+              'Sustituir los agentes en nube por un agente de navegador que haga clic en cada celda de la hoja de cálculo.'
+            ],
+            correct: 1,
+            feedbackOk: 'Exacto: la Lección 01 advierte no añadir complejidad ni costo agéntico cuando una regla fija se resuelve mejor con software determinista.',
+            feedbackRetry: 'Para una suma fija sobre columnas idénticas, cualquier arquitectura agéntica sobra y añade riesgo innecesario.'
+          }
+        },
+        { id: 'ia-hs2', x: 67, y: 26, label: '2. Contexto, RAG y memoria (L05, L09, L12, L13)', text: 'Ordena las fuentes oficiales vigentes, recupera fragmentos con cita verificable, hace autochequeo metacognitivo y recuerda avances previos del estudiante.' },
+        { id: 'ia-hs3', x: 6, y: 66, label: '3. Planificación y multiagentes (L06–L08, L11, L14)', text: 'Divide una meta grande en pasos semanales, reparte funciones entre agentes acotados (como SAT-V) y conecta sistemas con protocolos abiertos MCP y A2A.' },
+        {
+          id: 'ia-hs4', x: 67, y: 66, label: '4. Producción local y seguridad (L10, L15–L18)',
+          text: 'Mide desempeño y costos, prioriza agentes locales para datos sensibles y guarda recibos criptográficos auditables.',
+          check: {
+            context: 'Un equipo diseña un flujo multiagente que prepara borradores de retroalimentación y detecta alertas de desempeño en un curso virtual. Quieren configurar el envío directo de notas definitivas sin revisión del profesor para ahorrar tiempo.',
+            question: '¿Qué principio transversal de agentes confiables (Lección 06) y del Estatuto Docente se vulneraría con esa configuración?',
+            options: [
+              'La interoperabilidad abierta de protocolos MCP y A2A entre el aula virtual y el sistema académico.',
+              'La capacidad de memoria persistente para recordar las notas obtenidas en cortes anteriores.',
+              'La supervisión humana directa (Human-in-the-Loop), pues la decisión ética, afectiva y evaluativa final pertenece al docente.',
+              'El límite técnico de ejecución de agentes locales cuando el curso supera cincuenta estudiantes matriculados.'
+            ],
+            correct: 2,
+            feedbackOk: 'Correcto: en educación superior el docente permanece en el centro de toda decisión evaluativa y de acompañamiento.',
+            feedbackRetry: 'El problema central no es técnico ni de memoria, sino ético y normativo: nunca se delega la calificación definitiva sin supervisión humana.'
+          }
+        }
       ]
     },
     video: {
       title: 'Cápsula SCORM: Cómo diseñar agentes de IA útiles, seguros y humanos',
-      duration: '3 min interactivos · Voz es-CO',
-      description: 'Recorrido audiovisual completo en español de Colombia por las cuatro estaciones del curso de Agentes de IA, con dos pausas interactivas obligatorias.',
+      duration: '3 min interactivos · Voz neural es-CO',
+      description: 'Recorrido audiovisual completo en español de Colombia por las cuatro estaciones del curso de Agentes de IA, con dos pausas MBE obligatorias.',
       scriptScenes: [
-        { time: '00:00', title: 'Más allá de un chat improvisado', narration: 'Un modelo de lenguaje solo responde texto. Un agente combina instrucciones claras, herramientas exactas, memoria y supervisión humana para ayudarte a resolver pasos concretos de tu labor docente.', visualNote: 'Diferencia entre chat suelto y agente estructurado.', image: 'assets/illustrations/m7_agentes_ia.jpg' },
-        { time: '00:45', title: 'Contexto limpio y búsqueda verificada', narration: 'Cuando ordenas el contexto del curso y aplicas RAG agéntico, el asistente consulta únicamente las lecturas y decretos aprobados, evitando referencias inventadas.', visualNote: 'Ingeniería de contexto + búsqueda verificada en español.', image: 'assets/illustrations/m5_investigacion.jpg' },
-        { time: '01:30', title: 'Dividir roles como en SAT-V', narration: 'En vez de pedirle todo a un solo asistente, separas responsabilidades: uno extrae datos limpios, otro verifica reglas y otro redacta el borrador. Si algo falla, sabes exactamente dónde ajustar.', visualNote: 'Flujo multiagente auditable.', image: 'assets/illustrations/m4_bienestar.jpg' },
-        { time: '02:15', title: 'El docente siempre en el centro', narration: 'Ya sea con agentes locales para cuidar datos o con protocolos abiertos MCP y A2A, la regla de oro no cambia: la última palabra evaluativa y el acompañamiento humano siempre son nuestros.', visualNote: 'Supervisión humana directa y recibos verificables.', image: 'assets/illustrations/hero_docente_to.jpg' }
+        { time: '00:00', title: 'Más allá de un chat improvisado', narration: 'Un modelo de lenguaje solo responde texto. Un agente combina instrucciones claras, herramientas exactas, memoria y supervisión humana para ayudarte a resolver pasos concretos de tu labor docente.', visualNote: 'Diferencia entre chat suelto y agente estructurado.', image: 'assets/illustrations/m7_agentes_ia.jpg', audio: 'assets/audio/m7_s0.mp3' },
+        { time: '00:45', title: 'Contexto limpio y búsqueda verificada', narration: 'Cuando ordenas el contexto del curso y aplicas RAG agéntico, el asistente consulta únicamente las lecturas y decretos aprobados, evitando referencias inventadas.', visualNote: 'Ingeniería de contexto + búsqueda verificada en español.', image: 'assets/illustrations/m5_investigacion.jpg', audio: 'assets/audio/m7_s1.mp3' },
+        { time: '01:30', title: 'Dividir roles como en SAT-V', narration: 'En vez de pedirle todo a un solo asistente, separas responsabilidades: uno extrae datos limpios, otro verifica reglas y otro redacta el borrador. Si algo falla, sabes exactamente dónde ajustar.', visualNote: 'Flujo multiagente auditable.', image: 'assets/illustrations/m4_bienestar.jpg', audio: 'assets/audio/m7_s2.mp3' },
+        { time: '02:15', title: 'El docente siempre en el centro', narration: 'Ya sea con agentes locales para cuidar datos o con protocolos abiertos MCP y A2A, la regla de oro no cambia: la última palabra evaluativa y el acompañamiento humano siempre son nuestros.', visualNote: 'Supervisión humana directa y recibos verificables.', image: 'assets/illustrations/hero_docente_to.jpg', audio: 'assets/audio/m7_s3.mp3' }
       ],
       checkpoints: [
         {
           id: 'ia-cp1',
           afterScene: 1,
-          question: '¿Qué combinación evita que un asistente de estudio invente definiciones fuera de las lecturas oficiales?',
-          options: ['Ingeniería de contexto + búsqueda verificada (RAG agéntico).', 'Subir al máximo la aleatoriedad del modelo sin anexar lecturas.'],
-          correct: 0,
-          feedbackOk: 'Muy bien: delimitar fuentes y exigir recuperación verificable frena las alucinaciones.',
-          feedbackRetry: 'Sin contexto curado ni recuperación verificable, el modelo tiende a completar de memoria.'
+          context: 'Un docente construye un tutor de apoyo para preparar un parcial sobre el Decreto 1330 de 2019. Al probarlo, nota que el chat mezcla normas de otros países con artículos inexistentes cuando el estudiante pregunta por condiciones de calidad.',
+          question: '¿Qué combinación de patrones del curso de Microsoft corrige de raíz esa fuga de rigor?',
+          options: [
+            'Aumentar la creatividad del modelo y pedirle en el prompt inicial que use un tono más formal y académico.',
+            'Combinar Ingeniería de Contexto (delimitando el alcance oficial) con RAG agéntico (recuperando y verificando fragmentos reales).',
+            'Añadir memoria de largo plazo (Lección 13) para que el chat recuerde las respuestas incorrectas dadas en sesiones previas.',
+            'Migrar el mismo prompt sin fuentes a un agente de navegador para que copie respuestas desde foros abiertos en internet.'
+          ],
+          correct: 1,
+          feedbackOk: 'Muy bien: delimitar el contexto oficial y exigir recuperación verificada frena la mezcla de normas ajenas y las alucinaciones.',
+          feedbackRetry: 'El tono formal, la memoria sin verificación o los foros abiertos no garantizan rigor normativo; se requiere contexto curado + RAG agéntico.'
         },
         {
           id: 'ia-cp2',
           afterScene: 3,
-          question: '¿Para qué sirven los protocolos MCP y A2A junto con los recibos verificables (Lecciones 11 y 18)?',
-          options: ['Para conectar herramientas y agentes de forma estándar y auditar cada acción ejecutada.', 'Para ocultar qué fuentes consultó el agente durante el curso.'],
-          correct: 0,
-          feedbackOk: 'Exacto: interoperabilidad ordenada y trazabilidad verificable para la institución.',
-          feedbackRetry: 'MCP/A2A estandarizan integraciones y los recibos criptográficos garantizan auditoría transparente.'
+          context: 'Una universidad conecta agentes con su biblioteca digital, su sistema de proyectos y su calendario. La auditoría de TI exige evitar integraciones artesanales frágiles y poder comprobar exactamente qué herramienta consultó cada agente y con qué autorización.',
+          question: '¿Qué pareja de prácticas del curso de Microsoft responde directamente a ambos requerimientos?',
+          options: [
+            'Agentes locales (Lección 17) sin registro de actividad y automatización visual por pantalla (Lección 15).',
+            'Diseño de planificación semanal (Lección 07) combinado con resúmenes metacognitivos en texto libre (Lección 09).',
+            'Protocolos abiertos MCP y A2A (Lección 11) para interoperabilidad estándar, más recibos criptográficos (Lección 18) para auditoría.',
+            'Escalado automático en la nube (Lección 16) acompañado de memoria compartida sin control de privilegios.'
+          ],
+          correct: 2,
+          feedbackOk: 'Exacto: MCP y A2A estandarizan la conexión entre sistemas y los recibos verificables sostienen la auditoría transparente.',
+          feedbackRetry: 'Para interoperabilidad estándar y trazabilidad auditable la respuesta está en los protocolos MCP/A2A (L11) y los recibos criptográficos (L18).'
         }
       ]
     }

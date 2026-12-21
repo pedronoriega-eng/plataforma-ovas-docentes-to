@@ -19,6 +19,85 @@
       container.innerHTML = '<p>No hay reactivos cargados para este módulo.</p>';
       return;
     }
+
+    const readiness = window.TO_SCORM && typeof window.TO_SCORM.isModuleReadyForEval === 'function'
+      ? window.TO_SCORM.isModuleReadyForEval(mod)
+      : { ready: true };
+
+    if (!readiness.ready) {
+      const pctDone = Math.round(
+        ((readiness.scenesDone + readiness.cpDone + readiness.hsDone + readiness.hsCheckDone) /
+          Math.max(1, readiness.scenesTotal + readiness.cpTotal + readiness.hsTotal + readiness.hsCheckTotal)) * 100
+      );
+      container.innerHTML = `
+        <div class="scorm-gate-card">
+          <div class="scorm-gate-head">
+            <div class="scorm-gate-icon"><i class="fas fa-shield-alt"></i></div>
+            <div>
+              <span class="scorm-gate-kicker">Verificación obligatoria de aprendizaje SCORM</span>
+              <h3>Completa la experiencia multimedia antes de presentar la evaluación MBE</h3>
+              <p>Para garantizar una apropiación real (y evitar avanzar en menos de un minuto sin recorrer los contenidos), la evaluación y tu medalla se desbloquean al cumplir las 4 evidencias de estudio en tiempo real.</p>
+            </div>
+          </div>
+
+          <div class="scorm-gate-meter">
+            <div class="scorm-gate-meter-top">
+              <span>Avance verificado del módulo</span>
+              <strong>${pctDone}%</strong>
+            </div>
+            <div class="scorm-gate-track"><div class="scorm-gate-fill" style="width:${pctDone}%;"></div></div>
+          </div>
+
+          <div class="scorm-gate-grid">
+            <div class="scorm-gate-item ${readiness.scenesDone >= readiness.scenesTotal ? 'done' : ''}">
+              <i class="fas ${readiness.scenesDone >= readiness.scenesTotal ? 'fa-check-circle' : 'fa-headphones'}"></i>
+              <div>
+                <strong>Cápsula audiovisual en tiempo real</strong>
+                <span>${readiness.scenesDone} de ${readiness.scenesTotal} escenas reproducidas al 100 % (1.0x sin adelanto)</span>
+              </div>
+            </div>
+            <div class="scorm-gate-item ${readiness.cpDone >= readiness.cpTotal ? 'done' : ''}">
+              <i class="fas ${readiness.cpDone >= readiness.cpTotal ? 'fa-check-circle' : 'fa-pause-circle'}"></i>
+              <div>
+                <strong>Pausas MBE en cápsula SCORM</strong>
+                <span>${readiness.cpDone} de ${readiness.cpTotal} casos situacionales aprobados</span>
+              </div>
+            </div>
+            <div class="scorm-gate-item ${readiness.hsDone >= readiness.hsTotal ? 'done' : ''}">
+              <i class="fas ${readiness.hsDone >= readiness.hsTotal ? 'fa-check-circle' : 'fa-map-marked-alt'}"></i>
+              <div>
+                <strong>Diagrama interactivo en español</strong>
+                <span>${readiness.hsDone} de ${readiness.hsTotal} nodos explorados</span>
+              </div>
+            </div>
+            <div class="scorm-gate-item ${readiness.hsCheckDone >= readiness.hsCheckTotal ? 'done' : ''}">
+              <i class="fas ${readiness.hsCheckDone >= readiness.hsCheckTotal ? 'fa-check-circle' : 'fa-bolt'}"></i>
+              <div>
+                <strong>Contrastes MBE sobre el diagrama</strong>
+                <span>${readiness.hsCheckDone} de ${readiness.hsCheckTotal} casos de análisis superados</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="scorm-gate-cta">
+            <button type="button" class="btn-orange" id="btnGoToScorm_${mod.id}">
+              <i class="fas fa-play-circle"></i> Ir a 3. Mapa y Multimedia para completar
+            </button>
+            <span class="scorm-gate-time"><i class="far fa-clock"></i> Tiempo real verificado en este módulo: <strong>${Math.floor((readiness.secondsEngaged || 0) / 60)}m ${(readiness.secondsEngaged || 0) % 60}s</strong></span>
+          </div>
+        </div>
+      `;
+      const goBtn = document.getElementById(`btnGoToScorm_${mod.id}`);
+      if (goBtn) {
+        goBtn.addEventListener('click', () => {
+          const tab3 = document.querySelector('.ova-tab[data-tab="2"]');
+          if (tab3) tab3.click();
+          window.scrollTo({ top: 180, behavior: 'smooth' });
+        });
+      }
+      return;
+    }
+
     const ev = mod.evaluacion;
     const total = ev.questions.length;
     const passing = ev.passingScorePct || 80;

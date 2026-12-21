@@ -115,43 +115,87 @@ window.TO_OVA_MODULES.push({
     imageGallery: [],
     interactiveDiagram: {
       title: 'Diagrama interactivo: COLLEGIUM, Portal CTO y RAG Agéntico en Español',
-      instructions: 'Explora los componentes de la ruta investigativa e innovadora en la Tecnológica del Oriente.',
+      instructions: 'Explora los 4 nodos del diagrama y supera los dos casos de contraste MBE para avanzar hacia la evaluación.',
       svgKey: 'diag-m5',
       hotspots: [
-        { id: 'm5-hs1', x: 18, y: 38, label: '1. Tres líneas institucionales', text: 'Todo proyecto de aula, semillero o experiencia significativa se cruza con: Gestión Social y Sostenibilidad; Productividad e Innovación; o Educación e Inclusión Social.' },
-        { id: 'm5-hs2', x: 50, y: 38, label: '2. Bucle de RAG agéntico (Lección 05)', text: 'Recupera fragmentos de PDFs y DOIs verificables, evalúa si la evidencia alcanza y evita inventar citas antes de formatear en APA 7.ª edición.', check: { question: '¿Qué diferencia un flujo de RAG agéntico de un chat convencional al construir un estado del arte?', options: ['Consulta fuentes reales, evalúa si la evidencia es suficiente y solo sintetiza con citas comprobables.', 'Inventa títulos de artículos que suenan parecidos a autores conocidos.'], correct: 0, feedbackOk: 'Exacto: el bucle reflexivo de búsqueda y verificación frena las referencias falsas.', feedbackRetry: 'El objetivo del RAG agéntico es anclar cada afirmación en evidencia verificable.' } },
-        { id: 'm5-hs3', x: 82, y: 38, label: '3. Portal CTO e integridad (RLS)', text: 'Radicados EXP- e INN-, autoguardado cada 15 segundos en borrador, filtro mínimo 80 %, anexos hasta 5 MB y bloqueo inalterable al pasar a "aprobado".' },
-        { id: 'm5-hs4', x: 50, y: 76, label: '4. Filtro de innovación (Oslo / Minciencias)', text: 'Solo clasifica como innovación una mejora sustancial verificable. Cambios estéticos o actualizar versiones de formatos quedan excluidos.', check: { question: '¿Actualizar la versión y colores de un formato de asistencia cuenta como innovación de proceso?', options: ['No: cambios estéticos y versiones de documentos internos están excluidos.', 'Sí: todo ajuste visual en un formato institucional es innovación.'], correct: 0, feedbackOk: 'Correcto: la Guía Orientadora descarta expresamente cambios estéticos y versiones documentales rutinarias.', feedbackRetry: 'Según el Manual de Oslo y la Guía TO, cambios estéticos o actualizaciones de formatos no son innovación.' } }
+        { id: 'm5-hs1', x: 6, y: 26, label: '1. Tres líneas institucionales', text: 'Todo proyecto de aula, semillero o experiencia significativa se cruza con: Gestión Social y Sostenibilidad; Productividad e Innovación; o Educación e Inclusión Social.' },
+        {
+          id: 'm5-hs2', x: 38, y: 26, label: '2. Bucle de RAG agéntico (Lección 05)',
+          text: 'Recupera fragmentos de PDFs y DOIs verificables, evalúa si la evidencia alcanza y evita inventar citas antes de formatear en APA 7.ª edición.',
+          check: {
+            context: 'Un semillero le pide a un asistente redactar el estado del arte sobre seguridad laboral con IA. El borrador tiene fluidez académica y cita tres artículos de autores reconocidos, pero los DOI devuelven error 404.',
+            question: '¿Qué paso del flujo de RAG agéntico faltó antes de entregar el borrador al Comité de Ética?',
+            options: [
+              'Aumentar el tamaño de la ventana de contexto para incluir más páginas del borrador en la misma consulta.',
+              'Recuperar fragmentos reales desde fuentes indexadas y verificar si la evidencia alcanza antes de redactar cada cita.',
+              'Solicitar al mismo modelo que reescriba los títulos de los artículos en formato APA 7.ª sin consultar bases externas.',
+              'Ejecutar el asistente en modo local para impedir que los enlaces rotos aparezcan en el documento final.'
+            ],
+            correct: 1,
+            feedbackOk: 'Exacto: el RAG agéntico verifica suficiencia documental sobre fuentes recuperadas reales, evitando alucinaciones plausibles.',
+            feedbackRetry: 'Ni mayor contexto, ni formato APA cosmético ni ejecución local garantizan que la fuente exista; la clave es el bucle de recuperación y verificación documental.'
+          }
+        },
+        { id: 'm5-hs3', x: 70, y: 26, label: '3. Portal CTO e integridad (RLS)', text: 'Radicados EXP- e INN-, autoguardado cada 15 segundos en borrador, filtro mínimo 80 %, anexos hasta 5 MB y bloqueo inalterable al pasar a "aprobado".' },
+        {
+          id: 'm5-hs4', x: 6, y: 64, label: '4. Filtro de innovación (Oslo / Minciencias)',
+          text: 'Solo clasifica como innovación una mejora sustancial verificable. Cambios estéticos o actualizar versiones de formatos quedan excluidos.',
+          check: {
+            context: 'Una dependencia rediseña la plantilla de asistencia de laboratorios con nueva paleta corporativa, código de versión 5.0 y firma digital en PDF, y solicita radicarla como "Innovación de proceso" en el Portal CTO.',
+            question: 'Con base en el Manual de Oslo y la Guía Orientadora de Innovaciones de la TO, ¿qué decisión corresponde?',
+            options: [
+              'Aprobarla como innovación de proceso porque incorpora firma digital y mejora la presentación visual del registro.',
+              'Aceptarla como innovación organizativa siempre que supere el 80 % en el panel de calidad y respete el límite de 5 MB.',
+              'Descartarla como innovación, pues cambios estéticos y actualizaciones de versiones de formatos de gestión están excluidos.',
+              'Radicarla como innovación comercial para evidenciar modernización documental ante pares de acreditación.'
+            ],
+            correct: 2,
+            feedbackOk: 'Correcto: la Guía Orientadora excluye expresamente cambios estéticos y versiones rutinarias de formatos del sistema de gestión.',
+            feedbackRetry: 'Cumplir requisitos técnicos del portal o renovar el diseño visual no constituye una mejora sustancial de proceso según Oslo y Minciencias.'
+          }
+        }
       ]
     },
     video: {
       title: 'Cápsula SCORM: Del proyecto de aula a producto científico en COLLEGIUM',
-      duration: '3 min interactivos · Voz es-CO',
-      description: 'Cápsula narrada en español de Colombia sobre líneas de investigación, criterio de innovación, Portal CTO y búsqueda verificada con IA, con dos pausas interactivas.',
+      duration: '3 min interactivos · Voz neural es-CO',
+      description: 'Cápsula narrada en español de Colombia sobre líneas de investigación, criterio de innovación, Portal CTO y búsqueda verificada con IA, con dos pausas MBE.',
       scriptScenes: [
-        { time: '00:00', title: 'Evitar que el talento se quede en una carpeta', narration: 'Cada semestre nacen grandes trabajos en clase que se pierden al terminar el bloque. El Proyecto Integrador I+D+i los conecta con las tres líneas institucionales y el grupo COLLEGIUM.', visualNote: 'Puente entre aula, semilleros y grupo COLLEGIUM.', image: 'assets/illustrations/m5_investigacion.jpg' },
-        { time: '00:45', title: '¿Qué sí cuenta como innovación?', narration: 'La Guía Orientadora basada en el Manual de Oslo y Minciencias exige novedad verificable en producto, proceso, organización o comercialización. Un simple cambio estético o de versión no clasifica.', visualNote: 'Filtro de innovación con criterios claros en español.', image: 'assets/illustrations/m2_calidad.jpg' },
-        { time: '01:30', title: 'Búsqueda verificada sin inventar citas', narration: 'En investigación, una sola referencia falsa destruye la credibilidad. El RAG agéntico consulta bases y PDFs reales, comprueba si alcanzan para responder y exige tu revisión final en APA séptima edición.', visualNote: 'Bucle de búsqueda y verificación bibliográfica.', image: 'assets/illustrations/m7_agentes_ia.jpg' },
-        { time: '02:15', title: 'Portal CTO y seguridad auditable', narration: 'En el Portal CTO trabajas en borrador con autoguardado; cuando Coordinación aprueba el radicado EXP o INN, el registro queda inalterable para auditoría de pares y Minciencias.', visualNote: 'Trazabilidad segura y Comité de Ética y Editorial.', image: 'assets/illustrations/m5_investigacion.jpg' }
+        { time: '00:00', title: 'Evitar que el talento se quede en una carpeta', narration: 'Cada semestre nacen grandes trabajos en clase que se pierden al terminar el bloque. El Proyecto Integrador I+D+i los conecta con las tres líneas institucionales y el grupo COLLEGIUM.', visualNote: 'Puente entre aula, semilleros y grupo COLLEGIUM.', image: 'assets/illustrations/m5_investigacion.jpg', audio: 'assets/audio/m5_s0.mp3' },
+        { time: '00:45', title: '¿Qué sí cuenta como innovación?', narration: 'La Guía Orientadora basada en el Manual de Oslo y Minciencias exige novedad verificable en producto, proceso, organización o comercialización. Un simple cambio estético o de versión no clasifica.', visualNote: 'Filtro de innovación con criterios claros en español.', image: 'assets/illustrations/m2_calidad.jpg', audio: 'assets/audio/m5_s1.mp3' },
+        { time: '01:30', title: 'Búsqueda verificada sin inventar citas', narration: 'En investigación, una sola referencia falsa destruye la credibilidad. El RAG agéntico consulta bases y PDFs reales, comprueba si alcanzan para responder y exige tu revisión final en APA séptima edición.', visualNote: 'Bucle de búsqueda y verificación bibliográfica.', image: 'assets/illustrations/m7_agentes_ia.jpg', audio: 'assets/audio/m5_s2.mp3' },
+        { time: '02:15', title: 'Portal CTO y seguridad auditable', narration: 'En el Portal CTO trabajas en borrador con autoguardado; cuando Coordinación aprueba el radicado EXP o INN, el registro queda inalterable para auditoría de pares y Minciencias.', visualNote: 'Trazabilidad segura y Comité de Ética y Editorial.', image: 'assets/illustrations/m5_investigacion.jpg', audio: 'assets/audio/m5_s3.mp3' }
       ],
       checkpoints: [
         {
           id: 'm5-cp1',
           afterScene: 1,
-          question: '¿Qué iniciativa SÍ puede radicarse como innovación en el Portal CTO?',
-          options: ['Un nuevo método de diagnóstico que reduce sustancialmente tiempos y errores en una pyme.', 'Cambiar el color del encabezado de un formato de asistencia.'],
-          correct: 0,
-          feedbackOk: 'Exacto: aporta una mejora sustancial y verificable frente a lo existente.',
-          feedbackRetry: 'Recuerda: los cambios puramente estéticos no cumplen el criterio de innovación.'
+          context: 'Tres programas presentan postulaciones al Portal CTO: (1) reemplazo de diez computadores antiguos por modelos iguales, (2) actualización de versión del formato de tutorías y (3) un protocolo de inspección asistida que reduce en 40 % los errores de inventario en pymes locales.',
+          question: 'Según la Guía Orientadora de Innovaciones (Oslo / DANE / Minciencias), ¿cuál postulación cumple el criterio real de innovación?',
+          options: [
+            'La reposición de los diez computadores, porque renueva la infraestructura tecnológica necesaria para investigar.',
+            'El protocolo de inspección asistida, porque introduce una mejora sustancial y verificable en un proceso productivo.',
+            'La actualización del formato de tutorías, siempre que se acompañe de actas de socialización y anexos en PDF.',
+            'Las tres iniciativas, dado que cualquier mejora operativa interna fortalece la trazabilidad del grupo COLLEGIUM.'
+          ],
+          correct: 1,
+          feedbackOk: 'Exacto: solo el protocolo de inspección aporta novedad verificable frente a lo existente; reposiciones idénticas y versiones de formatos están excluidas.',
+          feedbackRetry: 'Revisa los criterios de exclusión de la Guía Orientadora: reponer equipos equivalentes o actualizar versiones documentales no califica como innovación.'
         },
         {
           id: 'm5-cp2',
           afterScene: 3,
-          question: '¿Qué sucede con una ficha en el Portal CTO cuando Coordinación de Investigaciones la pasa a estado "aprobado"?',
-          options: ['Queda abierta para que cualquier visitante la borre o edite.', 'Se bloquea la edición pública y el borrado para garantizar inalterabilidad auditable.'],
-          correct: 1,
-          feedbackOk: 'Muy bien: la seguridad a nivel de fila (RLS) protege la trazabilidad del repositorio final.',
-          feedbackRetry: 'Una vez aprobada en Repositorio Final, la ficha se vuelve inalterable ante edición pública.'
+          context: 'Una ficha radicada con código INN-SOF-20261-002 ya pasó la revisión de Coordinación de Investigaciones y figura en estado "aprobado" dentro del Repositorio Final del Portal CTO. Un mes después, el autor detecta una errata menor en el resumen e intenta borrar la ficha para subir una nueva.',
+          question: '¿Cómo responde la arquitectura de seguridad (RLS) del Portal CTO y cuál es su justificación institucional?',
+          options: [
+            'Permite eliminar la ficha durante los primeros treinta días hábiles y reasigna el mismo consecutivo al nuevo borrador.',
+            'Desbloquea automáticamente el borrador guardado cada 15 segundos para sobrescribir la versión aprobada sin nueva revisión.',
+            'Bloquea la edición pública y niega el borrado (DELETE) para preservar la integridad auditable ante pares y Minciencias.',
+            'Transfiere la ficha al Comité Curricular del programa para que cualquier docente del área corrija el resumen en línea.'
+          ],
+          correct: 2,
+          feedbackOk: 'Muy bien: una vez aprobada en Repositorio Final, las políticas RLS bloquean la edición pública y el borrado para garantizar trazabilidad auditable.',
+          feedbackRetry: 'El autoguardado aplica únicamente en estado "borrador"; tras pasar a "aprobado", la ficha queda inalterable para resguardar la evidencia.'
         }
       ]
     }

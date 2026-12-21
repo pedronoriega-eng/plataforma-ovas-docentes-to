@@ -20,6 +20,26 @@
       .replace(/"/g, '&quot;');
   }
 
+  function showToast(message, type = 'info') {
+    let stack = document.getElementById('toToastStack');
+    if (!stack) {
+      stack = document.createElement('div');
+      stack.id = 'toToastStack';
+      stack.className = 'to-toast-stack';
+      document.body.appendChild(stack);
+    }
+    const toast = document.createElement('div');
+    toast.className = `to-toast ${type}`;
+    const icon = type === 'success' ? 'fa-check-circle' : (type === 'warn' ? 'fa-lock' : 'fa-bolt');
+    toast.innerHTML = `<i class="fas ${icon}"></i><span>${escapeHtml(message)}</span>`;
+    stack.appendChild(toast);
+    requestAnimationFrame(() => toast.classList.add('show'));
+    setTimeout(() => {
+      toast.classList.remove('show');
+      setTimeout(() => toast.remove(), 320);
+    }, 3600);
+  }
+
   function getModules() {
     const arr = Array.isArray(window.TO_OVA_MODULES) ? window.TO_OVA_MODULES.slice() : [];
     arr.sort((a, b) => (a.order || 99) - (b.order || 99));
@@ -214,6 +234,9 @@
     const earnedCount = window.TO_BADGES.defs.filter(b => state.earnedBadges.includes(b.id)).length;
     const totalQuestions = mods.reduce((acc, m) => acc + ((m.evaluacion && m.evaluacion.questions) ? m.evaluacion.questions.length : 0), 0);
     const sess = getSession() || { teacherName: 'Docente TO' };
+    const totalXp = window.TO_SCORM && typeof window.TO_SCORM.getTotalXp === 'function' ? window.TO_SCORM.getTotalXp() : 0;
+    const masteryPct = totalBadges ? Math.round((earnedCount / totalBadges) * 100) : 0;
+    const nextMod = mods.find(m => !state.earnedBadges.includes(m.badgeId)) || mods[0];
 
     const q = (query || '').trim().toLowerCase();
     const filteredMods = q
@@ -226,17 +249,46 @@
       : mods;
 
     let html = `
+      <section class="stories-strip" aria-label="Historias de misión OVA">
+        <div class="stories-strip-head">
+          <span><i class="fas fa-fire" style="color:var(--to-orange);"></i> <strong>Tu ruta inmersiva hoy</strong> · Toca una historia para entrar directo</span>
+          <span class="xp-pill"><i class="fas fa-bolt"></i> ${totalXp} XP verificados</span>
+        </div>
+        <div class="stories-row">
+          ${mods.map(m => {
+            const earned = state.earnedBadges.includes(m.badgeId);
+            const isNext = nextMod && nextMod.id === m.id && !earned;
+            const scSum = window.TO_SCORM ? window.TO_SCORM.getModuleScormSummary(m) : null;
+            const started = scSum && (scSum.scenesDone > 0 || scSum.visitedHS > 0);
+            return `
+              <button type="button" class="story-item ${earned ? 'done' : ''} ${isNext ? 'next-up' : ''} ${started ? 'started' : ''}" data-open="${m.id}">
+                <span class="story-ring">
+                  <img src="${escapeHtml(m.coverImage || 'assets/illustrations/hero_docente_to.jpg')}" alt="${escapeHtml(m.shortTitle)}">
+                  ${earned ? '<span class="story-badge-dot done"><i class="fas fa-check"></i></span>' : (isNext ? '<span class="story-badge-dot live">SIGUIENTE</span>' : '')}
+                </span>
+                <span class="story-label">${escapeHtml(m.shortTitle)}</span>
+              </button>`;
+          }).join('')}
+        </div>
+      </section>
+
       <section class="dash-hero">
         <div>
-          <div class="dash-hero-kicker"><i class="fas fa-star"></i> Aprender a convertirse · Ruta Docente</div>
+          <div class="dash-hero-kicker"><i class="fas fa-star"></i> Aprender a convertirse · Ruta Docente Interactiva</div>
           <h1>Hola, ${escapeHtml(sess.teacherName)}</h1>
-          <p>Este recorrido reúne los documentos oficiales de la Tecnológica del Oriente y las 18 lecciones de Agentes de IA adaptadas al español de Colombia, con cápsulas audiovisuales e imágenes interactivas tipo SCORM. El reconocimiento es exclusivo mediante medallas e insignias digitales temáticas por cada módulo aprobado.</p>
+          <p>Recorre los documentos oficiales de la Tecnológica del Oriente y las 18 lecciones de Agentes de IA en español de Colombia. Escucha cada cápsula audiovisual a ritmo real, supera las pausas MBE y desbloquea tus 7 medallas temáticas.</p>
           <div class="dash-stats" style="margin-top:18px;">
             <div class="stat-tile"><div class="num">${earnedCount}/${totalBadges}</div><div class="lbl">Medallas ganadas</div></div>
-            <div class="stat-tile"><div class="num">${mods.length}</div><div class="lbl">Rutas OVA activas</div></div>
-            <div class="stat-tile"><div class="num">${totalQuestions}</div><div class="lbl">Reactivos MBE</div></div>
-            <div class="stat-tile"><div class="num">18</div><div class="lbl">Lecciones IA mapeadas</div></div>
+            <div class="stat-tile"><div class="num">${totalXp}</div><div class="lbl">Puntos XP reales</div></div>
+            <div class="stat-tile"><div class="num">${totalQuestions}</div><div class="lbl">Casos MBE ICFES</div></div>
+            <div class="stat-tile"><div class="num">${masteryPct}%</div><div class="lbl">Dominio global</div></div>
           </div>
+          ${nextMod ? `
+            <div style="margin-top:16px;">
+              <button type="button" class="btn-hero-pulse" data-open="${nextMod.id}">
+                <i class="fas fa-play-circle"></i> ${earnedCount === 0 ? 'Iniciar mi primera misión' : 'Continuar'}: ${escapeHtml(nextMod.shortTitle)}
+              </button>
+            </div>` : ''}
         </div>
         <div class="dash-hero-art">
           <img src="assets/illustrations/hero_docente_to.jpg" alt="Formación docente Tecnológica del Oriente">
@@ -354,7 +406,7 @@
     const flipCards = (mod.multimedia && mod.multimedia.flipCards) || [];
     const timeline = (mod.multimedia && mod.multimedia.timeline) || [];
 
-    const scormSum = window.TO_SCORM ? window.TO_SCORM.getModuleScormSummary(mod) : { totalCP: 0, passedCP: 0, totalHS: 0, visitedHS: 0 };
+    const scormSum = window.TO_SCORM ? window.TO_SCORM.getModuleScormSummary(mod) : { totalCP: 0, passedCP: 0, totalHS: 0, visitedHS: 0, scenesDone: 0, scenesTotal: 4, hsCheckDone: 0, hsCheckTotal: 2, readyForEval: false };
 
     wrap.innerHTML = `
       <header class="ova-banner">
@@ -363,15 +415,17 @@
           <h1>${escapeHtml(mod.title)}</h1>
           <p>${escapeHtml(mod.heroSubtitle)}</p>
           <div class="scorm-banner-strip" id="scormBannerStrip_${mod.id}">
-            <span><i class="fas fa-film"></i> Cápsula SCORM: <strong>${scormSum.passedCP}/${scormSum.totalCP}</strong> pausas superadas</span>
-            <span><i class="fas fa-hand-pointer"></i> Diagrama interactivo: <strong>${scormSum.visitedHS}/${scormSum.totalHS}</strong> puntos</span>
+            <span><i class="fas fa-headphones"></i> Escenas: <strong>${scormSum.scenesDone}/${scormSum.scenesTotal}</strong></span>
+            <span><i class="fas fa-pause-circle"></i> Pausas MBE: <strong>${scormSum.passedCP}/${scormSum.totalCP}</strong></span>
+            <span><i class="fas fa-hand-pointer"></i> Diagrama: <strong>${scormSum.visitedHS}/${scormSum.totalHS}</strong></span>
+            <span><i class="fas fa-bolt"></i> Contrastes: <strong>${scormSum.hsCheckDone}/${scormSum.hsCheckTotal}</strong></span>
           </div>
         </div>
         <div class="ova-badge-mini">
           <div class="mini-svg" style="${hasBadge ? '' : 'filter:grayscale(1);opacity:0.5;'}">${badge ? window.TO_BADGES.getBadgeSvg(badge.id) : ''}</div>
           <div class="mini-txt">
             <strong>${badge ? escapeHtml(badge.title) : 'Insignia'}</strong>
-            <span>${hasBadge ? 'Medalla obtenida' : 'Aprueba MBE ≥ 80%'}</span>
+            <span>${hasBadge ? 'Medalla obtenida' : (scormSum.readyForEval ? 'Evaluación MBE lista' : 'Completa SCORM primero')}</span>
           </div>
         </div>
       </header>
@@ -381,7 +435,7 @@
         <button class="ova-tab" data-tab="1"><i class="fas fa-book-open"></i> 2. Marco y Evidencia</button>
         <button class="ova-tab" data-tab="2"><i class="fas fa-play-circle"></i> 3. Mapa y Multimedia</button>
         <button class="ova-tab" data-tab="3"><i class="fas fa-flask"></i> 4. Laboratorio e IA</button>
-        <button class="ova-tab" data-tab="4"><i class="fas fa-clipboard-check"></i> 5. Evaluación MBE</button>
+        <button class="ova-tab" data-tab="4" id="tabEvalBtn_${mod.id}"><i class="fas ${scormSum.readyForEval ? 'fa-clipboard-check' : 'fa-lock'}"></i> 5. Evaluación MBE</button>
       </nav>
 
       <!-- TAB 0: APERTURA -->
@@ -569,12 +623,19 @@
     if (window.TO_SCORM) {
       window.TO_SCORM.refreshBanner = (m) => {
         const strip = document.getElementById(`scormBannerStrip_${m.id}`);
-        if (!strip) return;
         const s = window.TO_SCORM.getModuleScormSummary(m);
-        strip.innerHTML = `
-          <span><i class="fas fa-film"></i> Cápsula SCORM: <strong>${s.passedCP}/${s.totalCP}</strong> pausas superadas</span>
-          <span><i class="fas fa-hand-pointer"></i> Diagrama interactivo: <strong>${s.visitedHS}/${s.totalHS}</strong> puntos</span>
-        `;
+        if (strip) {
+          strip.innerHTML = `
+            <span><i class="fas fa-headphones"></i> Escenas: <strong>${s.scenesDone}/${s.scenesTotal}</strong></span>
+            <span><i class="fas fa-pause-circle"></i> Pausas MBE: <strong>${s.passedCP}/${s.totalCP}</strong></span>
+            <span><i class="fas fa-hand-pointer"></i> Diagrama: <strong>${s.visitedHS}/${s.totalHS}</strong></span>
+            <span><i class="fas fa-bolt"></i> Contrastes: <strong>${s.hsCheckDone}/${s.hsCheckTotal}</strong></span>
+          `;
+        }
+        const evalTab = document.getElementById(`tabEvalBtn_${m.id}`);
+        if (evalTab) {
+          evalTab.innerHTML = `<i class="fas ${s.readyForEval ? 'fa-clipboard-check' : 'fa-lock'}"></i> 5. Evaluación MBE`;
+        }
       };
       stopActiveScormVideo = window.TO_SCORM.renderInteractiveVideo(mod, document.getElementById(`scormVideoContainer_${mod.id}`));
       window.TO_SCORM.renderInteractiveDiagram(mod, document.getElementById(`scormDiagramContainer_${mod.id}`));
@@ -628,6 +689,7 @@
   window.TO_APP = {
     refreshProgressUI,
     showDashboard,
-    showModule
+    showModule,
+    showToast
   };
 })();

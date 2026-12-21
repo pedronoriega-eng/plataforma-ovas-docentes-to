@@ -120,43 +120,85 @@ window.TO_OVA_MODULES.push({
     ],
     interactiveDiagram: {
       title: 'Diagrama interactivo: Bloques de 8 Semanas, Créditos y Tutoría IA',
-      instructions: 'Explora los componentes del diseño microcurricular en la Tecnológica del Oriente y valida cada contraste.',
+      instructions: 'Explora los cuatro nodos en las esquinas del diagrama y resuelve los dos contrastes MBE.',
       svgKey: 'diag-m3',
       hotspots: [
-        { id: 'm3-hs1', x: 26, y: 36, label: 'Presencial (1 : 2)', text: 'Por cada hora de acompañamiento directo se planean dos horas de trabajo independiente. Al cursarse en 8 semanas, la intensidad semanal se duplica.' },
-        { id: 'm3-hs2', x: 74, y: 36, label: 'Virtual (1 : 3) e ingresos N1–N6', text: 'Relación 1 hora directa por 3 autónomas, encuentro sincrónico semanal de 1 hora y 3 unidades en el LMS. Los ingresos intermedios completan grupos existentes.', check: { question: 'En una materia virtual de 3 créditos (144 h), ¿cuántas horas corresponden a acompañamiento directo y cuántas a trabajo independiente?', options: ['36 horas directas y 108 horas independientes (relación 1:3).', '72 horas directas y 72 horas independientes (relación 1:1).'], correct: 0, feedbackOk: 'Exacto: 144 dividido en 4 partes da 36 horas de acompañamiento y 108 de trabajo autónomo.', feedbackRetry: 'Recuerda la relación virtual 1:3: 1 parte directa (36 h) por 3 partes autónomas (108 h).' } },
-        { id: 'm3-hs3', x: 50, y: 74, label: 'Experiencia Significativa (antes, durante, después)', text: 'Parte de un problema real del entorno, se vincula a una línea de investigación y documenta evidencias tangibles para apropiación social.' },
-        { id: 'm3-hs4', x: 82, y: 74, label: 'Agente tutor con herramientas y memoria', text: 'Delega cálculos exactos a herramientas (Lección 04) y recuerda los tropiezos previos del estudiante (Lección 13) para dar pistas sin entregar la tarea hecha.', check: { question: '¿Qué hace un tutor agéntico bien diseñado cuando un estudiante se atasca en un taller?', options: ['Recuerda dónde falló antes y ofrece una pista guiada sin entregar la respuesta final.', 'Entrega el taller resuelto completo desde el primer mensaje.'], correct: 0, feedbackOk: 'Muy bien: la memoria y el enfoque socrático fortalecen la autorregulación del aprendizaje.', feedbackRetry: 'Entregar el taller hecho bloquea el desarrollo real del Resultado de Aprendizaje.' } }
+        { id: 'm3-hs1', x: 46, y: 24, label: 'Presencial (1 : 2)', text: 'Por cada hora de acompañamiento directo se planean dos horas de trabajo independiente. Al cursarse en 8 semanas, la intensidad semanal se duplica.' },
+        {
+          id: 'm3-hs2', x: 94, y: 24, label: 'Virtual (1 : 3) e ingresos N1–N6', text: 'Relación 1 hora directa por 3 autónomas, encuentro sincrónico semanal de 1 hora y 3 unidades en el LMS. Los ingresos intermedios completan grupos existentes.',
+          check: {
+            context: 'Un docente planea una asignatura virtual de 3 créditos (144 h) en un bloque de 8 semanas asignando 48 horas de acompañamiento directo y 96 horas de trabajo autónomo.',
+            question: 'Según el documento de Organización Académica, ¿qué desajuste técnico presenta esa distribución?',
+            options: [
+              'Aplica la relación presencial 1:2 en lugar de la virtual 1:3 (que corresponde a 36 h directas y 108 h autónomas).',
+              'Asigna demasiadas horas autónomas, pues en modalidad virtual se exige equilibrio exacto 1:1 (72 h y 72 h).',
+              'Supera el límite legal de horas por crédito, ya que 3 créditos equivalen a 96 horas totales en bloques cortos.',
+              'No presenta desajuste, dado que 48 h directas garantizan seis encuentros sincrónicos semanales obligatorios.'
+            ],
+            correct: 0,
+            feedbackOk: 'Cálculo exacto: 3 créditos = 144 h. En virtual (1:3) se divide en 4 partes: 36 h directas y 108 h de trabajo independiente.',
+            feedbackRetry: 'Verifica la proporción de Organización Académica: presencial es 1:2 (48/96) y virtual es 1:3 (36/108).'
+          }
+        },
+        { id: 'm3-hs3', x: 63, y: 62, label: 'Experiencia Significativa (antes, durante, después)', text: 'Parte de un problema real del entorno, se vincula a una línea de investigación y documenta evidencias tangibles para apropiación social.' },
+        {
+          id: 'm3-hs4', x: 94, y: 62, label: 'Agente tutor con herramientas y memoria', text: 'Delega cálculos exactos a herramientas (Lección 04) y recuerda los tropiezos previos del estudiante (Lección 13) para dar pistas sin entregar la tarea hecha.',
+          check: {
+            context: 'Un equipo docente diseña un tutor con IA para reforzar la Unidad 2 de un curso virtual de 8 semanas, buscando evitar errores de cálculo y que los estudiantes dependan de soluciones copiadas.',
+            question: '¿Qué combinación pedagógica y técnica preserva la autorregulación y la precisión del aprendizaje?',
+            options: [
+              'Entregar soluciones modelo completas desde el primer intento para que el estudiante memorice el procedimiento.',
+              'Conectar herramientas exactas para cálculos y memoria de sesión para dar pistas progresivas según errores previos.',
+              'Desactivar la memoria entre sesiones para obligar al estudiante a repetir la explicación inicial cada semana.',
+              'Evaluar únicamente el número de mensajes enviados al tutor como nota definitiva del segundo corte.'
+            ],
+            correct: 1,
+            feedbackOk: 'Exacto: herramientas deterministas + memoria formativa + enfoque socrático potencian la metacognición del aprendiz.',
+            feedbackRetry: 'Piensa en qué evita tanto los errores aritméticos del modelo como la dependencia pasiva del estudiante.'
+          }
+        }
       ]
     },
     video: {
       title: 'Cápsula SCORM: Planeación en 8 semanas, RA y agentes tutores en clase',
-      duration: '3 min interactivos · Voz es-CO',
-      description: 'Recorrido audiovisual en español de Colombia con dos pausas interactivas obligatorias sobre créditos, Resultados de Aprendizaje y diseño de tutores con IA.',
+      duration: '1 min 45 s · Locución neuronal Colombia',
+      description: 'Escucha la cápsula completa en español de Colombia. Deberás superar los dos casos MBE integrados para desbloquear el avance.',
       scriptScenes: [
-        { time: '00:00', title: 'El ritmo de los bloques de ocho semanas', narration: 'Nuestros semestres de dieciséis semanas se organizan en dos momentos intensivos de ocho. Planear el alistamiento, el cronograma y las tres unidades desde el día uno evita correr al cierre.', visualNote: 'Calendario de dos momentos (S1–S8 y S9–S16) con ingresos N1–N6.', image: 'assets/illustrations/m3_curricular.jpg' },
-        { time: '00:45', title: 'Resultados de Aprendizaje observables', narration: 'Un Resultado de Aprendizaje no describe lo que el profesor explica en diapositivas. Describe lo que el estudiante analiza, evalúa o diseña con evidencia concreta y rúbrica.', visualNote: 'Verbo observable + objeto conceptual + contexto real.', image: 'assets/infografia_curricular.png' },
-        { time: '01:30', title: 'Sistematizar la Experiencia Significativa', narration: 'Cuando tus estudiantes resuelven un problema real y documentas el antes, el durante y el después, esa clase trasciende la anécdota y suma a la investigación formativa.', visualNote: 'Ruta antes → durante → después con evidencias.', image: 'assets/infografia_experiencias.png' },
-        { time: '02:15', title: 'Herramientas, planificación y memoria con IA', narration: 'Un tutor digital útil usa herramientas exactas para no inventar cálculos, desglosa el proyecto en pasos semanales y guarda memoria de las dudas de cada estudiante.', visualNote: 'Agente tutor en español respetando la mediación docente.', image: 'assets/illustrations/m7_agentes_ia.jpg' }
+        { time: '00:00', title: 'El ritmo de los bloques de ocho semanas', narration: 'Nuestros semestres de dieciséis semanas se organizan en dos momentos intensivos de ocho. Planear el alistamiento, el cronograma y las tres unidades desde el día uno evita correr al cierre.', visualNote: 'Calendario de dos momentos (S1–S8 y S9–S16) con ingresos N1–N6.', image: 'assets/illustrations/m3_curricular.jpg', audio: 'assets/audio/m3_s0.mp3' },
+        { time: '00:26', title: 'Resultados de Aprendizaje observables', narration: 'Un Resultado de Aprendizaje no describe lo que el profesor explica en diapositivas. Describe lo que el estudiante analiza, evalúa o diseña con evidencia concreta y rúbrica.', visualNote: 'Verbo observable + objeto conceptual + contexto real.', image: 'assets/infografia_curricular.png', audio: 'assets/audio/m3_s1.mp3' },
+        { time: '00:52', title: 'Sistematizar la Experiencia Significativa', narration: 'Cuando tus estudiantes resuelven un problema real y documentas el antes, el durante y el después, esa clase trasciende la anécdota y suma a la investigación formativa.', visualNote: 'Ruta antes → durante → después con evidencias.', image: 'assets/infografia_experiencias.png', audio: 'assets/audio/m3_s2.mp3' },
+        { time: '01:18', title: 'Herramientas, planificación y memoria con IA', narration: 'Un tutor digital útil usa herramientas exactas para no inventar cálculos, desglosa el proyecto en pasos semanales y guarda memoria de las dudas de cada estudiante.', visualNote: 'Agente tutor en español respetando la mediación docente.', image: 'assets/illustrations/m7_agentes_ia.jpg', audio: 'assets/audio/m3_s3.mp3' }
       ],
       checkpoints: [
         {
           id: 'm3-cp1',
           afterScene: 1,
-          question: '¿Cuál de estas frases está redactada correctamente como Resultado de Aprendizaje?',
-          options: ['El docente explicará normas de calidad en cuatro sesiones.', 'Evalúa riesgos operativos de una pyme local mediante una matriz verificable.', 'Conocer vagamente la historia de la administración.'],
-          correct: 1,
-          feedbackOk: 'Exacto: se centra en el estudiante, usa verbo observable y define evidencia en contexto real.',
-          feedbackRetry: 'El Resultado de Aprendizaje siempre describe un desempeño verificable del estudiante, no del profesor.'
+          context: 'Caso microcurricular: Al revisar un syllabus nuevo, encuentras cuatro enunciados candidatos para el Resultado de Aprendizaje principal de la Unidad 2.',
+          question: '¿Cuál enunciado articula verbo observable, objeto disciplinar y condición verificable según el modelo de Resultados de Aprendizaje?',
+          options: [
+            'Comprende los principios generales de la gestión de riesgos mediante la asistencia a tres encuentros sincrónicos.',
+            'El docente demostrará el diligenciamiento de matrices de riesgo laboral utilizando normativa actualizada en clase.',
+            'Evalúa riesgos operativos de una pyme santandereana aplicando matrices vigentes y sustentando controles priorizados.',
+            'Desarrolla interés ético y actitud proactiva frente a los desafíos contemporáneos de la administración moderna.'
+          ],
+          correct: 2,
+          feedbackOk: 'Muy bien: "Evalúa" es observable y de nivel superior, define el objeto (riesgos operativos) y exige una evidencia concreta (controles priorizados).',
+          feedbackRetry: 'Descarta verbos vagos ("comprende", "desarrolla interés") y enunciados centrados en lo que hace el profesor.'
         },
         {
           id: 'm3-cp2',
           afterScene: 3,
-          question: '¿Para qué sirve conectar el patrón de Uso de Herramientas en un tutor digital de finanzas o costos?',
-          options: ['Para delegar sumas y fórmulas a código exacto sin que el modelo invente cifras.', 'Para eliminar la rúbrica de evaluación del bloque.', 'Para reemplazar al docente en el encuentro sincrónico semanal.'],
-          correct: 0,
-          feedbackOk: 'Muy bien: las herramientas deterministas evitan errores aritméticos del modelo de lenguaje.',
-          feedbackRetry: 'El Uso de Herramientas conecta el agente con funciones exactas para calcular sin adivinar.'
+          context: 'Caso de tutoría con IA: En un curso de costos, un chat convencional explica bien la teoría pero comete errores al sumar márgenes y repite siempre la misma explicación básica.',
+          question: '¿Qué par de patrones de Agentes de IA corrige ambas limitaciones sin reemplazar tu mediación docente?',
+          options: [
+            'Ingeniería de contexto para cambiar el tono del saludo y agentes de navegador para abrir páginas externas.',
+            'Uso de herramientas (cálculo en función exacta) y memoria de agente (seguimiento de errores previos del aprendiz).',
+            'Despliegue escalable en la nube para soportar más usuarios y recibos criptográficos para firmar tareas.',
+            'Búsqueda abierta en internet sin filtros y aumento de aleatoriedad para generar respuestas más variadas.'
+          ],
+          correct: 1,
+          feedbackOk: 'Exacto: Uso de herramientas resuelve la precisión aritmética y Memoria adapta las pistas al historial real del estudiante.',
+          feedbackRetry: 'Asocia cada síntoma (error de cálculo + falta de seguimiento) con su patrón específico del curso de Agentes de IA.'
         }
       ]
     }

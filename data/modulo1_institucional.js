@@ -126,43 +126,85 @@ window.TO_OVA_MODULES.push({
     ],
     interactiveDiagram: {
       title: 'Mapa interactivo: Gobierno Colegiado, Estatuto e IFT-10-00',
-      instructions: 'Haz clic en cada número del diagrama para revisar el sustento normativo y responder los contrastes rápidos.',
+      instructions: 'Explora los cuatro nodos numerados en las esquinas del diagrama y supera los dos contrastes MBE para avanzar.',
       svgKey: 'diag-m1',
       hotspots: [
-        { id: 'm1-hs1', x: 50, y: 27, label: 'Asamblea General y Consejo Superior', text: 'La Asamblea General de Corporados es la máxima instancia de vigilancia y control (Resolución 4838 de 2004). El Consejo Superior traza las políticas generales y el Código de Buen Gobierno orienta la rendición de cuentas.' },
-        { id: 'm1-hs2', x: 19, y: 62, label: 'Consejo Académico y comités', text: 'Los profesores tienen representación activa en el Consejo Académico y en comités curriculares, de autoevaluación, permanencia e investigación.', check: { question: '¿Qué exige el Estatuto Docente para postularse como representante profesoral al Consejo Académico?', options: ['Evaluación docente "Alto grado" y cero sanciones disciplinarias.', 'Tener únicamente contrato ocasional por horas cátedra.'], correct: 0, feedbackOk: 'Exacto: el Parágrafo 1 del Estatuto exige valoración de alto grado y no registrar sanciones.', feedbackRetry: 'Recuerda el Parágrafo 1 del Estatuto Docente: pide evaluación en alto grado y cero sanciones.' } },
-        { id: 'm1-hs3', x: 50, y: 62, label: 'Evaluación 360° y Escalafón', text: 'La evaluación combina autoevaluación, coevaluación del líder de área y heteroevaluación estudiantil. En vinculación, la rúbrica pondera 25 % formación, 25 % experiencia, 20 % pedagogía, 15 % tecnología y 15 % investigación.' },
-        { id: 'm1-hs4', x: 81, y: 62, label: 'Sistema IFT-10-00 y supervisión humana', text: 'El encuadre pedagógico y las notas oportunas son deberes expresos. Si un estudiante no presenta habilitación se marca "N", siempre bajo criterio humano.', check: { question: 'Si vence la fecha límite del corte en IFT-10-00, ¿qué ocurre con los campos de notas?', options: ['Se bloquean automáticamente y requieren trámite institucional.', 'Se mantienen abiertos hasta el final del año calendario.'], correct: 0, feedbackOk: 'Correcto: IFT-10-00 bloquea los campos al cumplirse la fecha límite de cada corte.', feedbackRetry: 'Según IFT-10-00 sección 8.2.1, los campos del corte se bloquean apenas vence el plazo.' } }
+        { id: 'm1-hs1', x: 66, y: 24, label: 'Asamblea General y Consejo Superior', text: 'La Asamblea General de Corporados es la máxima instancia de vigilancia y control (Resolución 4838 de 2004). El Consejo Superior traza las políticas generales y el Código de Buen Gobierno orienta la rendición de cuentas.' },
+        {
+          id: 'm1-hs2', x: 31, y: 52, label: 'Consejo Académico y comités', text: 'Los profesores tienen representación activa en el Consejo Académico y en comités curriculares, de autoevaluación, permanencia e investigación.',
+          check: {
+            context: 'Una docente con maestría y un año de vinculación obtuvo valoración "satisfactoria" (inferior a alto grado) y nunca ha sido sancionada. Desea postularse como representante docente al Consejo Académico.',
+            question: 'Con base en el Estatuto Docente (Parágrafo 1), ¿qué condición determina su elegibilidad?',
+            options: [
+              'Puede inscribirse como suplente mientras completa dos años de antigüedad en comités curriculares.',
+              'Debe alcanzar primero una evaluación docente igual o superior a "alto grado", además de mantener cero sanciones.',
+              'Queda habilitada automáticamente por contar con título de posgrado y ausencia de faltas disciplinarias.',
+              'Solo puede postularse si renuncia a su participación en el comité de autoevaluación del programa.'
+            ],
+            correct: 1,
+            feedbackOk: 'Análisis preciso: el Parágrafo 1 exige simultáneamente valoración igual o superior a "alto grado" y no registrar sanciones disciplinarias.',
+            feedbackRetry: 'Revisa los dos requisitos acumulativos del Parágrafo 1: ausencia de sanciones y evaluación mínima en "alto grado" (no basta "satisfactoria").'
+          }
+        },
+        { id: 'm1-hs3', x: 62, y: 52, label: 'Evaluación 360° y Escalafón', text: 'La evaluación combina autoevaluación, coevaluación del líder de área y heteroevaluación estudiantil. En vinculación, la rúbrica pondera 25 % formación, 25 % experiencia, 20 % pedagogía, 15 % tecnología y 15 % investigación.' },
+        {
+          id: 'm1-hs4', x: 93, y: 52, label: 'Sistema IFT-10-00 y supervisión humana', text: 'El encuadre pedagógico y las notas oportunas son deberes expresos. Si un estudiante no presenta habilitación se marca "N", siempre bajo criterio humano.',
+          check: {
+            context: 'Un estudiante habilita una materia pero no asiste al examen programado. Dos días después vence el plazo del corte en IFT-10-00 y el docente no registró ninguna novedad.',
+            question: '¿Qué combinación refleja el procedimiento correcto según el manual IFT-10-00?',
+            options: [
+              'Dejar el campo en blanco para que el sistema asigne 0.0 automáticamente al finalizar el semestre.',
+              'Ingresar al módulo de Actividades para reabrir el corte y escribir "0.0" en la casilla de habilitación.',
+              'Solicitar trámite institucional de apertura porque el corte se bloqueó al vencer, y registrar la letra "N" para no presentado.',
+              'Reportar la inasistencia por correo a Bienestar para que reemplace el acta en el servidor de notas.'
+            ],
+            correct: 2,
+            feedbackOk: 'Exacto: IFT-10-00 bloquea el corte al vencer el plazo y establece la letra "N" (no un vacío ni 0.0 manual) cuando el estudiante no se presenta a habilitar.',
+            feedbackRetry: 'Contrasta dos reglas de IFT-10-00: al vencer el plazo los campos se bloquean y la no presentación a habilitación se registra con la letra "N".'
+          }
+        }
       ]
     },
     video: {
       title: 'Cápsula SCORM: Identidad institucional, Estatuto Docente y límites de la IA',
-      duration: '3 min interactivos · Voz es-CO',
-      description: 'Recorre las cuatro escenas narradas en español de Colombia. La cápsula se pausará en dos momentos para contrastar tu criterio antes de continuar.',
+      duration: '1 min 45 s · Locución neuronal Colombia',
+      description: 'Escucha la cápsula completa con voz neuronal colombiana. El reproductor bloqueará el avance en dos pausas de análisis MBE hasta que sustentes la respuesta correcta.',
       scriptScenes: [
-        { time: '00:00', title: 'Del reglamento al salón de clase', narration: 'El PEI y el Estatuto Docente no están guardados para las visitas externas. Te respaldan cuando haces el encuadre pedagógico, proteges tu propiedad intelectual y registras notas en IFT-10-00.', visualNote: 'Encuadre pedagógico y syllabus socializado desde la primera sesión.', image: 'assets/illustrations/m1_institucional.jpg' },
-        { time: '00:45', title: 'Valores de Adela Cortina en acción', narration: 'Responsabilidad, Igualdad y Respeto Activo cobran vida cuando escuchas una excusa verificable de un estudiante que trabaja turnos nocturnos, sin perder rigor académico.', visualNote: 'Equidad real y acompañamiento humano en la Tecnológica del Oriente.', image: 'assets/illustrations/hero_docente_to.jpg' },
-        { time: '01:30', title: '¿Qué puede apoyar un agente de IA?', narration: 'Un agente de inteligencia artificial puede resolver dudas frecuentes sobre horarios de tutoría, fechas de corte y lectura del syllabus. Así te libera tiempo para lo humano.', visualNote: 'Asistente de apoyo logístico bajo reglas claras del curso.', image: 'assets/illustrations/m7_agentes_ia.jpg' },
-        { time: '02:15', title: 'Supervisión humana obligatoria', narration: 'Ningún asistente digital puede registrar una calificación definitiva ni marcar "N" en habilitaciones por su cuenta. La decisión académica y ética siempre es del docente.', visualNote: 'Control humano obligatorio en decisiones que afectan derechos.', image: 'assets/illustrations/m1_institucional.jpg' }
+        { time: '00:00', title: 'Del reglamento al salón de clase', narration: 'El PEI y el Estatuto Docente no están guardados para las visitas externas. Te respaldan cuando haces el encuadre pedagógico, proteges tu propiedad intelectual y registras notas en IFT-10-00.', visualNote: 'Encuadre pedagógico y syllabus socializado desde la primera sesión.', image: 'assets/illustrations/m1_institucional.jpg', audio: 'assets/audio/m1_s0.mp3' },
+        { time: '00:26', title: 'Valores de Adela Cortina en acción', narration: 'Responsabilidad, Igualdad y Respeto Activo cobran vida cuando escuchas una excusa verificable de un estudiante que trabaja turnos nocturnos, sin perder rigor académico.', visualNote: 'Equidad real y acompañamiento humano en la Tecnológica del Oriente.', image: 'assets/illustrations/hero_docente_to.jpg', audio: 'assets/audio/m1_s1.mp3' },
+        { time: '00:52', title: '¿Qué puede apoyar un agente de IA?', narration: 'Un agente de inteligencia artificial puede resolver dudas frecuentes sobre horarios de tutoría, fechas de corte y lectura del syllabus. Así te libera tiempo para lo humano.', visualNote: 'Asistente de apoyo logístico bajo reglas claras del curso.', image: 'assets/illustrations/m7_agentes_ia.jpg', audio: 'assets/audio/m1_s2.mp3' },
+        { time: '01:18', title: 'Supervisión humana obligatoria', narration: 'Ningún asistente digital puede registrar una calificación definitiva ni marcar N en habilitaciones por su cuenta. La decisión académica y ética siempre es del docente.', visualNote: 'Control humano obligatorio en decisiones que afectan derechos.', image: 'assets/illustrations/m1_institucional.jpg', audio: 'assets/audio/m1_s3.mp3' }
       ],
       checkpoints: [
         {
           id: 'm1-cp1',
           afterScene: 1,
-          question: 'Según el Estatuto Docente (Art. 2), ¿qué debes dejar evidenciado al iniciar cualquier asignatura?',
-          options: ['La socialización del syllabus mediante el encuadre pedagógico.', 'Solo un saludo verbal sin registro en el aula virtual.', 'El cambio unilateral de los porcentajes en la última semana.'],
-          correct: 0,
-          feedbackOk: 'Muy bien: el encuadre pedagógico da reglas claras y respaldo para estudiantes y docentes.',
-          feedbackRetry: 'Revisa el literal f del Art. 2: debes socializar el syllabus y dejar evidencia del encuadre.'
+          context: 'Caso de aula: Al finalizar el primer corte, un grupo reclama que desconocía el peso del proyecto integrador. El docente afirma que explicó las fechas en la videollamada inicial, pero no publicó el syllabus ni dejó acta de encuadre pedagógico en el aula.',
+          question: 'Desde la articulación entre el Estatuto Docente (Art. 2 lit. f) y el valor de Respeto Activo, ¿qué debilidad de fondo revela este incidente?',
+          options: [
+            'La falta de una segunda videollamada obligatoria en semana 4 para repetir verbalmente los porcentajes del curso.',
+            'La omisión de la evidencia trazable del encuadre pedagógico, requisito estatutario que garantiza claridad y debido proceso.',
+            'La ausencia de un aval previo del Consejo Superior sobre los porcentajes internos de cada unidad del syllabus.',
+            'El incumplimiento de la evaluación 360°, la cual exige que los estudiantes redacten conjuntamente el syllabus inicial.'
+          ],
+          correct: 1,
+          feedbackOk: 'Razonamiento sólido: explicar verbalmente no sustituye la evidencia formal del encuadre pedagógico (Art. 2 lit. f), que protege la transparencia y el debido proceso.',
+          feedbackRetry: 'Reflexiona sobre qué convierte un acuerdo de clase en respaldo normativo verificable según el Art. 2 literal f del Estatuto.'
         },
         {
           id: 'm1-cp2',
           afterScene: 3,
-          question: '¿Cuál límite ético aplica al usar un agente de IA junto al sistema académico IFT-10-00?',
-          options: ['Permitir que cierre cortes de notas sin revisión docente.', 'Mantener supervisión humana directa antes de cualquier registro académico vinculante.', 'Usarlo únicamente para eliminar correos de estudiantes.'],
+          context: 'Caso de gobernanza IA: Un coordinador propone configurar un agente que, además de responder dudas de horarios, cargue automáticamente "N" en IFT-10-00 si el estudiante no envía su soporte médico antes de medianoche.',
+          question: 'Al contrastar el diseño de agentes confiables (Lección 06) con el Estatuto Docente, ¿por qué conviene separar ambas funciones?',
+          options: [
+            'Porque las consultas de horarios requieren mayor poder de cómputo que el registro de novedades académicas en plataforma.',
+            'Porque responder logística es un apoyo de bajo riesgo, mientras registrar una nota o inasistencia afecta derechos y exige juicio humano.',
+            'Porque los agentes de IA no pueden leer fechas en correos electrónicos sin autorización escrita del Ministerio de Educación.',
+            'Porque el Estatuto prohíbe usar cualquier herramienta digital en la comunicación asincrónica con estudiantes virtuales.'
+          ],
           correct: 1,
-          feedbackOk: 'Exacto: la supervisión humana protege los derechos estudiantiles y tu responsabilidad docente.',
-          feedbackRetry: 'Las decisiones que afectan notas o inasistencias nunca se delegan en automático.'
+          feedbackOk: 'Exacto: la frontera ética está en el impacto sobre derechos estudiantiles. Lo logístico se puede asistir; lo vinculante exige supervisión humana.',
+          feedbackRetry: 'Distingue entre tareas de información general (bajo riesgo) y actos académicos vinculantes que impactan la trayectoria del estudiante.'
         }
       ]
     }

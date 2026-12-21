@@ -116,43 +116,85 @@ window.TO_OVA_MODULES.push({
     imageGallery: [],
     interactiveDiagram: {
       title: 'Diagrama interactivo: Flujo Multiagente SAT-V 2026 en Moodle',
-      instructions: 'Toca cada etapa del sistema de alertas tempranas en español y verifica cómo actúa el Veto Aprobatorio.',
+      instructions: 'Explora los cuatro nodos en las esquinas del flujo SAT-V y supera los dos contrastes MBE.',
       svgKey: 'diag-m4',
       hotspots: [
-        { id: 'm4-hs1', x: 14, y: 42, label: '1. Agente Recolector (Cruce izquierdo)', text: 'Toma la sábana oficial de notas como universo absoluto (cruce izquierdo exacto), filtra cuentas de docentes o soporte, incluye 0.0 reales y excluye guiones "-" de semanas futuras.' },
-        { id: 'm4-hs2', x: 38, y: 42, label: '2. Agente Evaluador (Umbrales y Veto)', text: 'Aplica umbral 3.0 en pregrado y 3.5 en posgrado. Si el estudiante aprueba pero supera los días permitidos sin ingresar, activa Alerta Amarilla por Veto Aprobatorio.', check: { question: 'Un estudiante de posgrado tiene promedio 3.2 y 2 días de inactividad. ¿En qué color lo clasifica el SAT-V 2026?', options: ['ROJO, porque el umbral aprobatorio en posgrado es 3.5.', 'VERDE, porque supera el mínimo de 3.0 de pregrado.'], correct: 0, feedbackOk: 'Exacto: el umbral asimétrico exige 3.5 en posgrado, por eso 3.2 activa alerta roja.', feedbackRetry: 'Recuerda el umbral asimétrico: pregrado aprueba desde 3.0 y posgrado desde 3.5.' } },
-        { id: 'm4-hs3', x: 62, y: 42, label: '3. Notificador y Ley 1581', text: 'Genera informes de trazabilidad y protege la privacidad procesando los archivos localmente en el navegador sin enviar datos personales a servidores ajenos.' },
-        { id: 'm4-hs4', x: 86, y: 42, label: '4. Intervención humana por color', text: 'Rojo lo lidera Consejería Académica con derivación según la causal; Amarillo y Verde los acompaña el docente de aula.', check: { question: 'Si un estudiante aprueba con 3.4 en pregrado pero lleva 8 días sin entrar a Moodle (tope 5 d), ¿quién lidera el contacto preventivo?', options: ['El docente de aula mediante seguimiento preventivo (Alerta Amarilla).', 'Ninguno, porque ya está aprobando el curso.'], correct: 0, feedbackOk: 'Muy bien: el Veto Aprobatorio enciende alerta amarilla para que el docente actúe a tiempo.', feedbackRetry: 'Aprobar con inactividad prolongada activa Alerta Amarilla a cargo del docente.' } }
+        { id: 'm4-hs1', x: 23, y: 27, label: '1. Agente Recolector (Cruce izquierdo)', text: 'Toma la sábana oficial de notas como universo absoluto (cruce izquierdo exacto), filtra cuentas de docentes o soporte, incluye 0.0 reales y excluye guiones "-" de semanas futuras.' },
+        {
+          id: 'm4-hs2', x: 47, y: 27, label: '2. Agente Evaluador (Umbrales y Veto)', text: 'Aplica umbral 3.0 en pregrado y 3.5 en posgrado. Si el estudiante aprueba pero supera los días permitidos sin ingresar, activa Alerta Amarilla por Veto Aprobatorio.',
+          check: {
+            context: 'Una estudiante de especialización (posgrado) lleva promedio evaluado de 3.3 e ingresó ayer a Moodle sin fallas de conectividad ni retrasos en entregas recientes.',
+            question: '¿Qué semáforo y causal determina el protocolo SAT-V 2026?',
+            options: [
+              'VERDE, porque supera el umbral base de 3.0 y mantiene ingresos constantes en la plataforma.',
+              'AMARILLO por Veto Aprobatorio, ya que su nota se ubica en la franja media entre 3.0 y 3.4.',
+              'ROJO por riesgo académico crítico, dado que en posgrado el umbral aprobatorio es 3.5.',
+              'Sin alerta activa hasta verificar si presenta descargas masivas en ráfaga menor a 60 segundos.'
+            ],
+            correct: 2,
+            feedbackOk: 'Excelente lectura: el umbral asimétrico exige 3.5 en posgrado; con 3.3 se activa Alerta Roja liderada por Consejería Académica.',
+            feedbackRetry: 'Atención al nivel académico: el umbral de pregrado (3.0) no aplica en posgrado (3.5).'
+          }
+        },
+        { id: 'm4-hs3', x: 71, y: 27, label: '3. Notificador y Ley 1581', text: 'Genera informes de trazabilidad y protege la privacidad procesando los archivos localmente en el navegador sin enviar datos personales a servidores ajenos.' },
+        {
+          id: 'm4-hs4', x: 95, y: 27, label: '4. Intervención humana por color', text: 'Rojo lo lidera Consejería Académica con derivación según la causal; Amarillo y Verde los acompaña el docente de aula.',
+          check: {
+            context: 'Un estudiante de pregrado tiene promedio 3.6 (aprobatorio), pero lleva 7 días sin ingresar a Moodle cuando el control dinámico de inactividad está parametrizado en 5 días.',
+            question: '¿Qué regla de clasificación y qué actor de acompañamiento se activan?',
+            options: [
+              'Estado VERDE a cargo del docente, porque el promedio 3.6 descarta riesgo de deserción temprana.',
+              'Alerta ROJA a cargo de Soporte Tecnológico por superar el control dinámico de 5 días.',
+              'Alerta AMARILLA por Veto Aprobatorio con inactividad, liderada por el docente de aula en seguimiento preventivo.',
+              'Cierre preventivo del aula virtual hasta que Consejería clasifique la causal socioeconómica.'
+            ],
+            correct: 2,
+            feedbackOk: 'Exacto: el Veto Aprobatorio evita dar falso Verde cuando hay inactividad prolongada y asigna seguimiento preventivo al docente.',
+            feedbackRetry: 'Aprobar con inactividad superior al tope activa Veto Aprobatorio → Alerta Amarilla a cargo del docente.'
+          }
+        }
       ]
     },
     video: {
       title: 'Cápsula SCORM: Bienestar preventivo y alertas tempranas SAT-V 2026',
-      duration: '3 min interactivos · Voz es-CO',
-      description: 'Recorrido audiovisual en español de Colombia sobre permanencia, Ley 1581 y alertas tempranas, con dos pausas interactivas obligatorias.',
+      duration: '1 min 45 s · Locución neuronal Colombia',
+      description: 'Escucha la cápsula con locución neuronal colombiana y resuelve las dos pausas MBE para consolidar el protocolo SAT-V.',
       scriptScenes: [
-        { time: '00:00', title: 'Acompañar antes de la despedida', narration: 'Una nota de tres con cuatro puede ocultar una semana entera sin ingresar al aula. El bienestar bajo el Decreto 1330 y el Acuerdo 01 de 2025 es preventivo, nunca solo reactivo.', visualNote: 'Enfoque preventivo y 6 dimensiones de permanencia TO.', image: 'assets/illustrations/m4_bienestar.jpg' },
-        { time: '00:45', title: 'Datos limpios para decisiones justas', narration: 'Al cruzar los registros de Moodle con la sábana oficial mediante cruce izquierdo, eliminamos filas fantasma de docentes, incluimos los ceros reales y excluimos las semanas futuras vacías.', visualNote: 'Cohorte validada de 85 estudiantes sin distorsiones.', image: 'assets/illustrations/m2_calidad.jpg' },
-        { time: '01:30', title: 'Semaforización y Veto Aprobatorio', narration: 'Pregrado aprueba desde tres cero y posgrado desde tres cinco. Si alguien aprueba pero supera el límite de días inactivo, el Veto Aprobatorio enciende alerta amarilla para actuar a tiempo.', visualNote: 'Semáforo Rojo (Consejería), Amarillo (Docente) y Verde.', image: 'assets/illustrations/m4_bienestar.jpg' },
-        { time: '02:15', title: 'Privacidad y calidez humana', narration: 'El aplicativo SAT procesa los archivos en el mismo navegador cumpliendo la Ley 1581 de Habeas Data. Los datos te señalan la ruta; tu mensaje cercano sostiene al estudiante.', visualNote: 'Cuidado de datos sensibles y llamada empática.', image: 'assets/illustrations/hero_docente_to.jpg' }
+        { time: '00:00', title: 'Acompañar antes de la despedida', narration: 'Una nota de tres con cuatro puede ocultar una semana entera sin ingresar al aula. El bienestar bajo el Decreto 1330 y el Acuerdo 01 de 2025 es preventivo, nunca solo reactivo.', visualNote: 'Enfoque preventivo y 6 dimensiones de permanencia TO.', image: 'assets/illustrations/m4_bienestar.jpg', audio: 'assets/audio/m4_s0.mp3' },
+        { time: '00:26', title: 'Datos limpios para decisiones justas', narration: 'Al cruzar los registros de Moodle con la sábana oficial mediante cruce izquierdo, eliminamos filas fantasma de docentes, incluimos los ceros reales y excluimos las semanas futuras vacías.', visualNote: 'Cohorte validada de 85 estudiantes sin distorsiones.', image: 'assets/illustrations/m2_calidad.jpg', audio: 'assets/audio/m4_s1.mp3' },
+        { time: '00:52', title: 'Semaforización y Veto Aprobatorio', narration: 'Pregrado aprueba desde tres cero y posgrado desde tres cinco. Si alguien aprueba pero supera el límite de días inactivo, el Veto Aprobatorio enciende alerta amarilla para actuar a tiempo.', visualNote: 'Semáforo Rojo (Consejería), Amarillo (Docente) y Verde.', image: 'assets/illustrations/m4_bienestar.jpg', audio: 'assets/audio/m4_s2.mp3' },
+        { time: '01:18', title: 'Privacidad y calidez humana', narration: 'El aplicativo SAT procesa los archivos en el mismo navegador cumpliendo la Ley 1581 de Habeas Data. Los datos te señalan la ruta; tu mensaje cercano sostiene al estudiante.', visualNote: 'Cuidado de datos sensibles y llamada empática.', image: 'assets/illustrations/hero_docente_to.jpg', audio: 'assets/audio/m4_s3.mp3' }
       ],
       checkpoints: [
         {
           id: 'm4-cp1',
           afterScene: 1,
-          question: '¿Cómo trata el Agente Recolector del SAT-V una celda vacía ("-") de una semana futura que aún no se ha evaluado?',
-          options: ['La excluye del promedio para no bajar artificialmente la nota.', 'La convierte en 0.0 automáticamente.', 'La cuenta como 5.0 de bonificación.'],
-          correct: 0,
-          feedbackOk: 'Exacto: solo entran al promedio las actividades ya evaluadas (incluyendo ceros reales 0.0).',
-          feedbackRetry: 'Las semanas futuras vacías ("-") se excluyen para no distorsionar el promedio acumulado.'
+          context: 'Caso de auditoría de datos: En la semana 4, el consolidado muestra un promedio sospechosamente bajo (1.6) para estudiantes que aprobaron la Unidad 1 con 4.0, y además aparecen 12 filas extra de profesores.',
+          question: '¿Qué pareja de errores técnicos en el procesamiento de Moodle explica exactamente ambas anomalías?',
+          options: [
+            'Haber aplicado cruce izquierdo sobre la sábana oficial y haber excluido las celdas vacías futuras.',
+            'Haber aplicado cruce externo (incorporando cuentas no estudiantiles) y haber promediado guiones futuros como 0.0.',
+            'Haber configurado el umbral de posgrado (3.5) en un curso de pregrado con más de 70 estudiantes.',
+            'Haber ejecutado el cálculo localmente en el navegador en lugar de subir el archivo a un servidor externo.'
+          ],
+          correct: 1,
+          feedbackOk: 'Diagnóstico impecable: el cruce externo mete cuentas docentes/admin y contar "-" futuros como cero hunde artificialmente el promedio.',
+          feedbackRetry: 'Relaciona las 12 filas extra con el tipo de cruce (externo vs. izquierdo) y la caída de promedio con el tratamiento de celdas futuras "-".'
         },
         {
           id: 'm4-cp2',
           afterScene: 3,
-          question: '¿Por qué nunca debes subir una sábana de notas y tamizaje psicosocial a un sitio web gratuito desconocido?',
-          options: ['Porque vulnera la Ley 1581 de protección de datos personales (Habeas Data).', 'Porque los archivos de Excel no abren en internet.', 'Porque solo se pueden graficar cursos presenciales.'],
+          context: 'Caso de privacidad: Un tutor exporta la sábana de notas junto con las alertas psicosociales del curso y planea cargarla en una web gratuita externa de IA para generar un resumen ejecutivo.',
+          question: '¿Qué principio legal y técnico del SAT-V 2026 impide esa práctica y qué alternativa ofrece la institución?',
+          options: [
+            'La Ley 1581 (Habeas Data) prohíbe exponer datos sensibles a terceros no autorizados; el SAT-V procesa los archivos localmente en el navegador.',
+            'El Decreto 1330 exige enviar primero las alertas psicosociales a un servicio público en la nube antes de revisarlas en equipo.',
+            'La única restricción es eliminar los apellidos del archivo, pudiendo subir cédulas y diagnósticos de ansiedad a sitios abiertos.',
+            'La restricción aplica solo a cursos presenciales, porque los datos de Moodle ya circulan por internet.'
+          ],
           correct: 0,
-          feedbackOk: 'Correcto: la información estudiantil y de salud mental exige entornos seguros o procesamiento local.',
-          feedbackRetry: 'Los datos personales y notas están protegidos por la Ley 1581 (Habeas Data).'
+          feedbackOk: 'Exacto: el procesamiento local (sin fuga a servidores externos) protege la privacidad bajo la Ley 1581.',
+          feedbackRetry: 'Considera que notas, cédulas y tamizajes psicosociales son datos personales y sensibles protegidos por la Ley 1581.'
         }
       ]
     }

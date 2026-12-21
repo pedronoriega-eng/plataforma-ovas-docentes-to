@@ -115,43 +115,85 @@ window.TO_OVA_MODULES.push({
     imageGallery: [],
     interactiveDiagram: {
       title: 'Diagrama interactivo: Ruta de Aseguramiento de la Calidad (SIAC)',
-      instructions: 'Explora los cuatro eslabones del sistema de calidad en español y valida los contrastes.',
+      instructions: 'Explora los cuatro eslabones del sistema de calidad en las esquinas del diagrama y supera los contrastes MBE.',
       svgKey: 'diag-m2',
       hotspots: [
-        { id: 'm2-hs1', x: 14, y: 55, label: '1. Base legal habilitante', text: 'La Ley 30 de 1992, la Ley 1188 de 2008 y el DUR 1075 de 2015 establecen que ofrecer educación superior requiere registro calificado obligatorio para cada programa y sede.' },
-        { id: 'm2-hs2', x: 38, y: 55, label: '2. Decreto 1330 de 2019', text: 'Coloca los Resultados de Aprendizaje en el centro de la evaluación académica y exige coherencia verificable en el SIAC.', check: { question: '¿Un programa acreditado en alta calidad queda exento de demostrar Resultados de Aprendizaje al renovar su registro?', options: ['No: el Decreto 1330 sigue siendo obligatorio para todo programa.', 'Sí: la acreditación reemplaza las condiciones de registro calificado.'], correct: 0, feedbackOk: 'Correcto: ambas normas concurren; la acreditación no exime el cumplimiento del Decreto 1330.', feedbackRetry: 'Recuerda: la acreditación es un reconocimiento adicional, pero el registro calificado (Decreto 1330) siempre exige Resultados de Aprendizaje.' } },
-        { id: 'm2-hs3', x: 63, y: 55, label: '3. PEP vivo y colegiado', text: 'El PEP se construye con 8 insumos, 10 secciones estructurales y aval colegiado del Comité Curricular, el Consejo Académico, egresados y sector productivo.' },
-        { id: 'm2-hs4', x: 86, y: 55, label: '4. Acuerdo 01 de 2025 CESU', text: 'Evalúa capacidades, logros e impacto social en el territorio. Al apoyarse en IA, exige ingeniería de contexto y chequeo metacognitivo contra la norma real.', check: { question: '¿Qué distingue un informe alineado al Acuerdo 01 de 2025 de uno obsoleto?', options: ['Demostrar impactos reales, logros y capacidades más allá de listar equipos comprados.', 'Listar únicamente el inventario físico de computadores y sillas.'], correct: 0, feedbackOk: 'Exacto: el modelo 2025 valora los insumos, pero el juicio central está en el impacto y los resultados.', feedbackRetry: 'El Acuerdo 01 de 2025 supera la lista de insumos físicos y pide probar impactos en la región.' } }
+        { id: 'm2-hs1', x: 22, y: 31, label: '1. Base legal habilitante', text: 'La Ley 30 de 1992, la Ley 1188 de 2008 y el DUR 1075 de 2015 establecen que ofrecer educación superior requiere registro calificado obligatorio para cada programa y sede.' },
+        {
+          id: 'm2-hs2', x: 46, y: 31, label: '2. Decreto 1330 de 2019', text: 'Coloca los Resultados de Aprendizaje en el centro de la evaluación académica y exige coherencia verificable en el SIAC.',
+          check: {
+            context: 'Un programa recién acreditado en alta calidad radica su renovación de registro calificado omitiendo la matriz de Resultados de Aprendizaje porque "ya demostró excelencia ante el CNA".',
+            question: 'A la luz del Decreto 1330 de 2019 y el modelo de acreditación, ¿cómo se valora esa decisión?',
+            options: [
+              'Es procedente si el acta de acreditación tiene menos de dos años de expedición ante el CESU.',
+              'Es válida para programas virtuales porque el Decreto 1330 delega los RA al reglamento interno.',
+              'Es improcedente: la acreditación es voluntaria y no exonera del cumplimiento obligatorio del Decreto 1330.',
+              'Es aceptable siempre que el programa anexe indicadores de empleabilidad del Observatorio Laboral.'
+            ],
+            correct: 2,
+            feedbackOk: 'Correcto: ambas normas concurren; el estatus de alta calidad nunca sustituye las condiciones habilitantes del Decreto 1330.',
+            feedbackRetry: 'Analiza la relación jurídica entre registro calificado (habilitante y obligatorio) y acreditación (voluntaria).'
+          }
+        },
+        { id: 'm2-hs3', x: 71, y: 31, label: '3. PEP vivo y colegiado', text: 'El PEP se construye con 8 insumos, 10 secciones estructurales y aval colegiado del Comité Curricular, el Consejo Académico, egresados y sector productivo.' },
+        {
+          id: 'm2-hs4', x: 94, y: 31, label: '4. Acuerdo 01 de 2025 CESU', text: 'Evalúa capacidades, logros e impacto social en el territorio. Al apoyarse en IA, exige ingeniería de contexto y chequeo metacognitivo contra la norma real.',
+          check: {
+            context: 'Dos informes de autoevaluación describen la misma inversión en laboratorios. El Informe 1 detalla facturas y metros cuadrados; el Informe 2 demuestra cómo esos equipos elevaron la resolución de casos regionales y la retención.',
+            question: '¿Cuál informe responde al giro evaluativo del Acuerdo 01 de 2025 del CESU?',
+            options: [
+              'El Informe 1, porque la acreditación exige primero probar solvencia patrimonial antes de medir aprendizaje.',
+              'Ambos por igual, dado que los recursos físicos y los resultados sociales tienen idéntico valor probatorio aislado.',
+              'Ninguno, porque el Acuerdo 01 de 2025 eliminó el análisis de recursos físicos en programas tecnológicos.',
+              'El Informe 2, porque el modelo 2025 supera la lista de insumos y exige evidenciar capacidades, logros e impacto real.'
+            ],
+            correct: 3,
+            feedbackOk: 'Exacto: los insumos siguen importando, pero cobran sentido únicamente cuando demuestran transformación e impacto verificable.',
+            feedbackRetry: 'Piensa en qué desplazó el foco del Acuerdo 01 de 2025 frente a un inventario puramente descriptivo de recursos.'
+          }
+        }
       ]
     },
     video: {
       title: 'Cápsula SCORM: Calidad viva, PEP y auditoría documental con IA',
-      duration: '3 min interactivos · Voz es-CO',
-      description: 'Cápsula narrada en español de Colombia con dos pausas interactivas obligatorias sobre el Decreto 1330, el PEP y el control de contexto en IA.',
+      duration: '1 min 45 s · Locución neuronal Colombia',
+      description: 'Escucha la cápsula en voz neuronal colombiana. En las dos pausas MBE deberás analizar escenarios reales de calidad antes de continuar.',
       scriptScenes: [
-        { time: '00:00', title: 'Más allá de la carpeta de papeles', narration: 'Cuando llegan pares evaluadores no preguntan solo cuántos salones hay. Preguntan cómo comprobamos que nuestros estudiantes logran el perfil de egreso y aportan a Santander.', visualNote: 'Contraste entre lista de insumos y evidencias reales de aprendizaje.', image: 'assets/illustrations/m2_calidad.jpg' },
-        { time: '00:45', title: 'Las diez secciones del PEP', narration: 'Cada sección tiene un lugar claro: el contexto histórico relata cómo nació el programa, mientras la fundamentación sustenta sus bases científicas y teóricas. Mezclarlas resta rigor.', visualNote: 'Estructura ordenada del Proyecto Educativo del Programa.', image: 'assets/illustrations/m1_institucional.jpg' },
-        { time: '01:30', title: 'Ingeniería de contexto en calidad', narration: 'Si consultas una IA sin entregarle el Decreto 1330 ni el PEI vigente, inventa artículos con tono convincente. Primero ordenas las fuentes reales; solo después pides revisión.', visualNote: 'Separación limpia de normas vigentes, actas y evidencias.', image: 'assets/illustrations/m7_agentes_ia.jpg' },
-        { time: '02:15', title: 'Autochequeo metacognitivo', narration: 'Antes de aprobar un capítulo de autoevaluación, verifica que cada afirmación tenga soporte en el repositorio. La autorregulación humana siempre cierra el ciclo.', visualNote: 'Verificación de evidencias por Comité Curricular y Consejo Académico.', image: 'assets/illustrations/m2_calidad.jpg' }
+        { time: '00:00', title: 'Más allá de la carpeta de papeles', narration: 'Cuando llegan pares evaluadores no preguntan solo cuántos salones hay. Preguntan cómo comprobamos que nuestros estudiantes logran el perfil de egreso y aportan a Santander.', visualNote: 'Contraste entre lista de insumos y evidencias reales de aprendizaje.', image: 'assets/illustrations/m2_calidad.jpg', audio: 'assets/audio/m2_s0.mp3' },
+        { time: '00:26', title: 'Las diez secciones del PEP', narration: 'Cada sección tiene un lugar claro: el contexto histórico relata cómo nació el programa, mientras la fundamentación sustenta sus bases científicas y teóricas. Mezclarlas resta rigor.', visualNote: 'Estructura ordenada del Proyecto Educativo del Programa.', image: 'assets/illustrations/m1_institucional.jpg', audio: 'assets/audio/m2_s1.mp3' },
+        { time: '00:52', title: 'Ingeniería de contexto en calidad', narration: 'Si consultas una IA sin entregarle el Decreto 1330 ni el PEI vigente, inventa artículos con tono convincente. Primero ordenas las fuentes reales; solo después pides revisión.', visualNote: 'Separación limpia de normas vigentes, actas y evidencias.', image: 'assets/illustrations/m7_agentes_ia.jpg', audio: 'assets/audio/m2_s2.mp3' },
+        { time: '01:18', title: 'Autochequeo metacognitivo', narration: 'Antes de aprobar un capítulo de autoevaluación, verifica que cada afirmación tenga soporte en el repositorio. La autorregulación humana siempre cierra el ciclo.', visualNote: 'Verificación de evidencias por Comité Curricular y Consejo Académico.', image: 'assets/illustrations/m2_calidad.jpg', audio: 'assets/audio/m2_s3.mp3' }
       ],
       checkpoints: [
         {
           id: 'm2-cp1',
           afterScene: 1,
-          question: 'En un PEP, ¿en qué sección se explica bajo qué teorías científicas se construye la disciplina?',
-          options: ['En Contexto Histórico.', 'En Fundamentación epistemológica y teórica.', 'En la lista de salones físicos.'],
+          context: 'Caso de revisión documental: Al redactar la sección "Fundamentación" de un PEP, el equipo incluye tres páginas sobre el año de apertura, los fundadores y el crecimiento de matrículas, omitiendo las escuelas teóricas de la disciplina.',
+          question: '¿Qué falla categorial detectaría un par académico en esa redacción?',
+          options: [
+            'Se confundió la sección de Justificación laboral con los metadatos legales exigidos ante el SNIES.',
+            'Se sustituyó la Fundamentación epistemológica y teórica por contenidos propios del Contexto Histórico.',
+            'Se omitió la participación de los egresados en la definición del perfil de ingreso al programa.',
+            'Se incluyeron datos históricos que el Decreto 1075 de 2015 prohíbe citar en documentos maestros.'
+          ],
           correct: 1,
-          feedbackOk: 'Exacto: el Contexto Histórico narra hitos fundacionales; la Fundamentación sustenta el marco teórico.',
-          feedbackRetry: 'No confundas la crónica histórica con la Fundamentación epistemológica del programa.'
+          feedbackOk: 'Preciso: el relato fundacional e hitos pertenecen al Contexto Histórico; la Fundamentación sustenta el marco científico y epistemológico.',
+          feedbackRetry: 'Contrasta la función exacta de Contexto Histórico frente a Fundamentación dentro de las 10 secciones del PEP.'
         },
         {
           id: 'm2-cp2',
           afterScene: 3,
-          question: '¿Cómo evitas que un agente de IA invente artículos al revisar un informe de autoevaluación?',
-          options: ['Cargando las normas oficiales vigentes (ingeniería de contexto) y verificando cada cita.', 'Pidiéndole que sea más creativo cuando falte evidencia.', 'Quitando los decretos de referencia para que escriba más rápido.'],
-          correct: 0,
-          feedbackOk: 'Muy bien: contexto curado + autochequeo metacognitivo eliminan las alucinaciones normativas.',
-          feedbackRetry: 'Sin cargar las fuentes oficiales ni contrastar citas, cualquier modelo puede inventar normas.'
+          context: 'Caso de auditoría con IA: Un comité usa un modelo de lenguaje para verificar si su informe cumple el Acuerdo 01 de 2025. El borrador devuelto suena impecable, pero cita dos numerales que no existen en el acuerdo real.',
+          question: '¿Qué secuencia de ingeniería de contexto y metacognición corrige estructuralmente ese fallo?',
+          options: [
+            'Solicitar al mismo chat una versión más formal y concisa para reducir la probabilidad de errores de estilo.',
+            'Dividir el informe en párrafos cortos y pedir al modelo que complete los numerales desde su memoria general.',
+            'Entregar únicamente las fuentes normativas vigentes en el contexto y aplicar un paso de verificación cita contra texto real.',
+            'Reemplazar la revisión del Comité Curricular por un corrector ortográfico automático antes de radicar.'
+          ],
+          correct: 2,
+          feedbackOk: 'Exacto: acotar el contexto a fuentes reales (Lección 12) y exigir chequeo metacognitivo contra evidencia (Lección 09) cierra el paso a las alucinaciones.',
+          feedbackRetry: 'La fluidez del texto nunca garantiza veracidad legal; piensa en cómo anclar el agente al documento vigente y verificar cada cita.'
         }
       ]
     }

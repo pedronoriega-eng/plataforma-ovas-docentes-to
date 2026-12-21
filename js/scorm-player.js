@@ -9,7 +9,7 @@
    ============================================================================ */
 
 (function () {
-  const SCORM_KEY = 'to_ova_scorm_v2';
+  const SCORM_KEY = 'to_ova_scorm_v3';
 
   function loadScorm() {
     try {
@@ -26,15 +26,24 @@
     } catch (e) { /* ignore */ }
   }
 
+  function defaultModState() {
+    return {
+      lessonStatus: 'incomplete',
+      scenesWatched: [],
+      videoPassed: [],
+      hotspotsVisited: [],
+      hotspotChecksPassed: [],
+      secondsEngaged: 0
+    };
+  }
+
   function getModState(modId) {
     const all = loadScorm();
     if (!all[modId]) {
-      all[modId] = {
-        lessonStatus: 'incomplete',
-        videoPassed: [],
-        hotspotsVisited: [],
-        hotspotChecksPassed: []
-      };
+      all[modId] = defaultModState();
+    } else {
+      const def = defaultModState();
+      all[modId] = Object.assign(def, all[modId]);
     }
     return all[modId];
   }
@@ -42,12 +51,9 @@
   function updateModState(modId, mutator) {
     const all = loadScorm();
     if (!all[modId]) {
-      all[modId] = {
-        lessonStatus: 'incomplete',
-        videoPassed: [],
-        hotspotsVisited: [],
-        hotspotChecksPassed: []
-      };
+      all[modId] = defaultModState();
+    } else {
+      all[modId] = Object.assign(defaultModState(), all[modId]);
     }
     mutator(all[modId]);
     saveScorm(all);
@@ -62,15 +68,17 @@
       .replace(/"/g, '&quot;');
   }
 
-  function pickColombianVoice() {
-    if (!window.speechSynthesis) return null;
-    const voices = window.speechSynthesis.getVoices() || [];
-    return (
-      voices.find(v => /^es-CO/i.test(v.lang)) ||
-      voices.find(v => /^es-(419|MX|PE|EC|CL|AR|US)/i.test(v.lang)) ||
-      voices.find(v => /^es/i.test(v.lang)) ||
-      null
-    );
+  function formatSec(sec) {
+    const s = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  }
+
+  function notifyToast(msg, type) {
+    if (window.TO_APP && typeof window.TO_APP.showToast === 'function') {
+      window.TO_APP.showToast(msg, type || 'success');
+    }
   }
 
   /* ==================== DIAGRAMAS SVG 100 % EN ESPAÑOL DE COLOMBIA ==================== */
@@ -369,7 +377,7 @@
     return diagrams[diagramKey] || diagrams['diag-ia'];
   }
 
-  /* ==================== REPRODUCTOR AUDIOVISUAL INTERACTIVO TIPO SCORM ==================== */
+  /* ==================== REPRODUCTOR AUDIOVISUAL INTERACTIVO TIPO SCORM (HTML5 AUDIO + ANTI-SALTO) ==================== */
   function renderInteractiveVideo(mod, container) {
     const vid = mod.multimedia && mod.multimedia.video;
     if (!vid || !Array.isArray(vid.scriptScenes) || !vid.scriptScenes.length) {
@@ -383,12 +391,35 @@
     let currentScene = 0;
     let playing = false;
     let muted = false;
-    let rate = 1.0;
-    let sceneTimer = null;
     let activeCheckpoint = null;
+    let audioEl = new Audio();
+    audioEl.preload = 'metadata';
+    let fallbackInterval = null;
+    let fallbackElapsed = 0;
+    let fallbackDuration = 12;
+    let lastSecondStamp = 0;
+
+    function isSceneWatched(idx) {
+      return getModState(mod.id).scenesWatched.includes(idx);
+    }
 
     function isCpPassed(cpId) {
       return getModState(mod.id).videoPassed.includes(cpId);
+    }
+
+    function maxUnlockedSceneIndex() {
+      let maxIdx = 0;
+      for (let i = 0; i < scenes.length - 1; i++) {
+        const watched = isSceneWatched(i);
+        const cp = checkpoints.find(c => c.afterScene === i);
+        const cpOk = !cp || isCpPassed(cp.id);
+        if (watched && cpOk) {
+          maxIdx = i + 1;
+        } else {
+          break;
+        }
+      }
+      return maxIdx;
     }
 
     function firstBlockingCpBefore(targetSceneIdx) {
@@ -402,31 +433,92 @@
 
     function stopAll() {
       playing = false;
-      if (sceneTimer) { clearTimeout(sceneTimer); sceneTimer = null; }
-      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      if (fallbackInterval) { clearInterval(fallbackInterval); fallbackInterval = null; }
+      try {
+        audioEl.pause();
+      } catch (e) { /* ignore */ }
       const btn = container.querySelector('.scorm-play-btn');
       if (btn) btn.innerHTML = '<i class="fas fa-play"></i> Reproducir cápsula';
+      const eq = container.querySelector('.scorm-eq');
+      if (eq) eq.classList.remove('playing');
+    }
+
+    function updateAudioMeter(cur, dur) {
+      const fill = container.querySelector('.scorm-audio-fill');
+      const timeLbl = container.querySelector('.scorm-audio-time');
+      const pct = dur > 0 ? Math.min(100, Math.round((cur / dur) * 100)) : 0;
+      if (fill) fill.style.width = `${pct}%`;
+      if (timeLbl) timeLbl.textContent = `${formatSec(cur)} / ${formatSec(dur)}`;
+    }
+
+    function triggerEvalRefresh() {
+      if (window.TO_SCORM && typeof window.TO_SCORM.refreshBanner === 'function') {
+        window.TO_SCORM.refreshBanner(mod);
+      }
+      if (window.TO_MBE && document.getElementById(`mbeContainer_${mod.id}`)) {
+        const readiness = isModuleReadyForEval(mod);
+        const gateEl = document.querySelector(`#mbeContainer_${mod.id} .scorm-gate-card`);
+        if (gateEl) {
+          window.TO_MBE.renderModuleEvaluation(mod, document.getElementById(`mbeContainer_${mod.id}`));
+        } else if (readiness.ready && !document.querySelector(`#mbeContainer_${mod.id} .mbe-list`)) {
+          window.TO_MBE.renderModuleEvaluation(mod, document.getElementById(`mbeContainer_${mod.id}`));
+        }
+      }
     }
 
     function updateProgressBar() {
       const st = getModState(mod.id);
       const passedCount = checkpoints.filter(c => st.videoPassed.includes(c.id)).length;
+      const watchedCount = scenes.filter((_, i) => st.scenesWatched.includes(i)).length;
+      const unlockedMax = maxUnlockedSceneIndex();
+
       const badge = container.querySelector('.scorm-cp-status');
       if (badge) {
-        badge.textContent = `Puntos de control SCORM: ${passedCount}/${totalCP} superados`;
-        badge.className = 'scorm-cp-status ' + (passedCount === totalCP ? 'done' : '');
+        const allDone = passedCount === totalCP && watchedCount === scenes.length;
+        badge.textContent = `Escenas: ${watchedCount}/${scenes.length} · Pausas MBE: ${passedCount}/${totalCP}`;
+        badge.className = 'scorm-cp-status ' + (allDone ? 'done' : '');
       }
+
       container.querySelectorAll('.scorm-step-dot').forEach((dot, i) => {
+        const locked = i > unlockedMax;
+        const watched = isSceneWatched(i);
         dot.classList.toggle('active', i === currentScene);
-        dot.classList.toggle('visited', i < currentScene);
+        dot.classList.toggle('visited', watched);
+        dot.classList.toggle('locked', locked);
+        dot.disabled = locked;
+        dot.innerHTML = locked ? '<i class="fas fa-lock" style="font-size:0.65rem;"></i>' : (watched ? '<i class="fas fa-check" style="font-size:0.68rem;"></i>' : String(i + 1));
       });
+
       container.querySelectorAll('.scorm-cp-marker').forEach(mk => {
+        const cp = checkpoints.find(c => c.id === mk.dataset.cpid);
         const passed = isCpPassed(mk.dataset.cpid);
+        const unlocked = cp ? isSceneWatched(cp.afterScene) : false;
         mk.classList.toggle('passed', passed);
+        mk.classList.toggle('locked', !unlocked && !passed);
+        mk.disabled = !unlocked && !passed;
       });
-      if (window.TO_SCORM && typeof window.TO_SCORM.refreshBanner === 'function') {
-        window.TO_SCORM.refreshBanner(mod);
-      }
+
+      container.querySelectorAll('.scene-card').forEach((card, i) => {
+        const locked = i > unlockedMax;
+        card.classList.toggle('active', i === currentScene);
+        card.classList.toggle('locked', locked);
+        card.classList.toggle('watched', isSceneWatched(i));
+      });
+
+      container.querySelectorAll('.scorm-cp-pill').forEach(pill => {
+        const cp = checkpoints.find(c => c.id === pill.dataset.openCp);
+        const passed = cp && isCpPassed(cp.id);
+        const unlocked = cp && isSceneWatched(cp.afterScene);
+        pill.classList.toggle('passed', !!passed);
+        pill.classList.toggle('locked', !unlocked && !passed);
+        pill.innerHTML = passed
+          ? '<i class="fas fa-check-circle"></i> Pausa MBE superada · Avance desbloqueado'
+          : (unlocked
+            ? '<i class="fas fa-unlock-alt"></i> Pausa MBE lista · Haz clic para responder'
+            : '<i class="fas fa-lock"></i> Pausa MBE bloqueada · Escucha primero la escena completa');
+      });
+
+      triggerEvalRefresh();
     }
 
     function renderScene() {
@@ -448,9 +540,7 @@
       if (stageVisual) stageVisual.textContent = sc.visualNote;
       if (caption) caption.textContent = sc.narration;
 
-      container.querySelectorAll('.scene-card').forEach((card, i) => {
-        card.classList.toggle('active', i === currentScene);
-      });
+      updateAudioMeter(0, 0);
       updateProgressBar();
     }
 
@@ -461,7 +551,8 @@
       const letters = ['A', 'B', 'C', 'D'];
       overlay.innerHTML = `
         <div class="scorm-cp-card">
-          <div class="scorm-cp-kicker"><i class="fas fa-pause-circle"></i> Pausa interactiva SCORM · Contrasta tu aprendizaje para continuar</div>
+          <div class="scorm-cp-kicker"><i class="fas fa-pause-circle"></i> Pausa MBE tipo ICFES · Analiza y responde para continuar</div>
+          ${cp.context ? `<div class="scorm-cp-context"><strong>Caso real:</strong> ${escapeHtml(cp.context)}</div>` : ''}
           <h4>${escapeHtml(cp.question)}</h4>
           <div class="scorm-cp-opts">
             ${cp.options.map((o, idx) => `
@@ -484,11 +575,12 @@
           if (idx === cp.correct) {
             btn.classList.add('right');
             fb.className = 'scorm-cp-fb show right';
-            fb.innerHTML = `<strong><i class="fas fa-check-circle"></i> ¡Correcto!</strong> ${escapeHtml(cp.feedbackOk)}
+            fb.innerHTML = `<strong><i class="fas fa-check-circle"></i> ¡Análisis acertado!</strong> ${escapeHtml(cp.feedbackOk)}
               <div style="margin-top:10px;"><button type="button" class="btn-primary scorm-resume-btn"><i class="fas fa-play"></i> Continuar cápsula</button></div>`;
             updateModState(mod.id, st => {
               if (!st.videoPassed.includes(cp.id)) st.videoPassed.push(cp.id);
             });
+            notifyToast('¡Pausa MBE superada! +25 XP · Siguiente escena desbloqueada', 'success');
             updateProgressBar();
             fb.querySelector('.scorm-resume-btn').addEventListener('click', () => {
               overlay.classList.remove('show');
@@ -502,13 +594,22 @@
           } else {
             btn.classList.add('wrong');
             fb.className = 'scorm-cp-fb show wrong';
-            fb.innerHTML = `<strong><i class="fas fa-times-circle"></i> Revisa esta pista:</strong> ${escapeHtml(cp.feedbackRetry)} Selecciona la respuesta correcta para desbloquear la siguiente escena.`;
+            fb.innerHTML = `<strong><i class="fas fa-times-circle"></i> Contrasta la evidencia:</strong> ${escapeHtml(cp.feedbackRetry)} Analiza de nuevo las opciones para desbloquear el avance.`;
           }
         });
       });
     }
 
     function afterSceneFinished() {
+      const wasWatched = isSceneWatched(currentScene);
+      updateModState(mod.id, st => {
+        if (!st.scenesWatched.includes(currentScene)) st.scenesWatched.push(currentScene);
+      });
+      if (!wasWatched) {
+        notifyToast(`Escena ${currentScene + 1}/${scenes.length} verificada en tiempo real (+15 XP)`, 'info');
+      }
+      updateProgressBar();
+
       const cpHere = checkpoints.find(c => c.afterScene === currentScene);
       if (cpHere && !isCpPassed(cpHere.id)) {
         openCheckpointModal(cpHere);
@@ -520,7 +621,27 @@
         if (playing) playCurrentScene();
       } else {
         stopAll();
+        notifyToast('¡Cápsula SCORM completada al 100 %! Continúa con el diagrama interactivo.', 'success');
       }
+    }
+
+    function startRealtimeFallback(sc) {
+      // Strict real-time pacing (~14 chars/sec, min 10 s) when audio cannot load offline
+      fallbackDuration = Math.max(10, Math.round(sc.narration.length / 14));
+      fallbackElapsed = 0;
+      updateAudioMeter(0, fallbackDuration);
+      if (fallbackInterval) clearInterval(fallbackInterval);
+      fallbackInterval = setInterval(() => {
+        if (!playing) { clearInterval(fallbackInterval); fallbackInterval = null; return; }
+        fallbackElapsed += 1;
+        updateModState(mod.id, st => { st.secondsEngaged = (st.secondsEngaged || 0) + 1; });
+        updateAudioMeter(fallbackElapsed, fallbackDuration);
+        if (fallbackElapsed >= fallbackDuration) {
+          clearInterval(fallbackInterval);
+          fallbackInterval = null;
+          afterSceneFinished();
+        }
+      }, 1000);
     }
 
     function playCurrentScene() {
@@ -528,33 +649,63 @@
       playing = true;
       const playBtn = container.querySelector('.scorm-play-btn');
       if (playBtn) playBtn.innerHTML = '<i class="fas fa-pause"></i> Pausar';
+      const eq = container.querySelector('.scorm-eq');
+      if (eq) eq.classList.add('playing');
 
       const sc = scenes[currentScene];
-      if (!muted && window.speechSynthesis) {
-        window.speechSynthesis.cancel();
-        const utt = new SpeechSynthesisUtterance(`${sc.title}. ${sc.narration}`);
-        const v = pickColombianVoice();
-        if (v) utt.voice = v;
-        utt.lang = 'es-CO';
-        utt.rate = rate;
-        utt.onend = () => {
-          if (playing) afterSceneFinished();
-        };
-        utt.onerror = () => {
-          if (playing) {
-            sceneTimer = setTimeout(afterSceneFinished, Math.max(4500, Math.round(sc.narration.length * 42 / rate)));
+      if (sc.audio) {
+        try {
+          audioEl.pause();
+          audioEl.src = sc.audio;
+          audioEl.muted = muted;
+          audioEl.playbackRate = 1.0; // Strictly locked at 1.0x
+          lastSecondStamp = 0;
+
+          audioEl.onratechange = () => {
+            if (audioEl.playbackRate !== 1.0) audioEl.playbackRate = 1.0;
+          };
+          audioEl.ontimeupdate = () => {
+            if (!playing) return;
+            const cur = audioEl.currentTime || 0;
+            const dur = audioEl.duration || 0;
+            updateAudioMeter(cur, dur);
+            const whole = Math.floor(cur);
+            if (whole > lastSecondStamp) {
+              const delta = Math.min(2, whole - lastSecondStamp);
+              lastSecondStamp = whole;
+              updateModState(mod.id, st => { st.secondsEngaged = (st.secondsEngaged || 0) + delta; });
+            }
+          };
+          audioEl.onended = () => {
+            if (playing) afterSceneFinished();
+          };
+          audioEl.onerror = () => {
+            if (playing) startRealtimeFallback(sc);
+          };
+
+          const playPromise = audioEl.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+              if (playing) startRealtimeFallback(sc);
+            });
           }
-        };
-        window.speechSynthesis.speak(utt);
+        } catch (e) {
+          startRealtimeFallback(sc);
+        }
       } else {
-        sceneTimer = setTimeout(afterSceneFinished, Math.max(4500, Math.round(sc.narration.length * 42 / rate)));
+        startRealtimeFallback(sc);
       }
     }
 
     function tryGoToScene(idx) {
-      const blocker = firstBlockingCpBefore(idx);
-      if (blocker) {
-        openCheckpointModal(blocker);
+      const unlockedMax = maxUnlockedSceneIndex();
+      if (idx > unlockedMax) {
+        const blocker = firstBlockingCpBefore(idx);
+        if (blocker && isSceneWatched(blocker.afterScene)) {
+          openCheckpointModal(blocker);
+        } else {
+          notifyToast('Escucha la escena actual completa (1.0x) para desbloquear la siguiente.', 'warn');
+        }
         return;
       }
       const wasPlaying = playing;
@@ -569,9 +720,9 @@
         <div class="media-head">
           <div>
             <h4><i class="fas fa-film" style="color:var(--to-orange);margin-right:8px;"></i>${escapeHtml(vid.title)}</h4>
-            <div style="font-size:0.78rem;color:rgba(255,255,255,0.72);">Cápsula audiovisual interactiva en Español (Colombia) · ${escapeHtml(vid.duration || '3 min')}</div>
+            <div style="font-size:0.78rem;color:rgba(255,255,255,0.74);">Voz fluida en Español (Colombia) · Velocidad real 1.0x sin adelanto · Verificación SCORM</div>
           </div>
-          <span class="scorm-cp-status">Puntos de control SCORM: 0/${totalCP}</span>
+          <span class="scorm-cp-status">Escenas: 0/${scenes.length} · Pausas MBE: 0/${totalCP}</span>
         </div>
 
         <div class="scorm-grid">
@@ -579,26 +730,37 @@
             <img class="scorm-stage-img ken-burns" src="${escapeHtml(mod.coverImage || 'assets/illustrations/hero_docente_to.jpg')}" alt="${escapeHtml(vid.title)}">
             <div class="scorm-stage-scrim"></div>
             <div class="scorm-stage-hud">
-              <span class="scorm-stage-tag">Escena 1 de ${scenes.length}</span>
+              <div class="scorm-hud-top">
+                <span class="scorm-stage-tag">Escena 1 de ${scenes.length}</span>
+                <div class="scorm-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
               <h5 class="scorm-stage-title"></h5>
               <div class="scorm-stage-visual"></div>
             </div>
-            <div class="scorm-captions" aria-live="polite"></div>
+            <div class="scorm-stage-bottom">
+              <div class="scorm-captions" aria-live="polite"></div>
+              <div class="scorm-audio-bar-wrap">
+                <div class="scorm-audio-track" title="Barra de avance en tiempo real (sin adelanto)">
+                  <div class="scorm-audio-fill"></div>
+                </div>
+                <span class="scorm-audio-time">00:00 / 00:00</span>
+              </div>
+            </div>
             <div class="scorm-cp-overlay"></div>
           </div>
 
           <div class="scorm-sidebar-scenes">
             <div class="scorm-toolbar">
               <button type="button" class="btn-media scorm-play-btn"><i class="fas fa-play"></i> Reproducir cápsula</button>
-              <button type="button" class="btn-media secondary scorm-mute-btn" title="Silenciar o activar voz"><i class="fas fa-volume-up"></i> Voz es-CO</button>
-              <button type="button" class="btn-media secondary scorm-speed-btn" title="Cambiar velocidad">1.0x</button>
+              <button type="button" class="btn-media secondary scorm-mute-btn" title="Silenciar o activar audio"><i class="fas fa-volume-up"></i> Audio es-CO</button>
+              <span class="scorm-lock-badge" title="Velocidad bloqueada a 1.0x para asegurar verificación real"><i class="fas fa-shield-alt"></i> 1.0x Real</span>
             </div>
-            <div class="scorm-timeline-bar" aria-label="Línea de tiempo con puntos de control">
+            <div class="scorm-timeline-bar" aria-label="Línea de tiempo con bloqueo anti-salto">
               ${scenes.map((s, i) => {
                 const cp = checkpoints.find(c => c.afterScene === i);
                 return `
                   <button type="button" class="scorm-step-dot ${i === 0 ? 'active' : ''}" data-go="${i}" title="Escena ${i + 1}: ${escapeHtml(s.title)}">${i + 1}</button>
-                  ${cp ? `<button type="button" class="scorm-cp-marker" data-cpid="${cp.id}" title="Punto de control interactivo"><i class="fas fa-question"></i></button>` : ''}
+                  ${cp ? `<button type="button" class="scorm-cp-marker" data-cpid="${cp.id}" title="Pausa MBE obligatoria"><i class="fas fa-question"></i></button>` : ''}
                 `;
               }).join('')}
             </div>
@@ -610,7 +772,7 @@
                     <div class="sc-time">${escapeHtml(sc.time)} · ${escapeHtml(sc.title)}</div>
                     <p>${escapeHtml(sc.narration)}</p>
                   </div>
-                  ${cp ? `<div class="scorm-cp-pill" data-open-cp="${cp.id}"><i class="fas fa-lock-open"></i> Punto de control interactivo · Responder para avanzar</div>` : ''}
+                  ${cp ? `<div class="scorm-cp-pill" data-open-cp="${cp.id}"><i class="fas fa-lock"></i> Pausa MBE bloqueada · Escucha primero la escena</div>` : ''}
                 `;
               }).join('')}
             </div>
@@ -627,17 +789,8 @@
     const muteBtn = container.querySelector('.scorm-mute-btn');
     muteBtn.addEventListener('click', () => {
       muted = !muted;
-      muteBtn.innerHTML = muted ? '<i class="fas fa-volume-mute"></i> Sin voz' : '<i class="fas fa-volume-up"></i> Voz es-CO';
-      if (muted && window.speechSynthesis) window.speechSynthesis.cancel();
-    });
-
-    const speedBtn = container.querySelector('.scorm-speed-btn');
-    const speeds = [1.0, 1.15, 0.9];
-    let spIdx = 0;
-    speedBtn.addEventListener('click', () => {
-      spIdx = (spIdx + 1) % speeds.length;
-      rate = speeds[spIdx];
-      speedBtn.textContent = `${rate.toFixed(2).replace('.00', '.0')}x`;
+      audioEl.muted = muted;
+      muteBtn.innerHTML = muted ? '<i class="fas fa-volume-mute"></i> Silenciado' : '<i class="fas fa-volume-up"></i> Audio es-CO';
     });
 
     container.querySelectorAll('[data-go]').forEach(el => {
@@ -648,7 +801,12 @@
       el.addEventListener('click', () => {
         const id = el.dataset.cpid || el.dataset.openCp;
         const cp = checkpoints.find(c => c.id === id);
-        if (cp) openCheckpointModal(cp);
+        if (!cp) return;
+        if (!isSceneWatched(cp.afterScene) && !isCpPassed(cp.id)) {
+          notifyToast('Primero completa la reproducción en tiempo real de la escena anterior.', 'warn');
+          return;
+        }
+        openCheckpointModal(cp);
       });
     });
 
@@ -656,7 +814,7 @@
     return stopAll;
   }
 
-  /* ==================== EXPLORADOR VISUAL INTERACTIVO (HOTSPOTS EN ESPAÑOL) ==================== */
+  /* ==================== EXPLORADOR VISUAL INTERACTIVO (HOTSPOTS EN ESPAÑOL + CASOS MBE) ==================== */
   function renderInteractiveDiagram(mod, container) {
     const diag = mod.multimedia && mod.multimedia.interactiveDiagram;
     if (!diag) {
@@ -666,6 +824,7 @@
     const spots = diag.hotspots || [];
     const st = getModState(mod.id);
     const totalChecks = spots.filter(s => s.check).length;
+    const letters = ['A', 'B', 'C', 'D'];
 
     container.innerHTML = `
       <div class="scorm-hotspot-box">
@@ -693,10 +852,26 @@
       </div>
     `;
 
+    function refreshGateAndBanner() {
+      if (window.TO_SCORM && typeof window.TO_SCORM.refreshBanner === 'function') {
+        window.TO_SCORM.refreshBanner(mod);
+      }
+      if (window.TO_MBE && document.getElementById(`mbeContainer_${mod.id}`)) {
+        const gateEl = document.querySelector(`#mbeContainer_${mod.id} .scorm-gate-card`);
+        if (gateEl) {
+          window.TO_MBE.renderModuleEvaluation(mod, document.getElementById(`mbeContainer_${mod.id}`));
+        }
+      }
+    }
+
     function openSpot(sp) {
+      const wasVisited = getModState(mod.id).hotspotsVisited.includes(sp.id);
       updateModState(mod.id, s => {
         if (!s.hotspotsVisited.includes(sp.id)) s.hotspotsVisited.push(sp.id);
       });
+      if (!wasVisited) {
+        notifyToast(`Nodo explorado: ${sp.label} (+10 XP)`, 'info');
+      }
       const updated = getModState(mod.id);
       container.querySelectorAll('.hs-pin').forEach(p => {
         p.classList.toggle('active', p.dataset.hsid === sp.id);
@@ -705,7 +880,7 @@
       const prog = document.getElementById(`hsProgress_${mod.id}`);
       if (prog) {
         const checksDone = spots.filter(x => x.check && updated.hotspotChecksPassed.includes(x.id)).length;
-        prog.textContent = `Explorados: ${updated.hotspotsVisited.length}/${spots.length}${totalChecks ? ` · Contrastes: ${checksDone}/${totalChecks}` : ''}`;
+        prog.textContent = `Explorados: ${updated.hotspotsVisited.length}/${spots.length}${totalChecks ? ` · Contrastes MBE: ${checksDone}/${totalChecks}` : ''}`;
       }
 
       const detail = document.getElementById(`hsDetail_${mod.id}`);
@@ -715,12 +890,16 @@
         checkHtml = `
           <div class="hs-check-card">
             <div style="font-size:0.78rem;font-weight:800;color:var(--to-orange-deep);text-transform:uppercase;margin-bottom:6px;">
-              <i class="fas fa-bolt"></i> Contraste rápido en imagen ${alreadyPassed ? '· Superado' : ''}
+              <i class="fas fa-bolt"></i> Caso de contraste MBE sobre el diagrama ${alreadyPassed ? '· Superado' : '· Requisito para evaluación'}
             </div>
-            <p style="font-weight:700;margin-bottom:8px;">${escapeHtml(sp.check.question)}</p>
+            ${sp.check.context ? `<div class="scorm-cp-context"><strong>Situación:</strong> ${escapeHtml(sp.check.context)}</div>` : ''}
+            <p style="font-weight:700;margin-bottom:10px;color:var(--to-charcoal);">${escapeHtml(sp.check.question)}</p>
             <div class="hs-check-opts">
               ${sp.check.options.map((opt, idx) => `
-                <button type="button" class="hs-opt-btn" data-opt="${idx}">${escapeHtml(opt)}</button>
+                <button type="button" class="hs-opt-btn" data-opt="${idx}">
+                  <span class="opt-letter">${letters[idx]}.</span>
+                  <span>${escapeHtml(opt)}</span>
+                </button>
               `).join('')}
             </div>
             <div class="hs-check-fb" id="hsCheckFb_${mod.id}_${sp.id}"></div>
@@ -733,6 +912,8 @@
         ${checkHtml}
       `;
 
+      refreshGateAndBanner();
+
       if (sp.check) {
         detail.querySelectorAll('.hs-opt-btn').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -743,19 +924,21 @@
               btn.classList.add('right');
               fb.className = 'hs-check-fb show right';
               fb.innerHTML = `<strong><i class="fas fa-check-circle"></i> ¡Exacto!</strong> ${escapeHtml(sp.check.feedbackOk)}`;
+              const hadIt = getModState(mod.id).hotspotChecksPassed.includes(sp.id);
               updateModState(mod.id, s => {
                 if (!s.hotspotChecksPassed.includes(sp.id)) s.hotspotChecksPassed.push(sp.id);
               });
+              if (!hadIt) {
+                notifyToast('¡Contraste MBE del diagrama superado! (+20 XP)', 'success');
+              }
               const st2 = getModState(mod.id);
               const checksDone2 = spots.filter(x => x.check && st2.hotspotChecksPassed.includes(x.id)).length;
-              if (prog) prog.textContent = `Explorados: ${st2.hotspotsVisited.length}/${spots.length} · Contrastes: ${checksDone2}/${totalChecks}`;
-              if (window.TO_SCORM && typeof window.TO_SCORM.refreshBanner === 'function') {
-                window.TO_SCORM.refreshBanner(mod);
-              }
+              if (prog) prog.textContent = `Explorados: ${st2.hotspotsVisited.length}/${spots.length} · Contrastes MBE: ${checksDone2}/${totalChecks}`;
+              refreshGateAndBanner();
             } else {
               btn.classList.add('wrong');
               fb.className = 'hs-check-fb show wrong';
-              fb.innerHTML = `<strong><i class="fas fa-times-circle"></i> Intenta de nuevo:</strong> ${escapeHtml(sp.check.feedbackRetry)}`;
+              fb.innerHTML = `<strong><i class="fas fa-times-circle"></i> Analiza de nuevo:</strong> ${escapeHtml(sp.check.feedbackRetry)}`;
             }
           });
         });
@@ -772,20 +955,75 @@
     if (spots.length) openSpot(spots[0]);
   }
 
-  function getModuleScormSummary(mod) {
+  function isModuleReadyForEval(mod) {
     const st = getModState(mod.id);
-    const totalCP = (mod.multimedia && mod.multimedia.video && mod.multimedia.video.checkpoints) ? mod.multimedia.video.checkpoints.length : 0;
-    const passedCP = (mod.multimedia && mod.multimedia.video && mod.multimedia.video.checkpoints)
-      ? mod.multimedia.video.checkpoints.filter(c => st.videoPassed.includes(c.id)).length : 0;
+    const scenes = (mod.multimedia && mod.multimedia.video && mod.multimedia.video.scriptScenes) || [];
+    const cps = (mod.multimedia && mod.multimedia.video && mod.multimedia.video.checkpoints) || [];
     const spots = (mod.multimedia && mod.multimedia.interactiveDiagram && mod.multimedia.interactiveDiagram.hotspots) || [];
-    const visitedHS = spots.filter(s => st.hotspotsVisited.includes(s.id)).length;
-    return { totalCP, passedCP, totalHS: spots.length, visitedHS };
+    const checks = spots.filter(s => s.check);
+
+    const scenesDone = scenes.filter((_, i) => st.scenesWatched.includes(i)).length;
+    const cpDone = cps.filter(c => st.videoPassed.includes(c.id)).length;
+    const hsDone = spots.filter(s => st.hotspotsVisited.includes(s.id)).length;
+    const hsCheckDone = checks.filter(s => st.hotspotChecksPassed.includes(s.id)).length;
+
+    const ready =
+      scenesDone >= scenes.length &&
+      cpDone >= cps.length &&
+      hsDone >= spots.length &&
+      hsCheckDone >= checks.length;
+
+    return {
+      ready,
+      scenesDone,
+      scenesTotal: scenes.length,
+      cpDone,
+      cpTotal: cps.length,
+      hsDone,
+      hsTotal: spots.length,
+      hsCheckDone,
+      hsCheckTotal: checks.length,
+      secondsEngaged: st.secondsEngaged || 0
+    };
+  }
+
+  function getModuleScormSummary(mod) {
+    const r = isModuleReadyForEval(mod);
+    return {
+      totalCP: r.cpTotal,
+      passedCP: r.cpDone,
+      totalHS: r.hsTotal,
+      visitedHS: r.hsDone,
+      scenesDone: r.scenesDone,
+      scenesTotal: r.scenesTotal,
+      hsCheckDone: r.hsCheckDone,
+      hsCheckTotal: r.hsCheckTotal,
+      readyForEval: r.ready
+    };
+  }
+
+  function getTotalXp() {
+    const all = loadScorm();
+    let xp = 0;
+    Object.values(all).forEach(st => {
+      xp += (st.scenesWatched ? st.scenesWatched.length : 0) * 15;
+      xp += (st.videoPassed ? st.videoPassed.length : 0) * 25;
+      xp += (st.hotspotsVisited ? st.hotspotsVisited.length : 0) * 10;
+      xp += (st.hotspotChecksPassed ? st.hotspotChecksPassed.length : 0) * 20;
+    });
+    if (window.TO_BADGES) {
+      const bState = window.TO_BADGES.loadProgress();
+      xp += (bState.earnedBadges ? bState.earnedBadges.length : 0) * 100;
+    }
+    return xp;
   }
 
   window.TO_SCORM = {
     renderInteractiveVideo,
     renderInteractiveDiagram,
     getModuleScormSummary,
+    isModuleReadyForEval,
+    getTotalXp,
     getSpanishDiagramSvg,
     refreshBanner: null
   };

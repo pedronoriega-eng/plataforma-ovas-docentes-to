@@ -110,43 +110,87 @@ window.TO_OVA_MODULES.push({
     imageGallery: [],
     interactiveDiagram: {
       title: 'Diagrama interactivo: Los 5 Ejes de Extensión y Despliegue Territorial',
-      instructions: 'Haz clic en los puntos numerados para recorrer la relación con el entorno en Santander y decidir entre agente local o nube.',
+      instructions: 'Explora los 4 nodos numerados y resuelve los dos casos MBE de proyección social y despliegue agéntico.',
       svgKey: 'diag-m6',
       hotspots: [
-        { id: 'm6-hs1', x: 13, y: 38, label: 'Eje 1: Solución de problemas', text: 'Articula proyectos sociales, investigación aplicada y prácticas profesionales para atender necesidades concretas del oriente colombiano.' },
-        { id: 'm6-hs2', x: 50, y: 38, label: 'Eje 3: Calidad de vida y Graduados', text: 'Impulsa educación continua, talleres de inserción laboral y trámites de licencias en últimos semestres, además de participación de graduados en órganos de gobierno.' },
-        { id: 'm6-hs3', x: 69, y: 38, label: 'Eje 4: Transformación de productos', text: 'Acompaña a empresas y pymes mediante consultorías, asesorías técnicas y proyectos de cooperación e innovación.', check: { question: 'Si un programa realiza consultoría técnica para mejorar el control de costos de panaderías en Bucaramanga, ¿a qué eje del PEI aporta?', options: ['Transformación de productos (cooperación, innovación y asesoría técnica).', 'Patrimonio cultural exclusivamente.'], correct: 0, feedbackOk: 'Exacto: la página 40 del PEI ubica consultorías y asesorías en Transformación de productos.', feedbackRetry: 'Revisa los cinco ejes del PEI (p. 40): consultorías e innovación productiva corresponden a Transformación de productos.' } },
-        { id: 'm6-hs4', x: 26, y: 78, label: 'Agente local vs. agente en nube', text: 'Cuando una fundación rural tiene baja conectividad o maneja datos sensibles, un agente local (Lección 17) protege la privacidad y opera sin costo mensual de API.', check: { question: 'Para una asociación comunitaria rural sin internet estable y con presupuesto cero, ¿qué despliegue agéntico conviene?', options: ['Agente local ejecutado en su equipo (privacidad y operación sin conexión).', 'Arquitectura masiva en la nube de pago por cada consulta.'], correct: 0, feedbackOk: 'Muy bien: adaptar la tecnología al contexto real es la esencia de la extensión responsable.', feedbackRetry: 'Sin conectividad estable ni presupuesto de nube, el agente local (Lección 17) es la salida pertinente.' } }
+        { id: 'm6-hs1', x: 5, y: 25, label: 'Eje 1: Solución de problemas', text: 'Articula proyectos sociales, investigación aplicada y prácticas profesionales para atender necesidades concretas del oriente colombiano.' },
+        { id: 'm6-hs2', x: 43, y: 25, label: 'Eje 3: Calidad de vida y Graduados', text: 'Impulsa educación continua, talleres de inserción laboral y trámites de licencias en últimos semestres, además de participación de graduados en órganos de gobierno.' },
+        {
+          id: 'm6-hs3', x: 62, y: 25, label: 'Eje 4: Transformación de productos',
+          text: 'Acompaña a empresas y pymes mediante consultorías, asesorías técnicas y proyectos de cooperación e innovación.',
+          check: {
+            context: 'Docentes y estudiantes de últimos semestres suscriben una alianza con doce panaderías de Bucaramanga para rediseñar su control de mermas y ofrecer asesoría técnica en costos de producción.',
+            question: 'Al clasificar esta alianza en el modelo de Extensión y Proyección Social del PEI (p. 40), ¿en cuál eje encaja con mayor precisión?',
+            options: [
+              'Procesos para mejorar la calidad de vida, porque capacita indirectamente a los trabajadores del barrio.',
+              'Transformación de productos, que agrupa proyectos de cooperación, innovación, consultorías y asesorías técnicas.',
+              'Interacción con diferentes sectores, enfocado en movilidad académica, bilingüismo y redes científicas.',
+              'Patrimonio cultural, dado que rescata oficios tradicionales de panadería propios de Santander.'
+            ],
+            correct: 1,
+            feedbackOk: 'Exacto: la página 40 del PEI agrupa consultorías, asesorías técnicas e innovación productiva bajo Transformación de productos.',
+            feedbackRetry: 'Aunque los otros ejes también existen en el PEI (p. 40), las consultorías y asesorías técnicas para pymes pertenecen a Transformación de productos.'
+          }
+        },
+        {
+          id: 'm6-hs4', x: 5, y: 66, label: 'Agente local vs. agente en nube',
+          text: 'Cuando una fundación rural tiene baja conectividad o maneja datos sensibles, un agente local (Lección 17) protege la privacidad y opera sin costo mensual de API.',
+          check: {
+            context: 'Una asociación campesina de una vereda santandereana solicita apoyo para organizar historias de beneficiarios y fichas de cultivo. Solo tiene señal móvil intermitente, cero presupuesto para APIs y maneja datos personales bajo Ley 1581.',
+            question: 'Desde la perspectiva de transferencia tecnológica responsable (Lecciones 16 y 17), ¿qué arquitectura debe proponerse?',
+            options: [
+              'Un agente escalable en nube pública con telemetría en tiempo real para garantizar respaldo automático.',
+              'Un agente de navegador (CUA) conectado a formularios externos en la web para sincronizar datos cada hora.',
+              'Un agente local ejecutado en el equipo de la asociación, operando sin conexión continua, sin costos de API y resguardando datos.',
+              'Un asistente multiagente en la nube con acceso abierto, reduciendo el número de preguntas diarias para bajar costos.'
+            ],
+            correct: 2,
+            feedbackOk: 'Muy bien: adaptar la arquitectura a la conectividad real, el presupuesto y la Ley 1581 hace sostenible la proyección social.',
+            feedbackRetry: 'Las opciones en nube o de navegador fallan sin internet estable y exponen datos sensibles o generan costos que la comunidad no puede asumir.'
+          }
+        }
       ]
     },
     video: {
       title: 'Cápsula SCORM: Proyección social en Santander y transferencia tecnológica',
-      duration: '3 min interactivos · Voz es-CO',
-      description: 'Cápsula audiovisual en español de Colombia sobre los 5 ejes de extensión, graduados, metas ASC y despliegue seguro de agentes, con dos pausas interactivas.',
+      duration: '3 min interactivos · Voz neural es-CO',
+      description: 'Cápsula audiovisual en español de Colombia sobre los 5 ejes de extensión, graduados, metas ASC y despliegue seguro de agentes, con dos pausas MBE.',
       scriptScenes: [
-        { time: '00:00', title: 'Del salón de clase a la realidad santandereana', narration: 'Con más de veintitrés años en Bucaramanga y el oriente colombiano, nuestra extensión conecta el eje interno con el sector productivo y las comunidades a través de cinco ejes claros.', visualNote: 'Cinco ejes del PEI (p. 40) conectados con Santander.', image: 'assets/illustrations/m6_extension.jpg' },
-        { time: '00:45', title: 'Graduados como puente vivo', narration: 'El vínculo con los graduados no termina en la entrega del título. Incluye talleres previos de inserción laboral, educación continua y su voz activa en comités para mantener vigente el currículo.', visualNote: 'Sección 4.4 del PEI: seguimiento laboral y retorno curricular.', image: 'assets/illustrations/hero_docente_to.jpg' },
-        { time: '01:30', title: 'Medir antes de entregar a la comunidad', narration: 'Un prototipo que funcionó dos veces en clase todavía no está listo para el público. Antes de transferirlo, aplica observabilidad: mide fallos, costos y deja siempre un canal de atención humana.', visualNote: 'Observabilidad y evaluación en producción (Lección 10).', image: 'assets/illustrations/m7_agentes_ia.jpg' },
-        { time: '02:15', title: 'Tecnología local para territorio real', narration: 'Cuando trabajas con veredas, pymes o datos protegidos por la Ley 1581, los agentes locales te permiten transferir soluciones útiles sin depender de pagos mensuales en la nube.', visualNote: 'Agentes locales (Lección 17) al servicio de la región.', image: 'assets/illustrations/m6_extension.jpg' }
+        { time: '00:00', title: 'Del salón de clase a la realidad santandereana', narration: 'Con más de veintitrés años en Bucaramanga y el oriente colombiano, nuestra extensión conecta el eje interno con el sector productivo y las comunidades a través de cinco ejes claros.', visualNote: 'Cinco ejes del PEI (p. 40) conectados con Santander.', image: 'assets/illustrations/m6_extension.jpg', audio: 'assets/audio/m6_s0.mp3' },
+        { time: '00:45', title: 'Graduados como puente vivo', narration: 'El vínculo con los graduados no termina en la entrega del título. Incluye talleres previos de inserción laboral, educación continua y su voz activa en comités para mantener vigente el currículo.', visualNote: 'Sección 4.4 del PEI: seguimiento laboral y retorno curricular.', image: 'assets/illustrations/hero_docente_to.jpg', audio: 'assets/audio/m6_s1.mp3' },
+        { time: '01:30', title: 'Medir antes de entregar a la comunidad', narration: 'Un prototipo que funcionó dos veces en clase todavía no está listo para el público. Antes de transferirlo, aplica observabilidad: mide fallos, costos y deja siempre un canal de atención humana.', visualNote: 'Observabilidad y evaluación en producción (Lección 10).', image: 'assets/illustrations/m7_agentes_ia.jpg', audio: 'assets/audio/m6_s2.mp3' },
+        { time: '02:15', title: 'Tecnología local para territorio real', narration: 'Cuando trabajas con veredas, pymes o datos protegidos por la Ley 1581, los agentes locales te permiten transferir soluciones útiles sin depender de pagos mensuales en la nube.', visualNote: 'Agentes locales (Lección 17) al servicio de la región.', image: 'assets/illustrations/m6_extension.jpg', audio: 'assets/audio/m6_s3.mp3' }
       ],
       checkpoints: [
         {
           id: 'm6-cp1',
           afterScene: 1,
-          question: 'Según el Gantt del Proyecto Macro Integrador, ¿qué soporte exige la meta de Apropiación Social del Conocimiento (ASC)?',
-          options: ['Al menos 3 socializaciones con actas y mínimo 6 productos de ASC por programa.', 'Una charla informal sin actas ni sistematización.'],
+          context: 'Al cierre del semestre, un programa reporta haber cumplido su meta de Apropiación Social del Conocimiento (ASC) presentando fotos de una charla con egresados, sin actas de socialización, sin listas de asistencia y con solo dos experiencias sistematizadas.',
+          question: 'Al contrastar ese reporte con el Gantt del Proyecto Macro Integrador, ¿qué exigencia verificable está incumpliendo el programa?',
+          options: [
+            'La exigencia de documentar al menos 3 socializaciones (acta, asistencia y presentación) y consolidar mínimo 6 productos ASC por programa.',
+            'El requisito de publicar los resultados de la charla en una revista indexada internacional antes de reportarla en extensión.',
+            'La obligación de separar el seguimiento de graduados de los comités curriculares para evitar conflictos de interés.',
+            'La condición de reemplazar las experiencias significativas por diplomas de educación continua certificados con entidades externas.'
+          ],
           correct: 0,
-          feedbackOk: 'Exacto: la trazabilidad con actas, listas y 6 experiencias significativas por programa respalda la meta.',
-          feedbackRetry: 'El Gantt exige evidencias documentadas: ≥3 socializaciones y ≥6 productos de ASC por programa.'
+          feedbackOk: 'Exacto: el Gantt exige trazabilidad completa —mínimo 3 socializaciones documentadas y 6 productos ASC (experiencias significativas) por programa.',
+          feedbackRetry: 'Revisa los hitos concretos del Gantt Macro Integrador: se requieren actas de ≥3 socializaciones y ≥6 productos de ASC por programa.'
         },
         {
           id: 'm6-cp2',
           afterScene: 3,
-          question: 'Antes de abrir un asistente digital de orientación a emprendedores en la web pública, ¿qué exige la Lección 10?',
-          options: ['Observabilidad, evaluación de errores, control de costos y canal de escalamiento humano.', 'Publicarlo de inmediato tras dos pruebas rápidas sin registro de fallos.'],
-          correct: 0,
-          feedbackOk: 'Muy bien: en producción siempre se monitorea calidad, costo y derivación a una persona real.',
-          feedbackRetry: 'Sin evaluación ni observabilidad, un agente en producción puede entregar orientaciones erróneas.'
+          context: 'Un semillero crea un asistente web de orientación tributaria para tenderos de Bucaramanga. Tras responder bien dos pruebas en clase, proponen abrir el enlace al público esa misma tarde sin tablero de errores, sin tope de costos y sin correo de derivación a un docente contador.',
+          question: 'Según la Lección 10 (Agentes en producción), ¿qué salvaguarda crítica debe implementarse antes del lanzamiento público?',
+          options: [
+            'Cambiar el modelo por uno de mayor creatividad para que responda incluso consultas legales fuera del alcance tributario.',
+            'Limitar el asistente a horario nocturno para reducir el tráfico concurrente sin necesidad de métricas de calidad.',
+            'Incorporar observabilidad (registro de errores y costos), evaluación continua y un canal claro de escalamiento humano.',
+            'Eliminar el historial de consultas de los tenderos para evitar que la institución asuma responsabilidad por las respuestas.'
+          ],
+          correct: 2,
+          feedbackOk: 'Muy bien: en producción con comunidad siempre se monitorea calidad, costo y derivación oportuna a una persona real.',
+          feedbackRetry: 'Abrir un asistente al público sin observabilidad, control de costos ni escalamiento humano expone a la comunidad a orientaciones erróneas.'
         }
       ]
     }
