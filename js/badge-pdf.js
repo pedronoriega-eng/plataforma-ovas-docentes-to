@@ -47,9 +47,9 @@
 
   // Empaqueta un JPEG de alta resolución dentro de un archivo PDF 1.4 estándar
   function buildPdfFromJpeg(jpegBytes, imgW, imgH) {
-    // Hoja horizontal compacta de insignia digital (600 x 420 pt)
-    const pageW = 600;
-    const pageH = 420;
+    // Tarjeta vertical limpia de insignia digital (360 x 528 pt)
+    const pageW = 360;
+    const pageH = 528;
     const chunks = [];
     const offsets = [0];
     let pos = 0;
@@ -107,6 +107,16 @@
     return concatUint8(chunks);
   }
 
+  function loadImageAsset(src) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
   function svgToImage(svgMarkup) {
     return new Promise((resolve) => {
       const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
@@ -143,136 +153,104 @@
   }
 
   async function generateBadgePdf(badgeDef, teacher, scorePct) {
-    const W = 1500;
-    const H = 1050;
+    const W = 900;
+    const H = 1320;
+    const cx = W / 2;
     const canvas = document.createElement('canvas');
     canvas.width = W;
     canvas.height = H;
     const ctx = canvas.getContext('2d');
 
-    // Fondo limpio marfil
-    ctx.fillStyle = '#FAF8F4';
+    // Fondo blanco limpio estilo insignia vertical
+    ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, W, H);
 
-    // Marco institucional exterior
-    ctx.strokeStyle = '#F39200';
-    ctx.lineWidth = 14;
-    ctx.strokeRect(24, 24, W - 48, H - 48);
-    ctx.strokeStyle = '#006837';
+    // Franja superior delgada naranja-verde institucional
+    ctx.fillStyle = '#F39200';
+    ctx.fillRect(0, 0, W, 16);
+    ctx.fillStyle = '#006837';
+    ctx.fillRect(0, 16, W, 6);
+
+    // Borde sutil interior
+    ctx.strokeStyle = '#E6E9EE';
     ctx.lineWidth = 4;
-    ctx.strokeRect(42, 42, W - 84, H - 84);
+    ctx.strokeRect(28, 42, W - 56, H - 70);
 
-    // Encabezado carbón con acento naranja
-    ctx.fillStyle = '#1A1A1B';
-    ctx.fillRect(46, 46, W - 92, 165);
-    ctx.fillStyle = '#F39200';
-    ctx.fillRect(46, 205, W - 92, 8);
+    // 1. Logo oficial de la Tecnológica del Oriente centrado arriba
+    const logoImg = (await loadImageAsset('assets/logo_teo.png')) || (await loadImageAsset('assets/logo_oficial.png'));
+    if (logoImg && logoImg.naturalWidth > 0) {
+      const maxLogoW = 360;
+      const maxLogoH = 125;
+      const scale = Math.min(maxLogoW / logoImg.naturalWidth, maxLogoH / logoImg.naturalHeight);
+      const lw = Math.round(logoImg.naturalWidth * scale);
+      const lh = Math.round(logoImg.naturalHeight * scale);
+      ctx.drawImage(logoImg, cx - lw / 2, 74, lw, lh);
+    } else {
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#1A1A1B';
+      ctx.font = 'bold 34px "Segoe UI", Arial, sans-serif';
+      ctx.fillText('TECNOLÓGICA DEL ORIENTE', cx, 145);
+    }
 
-    // Textos de encabezado
-    ctx.fillStyle = '#F39200';
-    ctx.font = 'bold 26px "Segoe UI", Arial, sans-serif';
-    ctx.fillText('INSIGNIA DIGITAL TEMÁTICA · FORMACIÓN DOCENTE', 92, 108);
-
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = 'bold 42px "Segoe UI", Arial, sans-serif';
-    ctx.fillText('TECNOLÓGICA DEL ORIENTE', 92, 162);
-
-    ctx.fillStyle = '#A7F3D0';
-    ctx.font = '600 21px "Segoe UI", Arial, sans-serif';
-    ctx.textAlign = 'right';
-    ctx.fillText('Vigilada Mineducación · Res. 2680 de 1998', W - 92, 148);
-    ctx.textAlign = 'left';
-
-    // Panel izquierdo: Medalla SVG
-    ctx.fillStyle = '#FFFFFF';
-    ctx.strokeStyle = '#E5E7EB';
+    // Separador sutil
+    ctx.strokeStyle = '#F0F2F5';
     ctx.lineWidth = 3;
-    ctx.fillRect(92, 260, 420, 620);
-    ctx.strokeRect(92, 260, 420, 620);
+    ctx.beginPath();
+    ctx.moveTo(140, 226);
+    ctx.lineTo(W - 140, 226);
+    ctx.stroke();
 
+    // 2. Medalla vectorial SVG grande centrada (estilo Imagen 3)
     const svgStr = window.TO_BADGES ? window.TO_BADGES.getBadgeSvg(badgeDef.id) : '';
     const medalImg = await svgToImage(svgStr);
     if (medalImg) {
-      ctx.drawImage(medalImg, 142, 310, 320, 320);
+      ctx.drawImage(medalImg, cx - 220, 258, 440, 440);
     }
 
+    // 3. Título de la insignia en verde institucional
     ctx.textAlign = 'center';
     ctx.fillStyle = '#006837';
-    ctx.font = 'bold 28px "Segoe UI", Arial, sans-serif';
-    wrapCanvasText(ctx, badgeDef.title, 302, 685, 360, 36);
+    ctx.font = 'bold 48px "Segoe UI", Arial, sans-serif';
+    const afterTitleY = wrapCanvasText(ctx, badgeDef.title, cx, 765, 760, 56);
 
+    // 4. Subtítulo del módulo
     ctx.fillStyle = '#5C6470';
-    ctx.font = '600 20px "Segoe UI", Arial, sans-serif';
-    wrapCanvasText(ctx, badgeDef.subtitle, 302, 765, 360, 28);
+    ctx.font = '600 28px "Segoe UI", Arial, sans-serif';
+    const afterSubY = wrapCanvasText(ctx, badgeDef.subtitle, cx, afterTitleY + 54, 740, 36);
 
-    // Pill de puntaje
-    ctx.fillStyle = '#E9F5EE';
-    ctx.fillRect(172, 808, 260, 46);
+    // 5. Pill de puntaje MBE en verde suave
+    const pillY = afterSubY + 42;
+    const pillW = 370;
+    const pillH = 66;
+    ctx.fillStyle = '#EAF5EE';
+    ctx.fillRect(cx - pillW / 2, pillY, pillW, pillH);
     ctx.fillStyle = '#006837';
-    ctx.font = 'bold 22px "Segoe UI", Arial, sans-serif';
-    ctx.fillText(`Puntaje MBE: ${scorePct}%`, 302, 839);
-    ctx.textAlign = 'left';
+    ctx.font = 'bold 31px "Segoe UI", Arial, sans-serif';
+    ctx.fillText(`Puntaje MBE: ${scorePct}%`, cx, pillY + 44);
 
-    // Panel derecho: Datos personalizados del docente
-    const rx = 560;
-    ctx.fillStyle = '#E65100';
-    ctx.font = 'bold 24px "Segoe UI", Arial, sans-serif';
-    ctx.fillText('OTORGADA AL DOCENTE', rx, 310);
+    // 6. Nombre completo del docente (centrado y destacado)
+    const nameY = pillY + 132;
+    ctx.fillStyle = '#111827';
+    ctx.font = 'bold 42px "Segoe UI", Arial, sans-serif';
+    const afterNameY = wrapCanvasText(ctx, teacher.teacherName || 'Docente TO', cx, nameY, 760, 52);
 
-    ctx.fillStyle = '#1A1A1B';
-    ctx.font = 'bold 46px "Segoe UI", Arial, sans-serif';
-    const afterNameY = wrapCanvasText(ctx, teacher.teacherName || 'Docente TO', rx, 372, 840, 56);
-
-    ctx.fillStyle = '#006837';
-    ctx.fillRect(rx, afterNameY + 20, 180, 5);
-
-    const metaY = afterNameY + 70;
-    ctx.fillStyle = '#2D3238';
-    ctx.font = 'bold 25px "Segoe UI", Arial, sans-serif';
-    ctx.fillText(`Documento de identidad: ${teacher.teacherDoc || 'No registrado'}`, rx, metaY);
-
+    // 7. Número de documento de identidad justo debajo del nombre
     ctx.fillStyle = '#4B5563';
-    ctx.font = '600 23px "Segoe UI", Arial, sans-serif';
-    ctx.fillText(`Correo institucional: ${teacher.teacherEmail || 'No registrado'}`, rx, metaY + 42);
+    ctx.font = '600 28px "Segoe UI", Arial, sans-serif';
+    ctx.fillText(`C.C. / Doc. ${teacher.teacherDoc || 'No registrado'}`, cx, afterNameY + 46);
 
-    ctx.fillStyle = '#1A1A1B';
-    ctx.font = 'bold 24px "Segoe UI", Arial, sans-serif';
-    ctx.fillText('Evidencia de logro:', rx, metaY + 110);
-
-    ctx.fillStyle = '#374151';
-    ctx.font = '500 22px "Segoe UI", Arial, sans-serif';
-    wrapCanvasText(
-      ctx,
-      `${badgeDef.description} Recorrido audiovisual interactivo verificado en tiempo real y evaluación basada en evidencias aprobada.`,
-      rx,
-      metaY + 148,
-      830,
-      34
-    );
-
-    // Pie de página (reconocimiento temático digital)
+    // 8. Pie institucional discreto
     const fecha = new Date().toLocaleDateString('es-CO', {
       year: 'numeric',
       month: 'long',
       day: 'numeric'
     });
-    ctx.strokeStyle = '#D1D5DB';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(92, 922);
-    ctx.lineTo(W - 92, 922);
-    ctx.stroke();
-
-    ctx.fillStyle = '#6B7280';
-    ctx.font = '600 20px "Segoe UI", Arial, sans-serif';
-    ctx.fillText(`Emitida el ${fecha} · Bucaramanga, Colombia`, 92, 962);
-
-    ctx.textAlign = 'right';
-    ctx.fillStyle = '#006837';
-    ctx.fillText('Insignia digital de progreso formativo', W - 92, 962);
+    ctx.fillStyle = '#9CA3AF';
+    ctx.font = '500 21px "Segoe UI", Arial, sans-serif';
+    ctx.fillText(`Vigilada Mineducación · Emitida el ${fecha}`, cx, H - 64);
     ctx.textAlign = 'left';
 
-    const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+    const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.94);
     const jpegB64 = jpegDataUrl.split(',')[1];
     const jpegBytes = base64ToBytes(jpegB64);
     const pdfBytes = buildPdfFromJpeg(jpegBytes, W, H);
