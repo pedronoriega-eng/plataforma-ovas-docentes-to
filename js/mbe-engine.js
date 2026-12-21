@@ -34,15 +34,15 @@
           <div class="scorm-gate-head">
             <div class="scorm-gate-icon"><i class="fas fa-shield-alt"></i></div>
             <div>
-              <span class="scorm-gate-kicker">Verificación obligatoria de aprendizaje SCORM</span>
-              <h3>Completa la experiencia multimedia antes de presentar la evaluación MBE</h3>
-              <p>Para garantizar una apropiación real (y evitar avanzar en menos de un minuto sin recorrer los contenidos), la evaluación y tu medalla se desbloquean al cumplir las 4 evidencias de estudio en tiempo real.</p>
+              <span class="scorm-gate-kicker">Recorrido previo requerido</span>
+              <h3>Completa el recurso audiovisual y el mapa interactivo antes de presentar la evaluación</h3>
+              <p>Para asegurar una apropiación real de los contenidos, la evaluación y tu insignia en PDF se habilitan una vez culmines las 4 evidencias de recorrido en tiempo real.</p>
             </div>
           </div>
 
           <div class="scorm-gate-meter">
             <div class="scorm-gate-meter-top">
-              <span>Avance verificado del módulo</span>
+              <span>Avance del módulo</span>
               <strong>${pctDone}%</strong>
             </div>
             <div class="scorm-gate-track"><div class="scorm-gate-fill" style="width:${pctDone}%;"></div></div>
@@ -52,29 +52,29 @@
             <div class="scorm-gate-item ${readiness.scenesDone >= readiness.scenesTotal ? 'done' : ''}">
               <i class="fas ${readiness.scenesDone >= readiness.scenesTotal ? 'fa-check-circle' : 'fa-headphones'}"></i>
               <div>
-                <strong>Cápsula audiovisual en tiempo real</strong>
-                <span>${readiness.scenesDone} de ${readiness.scenesTotal} escenas reproducidas al 100 % (1.0x sin adelanto)</span>
+                <strong>Recurso audiovisual completo</strong>
+                <span>${readiness.scenesDone} de ${readiness.scenesTotal} partes escuchadas en tiempo real</span>
               </div>
             </div>
             <div class="scorm-gate-item ${readiness.cpDone >= readiness.cpTotal ? 'done' : ''}">
               <i class="fas ${readiness.cpDone >= readiness.cpTotal ? 'fa-check-circle' : 'fa-pause-circle'}"></i>
               <div>
-                <strong>Pausas MBE en cápsula SCORM</strong>
-                <span>${readiness.cpDone} de ${readiness.cpTotal} casos situacionales aprobados</span>
+                <strong>Pausas de análisis</strong>
+                <span>${readiness.cpDone} de ${readiness.cpTotal} casos aprobados</span>
               </div>
             </div>
             <div class="scorm-gate-item ${readiness.hsDone >= readiness.hsTotal ? 'done' : ''}">
               <i class="fas ${readiness.hsDone >= readiness.hsTotal ? 'fa-check-circle' : 'fa-map-marked-alt'}"></i>
               <div>
-                <strong>Diagrama interactivo en español</strong>
-                <span>${readiness.hsDone} de ${readiness.hsTotal} nodos explorados</span>
+                <strong>Mapa interactivo</strong>
+                <span>${readiness.hsDone} de ${readiness.hsTotal} puntos explorados</span>
               </div>
             </div>
             <div class="scorm-gate-item ${readiness.hsCheckDone >= readiness.hsCheckTotal ? 'done' : ''}">
               <i class="fas ${readiness.hsCheckDone >= readiness.hsCheckTotal ? 'fa-check-circle' : 'fa-bolt'}"></i>
               <div>
-                <strong>Contrastes MBE sobre el diagrama</strong>
-                <span>${readiness.hsCheckDone} de ${readiness.hsCheckTotal} casos de análisis superados</span>
+                <strong>Contrastes de comprensión</strong>
+                <span>${readiness.hsCheckDone} de ${readiness.hsCheckTotal} casos superados</span>
               </div>
             </div>
           </div>
@@ -83,7 +83,7 @@
             <button type="button" class="btn-orange" id="btnGoToScorm_${mod.id}">
               <i class="fas fa-play-circle"></i> Ir a 3. Mapa y Multimedia para completar
             </button>
-            <span class="scorm-gate-time"><i class="far fa-clock"></i> Tiempo real verificado en este módulo: <strong>${Math.floor((readiness.secondsEngaged || 0) / 60)}m ${(readiness.secondsEngaged || 0) % 60}s</strong></span>
+            <span class="scorm-gate-time"><i class="far fa-clock"></i> Tiempo de recorrido: <strong>${Math.floor((readiness.secondsEngaged || 0) / 60)}m ${(readiness.secondsEngaged || 0) % 60}s</strong></span>
           </div>
         </div>
       `;

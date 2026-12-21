@@ -3021,3 +3021,136 @@ details.ova-acc .acc-body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==================== LOGIN 2 PASOS + VIDEO FULL CINEMA CC + MODAL PDF ==================== */
+.login-step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--to-orange-deep);
+  background: var(--to-orange-soft);
+  border: 1px solid var(--to-orange-border);
+  padding: 5px 12px;
+  border-radius: 99px;
+  margin-bottom: 12px;
+}
+
+.login-step-badge.success {
+  color: var(--to-green);
+  background: var(--to-green-soft);
+  border-color: var(--to-green-border);
+}
+
+.scorm-stage.full-cinema {
+  min-height: 450px;
+  width: 100%;
+}
+
+.scorm-stage.full-cinema .scorm-captions {
+  max-width: 760px;
+  margin: 0 auto 12px;
+  text-align: center;
+  background: rgba(12, 15, 19, 0.88);
+  border-left: none;
+  border-bottom: 3px solid var(--to-orange);
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.scorm-captions.cc-hidden {
+  display: none;
+}
+
+.scorm-cinema-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(14, 17, 21, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 10px 14px;
+  backdrop-filter: blur(8px);
+}
+
+.scorm-cinema-controls .scorm-audio-bar-wrap {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.scorm-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.scorm-controls-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.scorm-cc-btn.active {
+  background: var(--to-orange);
+  border-color: var(--to-orange);
+  color: var(--to-white);
+}
+
+.scorm-timeline-bar.compact {
+  background: transparent;
+  padding: 0;
+  gap: 6px;
+}
+
+.celebration-teacher-meta {
+  background: #FAF8F4;
+  border: 1px solid var(--to-border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 8px 0 12px;
+  font-size: 0.84rem;
+  color: var(--to-charcoal);
+}
+
+.celebration-teacher-meta span {
+  font-size: 0.78rem;
+  color: var(--to-muted);
+}
+
+.celebration-mail-status {
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: left;
+  margin-top: 8px;
+}
+
+.celebration-mail-status.pending {
+  background: #FFF7EB;
+  color: var(--to-orange-deep);
+  border: 1px solid var(--to-orange-border);
+}
+
+.celebration-mail-status.sent {
+  background: #ECFDF5;
+  color: #064E3B;
+  border: 1px solid #34D399;
+}
+
+.celebration-mail-status.ready {
+  background: #F3F4F6;
+  color: var(--to-slate);
+  border: 1px solid var(--to-border);
+}

@@ -5,12 +5,13 @@
 
 (function () {
   const ACCESS_KEY = 'To_2027*';
-  const SESSION_STORAGE = 'to_ova_session_v1';
+  const SESSION_STORAGE = 'to_ova_session_v2';
 
   let currentView = 'dashboard';
   let speechSynth = window.speechSynthesis || null;
   let activeModId = null;
   let stopActiveScormVideo = null;
+  let pwdVerified = false;
 
   function escapeHtml(str) {
     return String(str || '')
@@ -48,21 +49,41 @@
 
   function getSession() {
     try {
-      const raw = localStorage.getItem(SESSION_STORAGE);
+      // Limpia cualquier sesión heredada de localStorage para exigir siempre la contraseña al abrir
+      localStorage.removeItem('to_ova_session_v1');
+      const raw = sessionStorage.getItem(SESSION_STORAGE);
       return raw ? JSON.parse(raw) : null;
     } catch (e) {
       return null;
     }
   }
 
-  function saveSession(teacherName) {
-    const obj = { authenticated: true, teacherName: teacherName || 'Docente TO', enteredAt: new Date().toISOString() };
-    try { localStorage.setItem(SESSION_STORAGE, JSON.stringify(obj)); } catch (e) { /* ignore */ }
+  function saveSession(profile) {
+    const obj = {
+      authenticated: true,
+      teacherName: profile.teacherName || 'Docente TO',
+      teacherDoc: profile.teacherDoc || '',
+      teacherEmail: profile.teacherEmail || '',
+      enteredAt: new Date().toISOString()
+    };
+    try { sessionStorage.setItem(SESSION_STORAGE, JSON.stringify(obj)); } catch (e) { /* ignore */ }
     return obj;
   }
 
   function clearSession() {
-    try { localStorage.removeItem(SESSION_STORAGE); } catch (e) { /* ignore */ }
+    try {
+      sessionStorage.removeItem(SESSION_STORAGE);
+      localStorage.removeItem('to_ova_session_v1');
+    } catch (e) { /* ignore */ }
+  }
+
+  function getCurrentTeacher() {
+    const sess = getSession();
+    return {
+      teacherName: (sess && sess.teacherName) || 'Docente TO',
+      teacherDoc: (sess && sess.teacherDoc) || '',
+      teacherEmail: (sess && sess.teacherEmail) || ''
+    };
   }
 
   function stopSpeech() {
@@ -75,14 +96,18 @@
     }
   }
 
-  /* ==================== LOGIN GATE ==================== */
+  /* ==================== LOGIN GATE (2 PASOS OBLIGATORIOS) ==================== */
   function initLogin() {
     const gate = document.getElementById('loginGate');
     const shell = document.getElementById('appShell');
+    const step1 = document.getElementById('loginStep1');
+    const step2 = document.getElementById('loginStep2');
     const form = document.getElementById('loginForm');
+    const profileForm = document.getElementById('teacherProfileForm');
     const pwdInput = document.getElementById('loginPassword');
-    const nameInput = document.getElementById('loginTeacher');
     const errBox = document.getElementById('loginError');
+    const regErrBox = document.getElementById('regError');
+    const regErrText = document.getElementById('regErrorText');
     const toggleBtn = document.getElementById('togglePwdBtn');
     const logoutBtn = document.getElementById('logoutBtn');
 
@@ -93,18 +118,22 @@
     });
 
     const existing = getSession();
-    if (existing && existing.authenticated) {
+    if (existing && existing.authenticated && existing.teacherName && existing.teacherDoc && existing.teacherEmail) {
       enterPlatform(existing);
     }
 
+    // Paso 1: Validar contraseña exacta To_2027*
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const entered = pwdInput.value;
       if (entered === ACCESS_KEY) {
         errBox.classList.remove('show');
-        const sess = saveSession(nameInput.value.trim() || 'Docente TO');
+        pwdVerified = true;
         pwdInput.value = '';
-        enterPlatform(sess);
+        step1.style.display = 'none';
+        step2.style.display = 'block';
+        const nameField = document.getElementById('regFullName');
+        if (nameField) nameField.focus();
       } else {
         errBox.classList.add('show');
         const card = gate.querySelector('.login-form-side');
@@ -115,11 +144,40 @@
       }
     });
 
+    // Paso 2: Registro obligatorio (Nombre completo, Documento, Correo institucional)
+    profileForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!pwdVerified) {
+        step2.style.display = 'none';
+        step1.style.display = 'block';
+        return;
+      }
+      const teacherName = document.getElementById('regFullName').value.trim();
+      const teacherDoc = document.getElementById('regDocNumber').value.trim();
+      const teacherEmail = document.getElementById('regEmail').value.trim();
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(teacherEmail);
+
+      if (teacherName.length < 4 || teacherDoc.length < 5 || !emailValid) {
+        regErrText.textContent = !emailValid
+          ? 'Ingresa un correo institucional válido para enviarte tus insignias en PDF.'
+          : 'Completa tu nombre completo y número de documento de identidad.';
+        regErrBox.classList.add('show');
+        return;
+      }
+
+      regErrBox.classList.remove('show');
+      const sess = saveSession({ teacherName, teacherDoc, teacherEmail });
+      enterPlatform(sess);
+    });
+
     logoutBtn.addEventListener('click', () => {
       stopSpeech();
       clearSession();
+      pwdVerified = false;
       shell.classList.remove('active');
       gate.classList.remove('hidden');
+      step2.style.display = 'none';
+      step1.style.display = 'block';
       pwdInput.value = '';
       pwdInput.focus();
     });
@@ -129,7 +187,8 @@
     document.getElementById('loginGate').classList.add('hidden');
     document.getElementById('appShell').classList.add('active');
     const display = sess.teacherName || 'Docente TO';
-    document.getElementById('teacherNameUI').textContent = display;
+    const docTag = sess.teacherDoc ? ` · Doc. ${sess.teacherDoc}` : '';
+    document.getElementById('teacherNameUI').textContent = display + docTag;
     document.getElementById('teacherInitialUI').textContent = display.charAt(0).toUpperCase();
     buildSidebar();
     refreshProgressUI();
@@ -276,12 +335,12 @@
         <div>
           <div class="dash-hero-kicker"><i class="fas fa-star"></i> Aprender a convertirse · Ruta Docente Interactiva</div>
           <h1>Hola, ${escapeHtml(sess.teacherName)}</h1>
-          <p>Recorre los documentos oficiales de la Tecnológica del Oriente y las 18 lecciones de Agentes de IA en español de Colombia. Escucha cada cápsula audiovisual a ritmo real, supera las pausas MBE y desbloquea tus 7 medallas temáticas.</p>
+          <p>Recorre los documentos oficiales de la Tecnológica del Oriente y las 18 lecciones de Agentes de IA aplicados a la docencia. Completa cada recurso audiovisual, supera las pausas de análisis y desbloquea tus 7 insignias digitales en PDF.</p>
           <div class="dash-stats" style="margin-top:18px;">
             <div class="stat-tile"><div class="num">${earnedCount}/${totalBadges}</div><div class="lbl">Medallas ganadas</div></div>
-            <div class="stat-tile"><div class="num">${totalXp}</div><div class="lbl">Puntos XP reales</div></div>
-            <div class="stat-tile"><div class="num">${totalQuestions}</div><div class="lbl">Casos MBE ICFES</div></div>
-            <div class="stat-tile"><div class="num">${masteryPct}%</div><div class="lbl">Dominio global</div></div>
+            <div class="stat-tile"><div class="num">${totalXp}</div><div class="lbl">Puntos XP</div></div>
+            <div class="stat-tile"><div class="num">${totalQuestions}</div><div class="lbl">Casos de análisis</div></div>
+            <div class="stat-tile"><div class="num">${masteryPct}%</div><div class="lbl">Avance global</div></div>
           </div>
           ${nextMod ? `
             <div style="margin-top:16px;">
@@ -415,9 +474,9 @@
           <h1>${escapeHtml(mod.title)}</h1>
           <p>${escapeHtml(mod.heroSubtitle)}</p>
           <div class="scorm-banner-strip" id="scormBannerStrip_${mod.id}">
-            <span><i class="fas fa-headphones"></i> Escenas: <strong>${scormSum.scenesDone}/${scormSum.scenesTotal}</strong></span>
-            <span><i class="fas fa-pause-circle"></i> Pausas MBE: <strong>${scormSum.passedCP}/${scormSum.totalCP}</strong></span>
-            <span><i class="fas fa-hand-pointer"></i> Diagrama: <strong>${scormSum.visitedHS}/${scormSum.totalHS}</strong></span>
+            <span><i class="fas fa-play-circle"></i> Audiovisual: <strong>${scormSum.scenesDone}/${scormSum.scenesTotal}</strong></span>
+            <span><i class="fas fa-pause-circle"></i> Pausas: <strong>${scormSum.passedCP}/${scormSum.totalCP}</strong></span>
+            <span><i class="fas fa-hand-pointer"></i> Mapa: <strong>${scormSum.visitedHS}/${scormSum.totalHS}</strong></span>
             <span><i class="fas fa-bolt"></i> Contrastes: <strong>${scormSum.hsCheckDone}/${scormSum.hsCheckTotal}</strong></span>
           </div>
         </div>
@@ -425,7 +484,7 @@
           <div class="mini-svg" style="${hasBadge ? '' : 'filter:grayscale(1);opacity:0.5;'}">${badge ? window.TO_BADGES.getBadgeSvg(badge.id) : ''}</div>
           <div class="mini-txt">
             <strong>${badge ? escapeHtml(badge.title) : 'Insignia'}</strong>
-            <span>${hasBadge ? 'Medalla obtenida' : (scormSum.readyForEval ? 'Evaluación MBE lista' : 'Completa SCORM primero')}</span>
+            <span>${hasBadge ? 'Insignia obtenida' : (scormSum.readyForEval ? 'Evaluación disponible' : 'Completa el recorrido')}</span>
           </div>
         </div>
       </header>
@@ -503,7 +562,7 @@
 
       <!-- TAB 2: MAPA INTERACTIVO Y MULTIMEDIA -->
       <section class="ova-panel" data-panel="2">
-        <h2>Cápsula audiovisual interactiva SCORM y diagrama en español</h2>
+        <h2>Recurso audiovisual y mapa interactivo</h2>
         <div id="scormVideoContainer_${mod.id}"></div>
         <div id="scormDiagramContainer_${mod.id}"></div>
 
@@ -626,9 +685,9 @@
         const s = window.TO_SCORM.getModuleScormSummary(m);
         if (strip) {
           strip.innerHTML = `
-            <span><i class="fas fa-headphones"></i> Escenas: <strong>${s.scenesDone}/${s.scenesTotal}</strong></span>
-            <span><i class="fas fa-pause-circle"></i> Pausas MBE: <strong>${s.passedCP}/${s.totalCP}</strong></span>
-            <span><i class="fas fa-hand-pointer"></i> Diagrama: <strong>${s.visitedHS}/${s.totalHS}</strong></span>
+            <span><i class="fas fa-play-circle"></i> Audiovisual: <strong>${s.scenesDone}/${s.scenesTotal}</strong></span>
+            <span><i class="fas fa-pause-circle"></i> Pausas: <strong>${s.passedCP}/${s.totalCP}</strong></span>
+            <span><i class="fas fa-hand-pointer"></i> Mapa: <strong>${s.visitedHS}/${s.totalHS}</strong></span>
             <span><i class="fas fa-bolt"></i> Contrastes: <strong>${s.hsCheckDone}/${s.hsCheckTotal}</strong></span>
           `;
         }
@@ -690,6 +749,7 @@
     refreshProgressUI,
     showDashboard,
     showModule,
-    showToast
+    showToast,
+    getCurrentTeacher
   };
 })();

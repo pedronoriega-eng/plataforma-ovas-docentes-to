@@ -175,16 +175,58 @@
     step();
   }
 
-  function showCelebration(badgeId, scorePct) {
+  let lastGeneratedPdf = null;
+
+  async function showCelebration(badgeId, scorePct) {
     const b = BADGE_DEFS.find(x => x.id === badgeId);
     const modal = document.getElementById('celebrationModal');
     if (!b || !modal) return;
+    const teacher = (window.TO_APP && typeof window.TO_APP.getCurrentTeacher === 'function')
+      ? window.TO_APP.getCurrentTeacher()
+      : { teacherName: 'Docente TO', teacherDoc: '', teacherEmail: '' };
+
     document.getElementById('celebrationSvg').innerHTML = getBadgeSvg(badgeId);
-    document.getElementById('celebrationTitle').textContent = `Medalla desbloqueada: ${b.title}`;
+    document.getElementById('celebrationTitle').textContent = `Insignia desbloqueada: ${b.title}`;
+
+    const metaEl = document.getElementById('celebrationTeacherMeta');
+    if (metaEl) {
+      metaEl.innerHTML = `
+        <strong>${teacher.teacherName}</strong><br>
+        <span>Doc. ${teacher.teacherDoc || 'No registrado'} · ${teacher.teacherEmail || 'Sin correo'}</span>
+      `;
+    }
+
     document.getElementById('celebrationDesc').textContent =
-      `Obtuviste ${scorePct}% en la evaluación MBE (${b.subtitle}). ${b.description}`;
+      `Obtuviste ${scorePct}% en la evaluación (${b.subtitle}). ${b.description}`;
+
+    const mailEl = document.getElementById('celebrationMailStatus');
+    const dlBtn = document.getElementById('celebrationDownloadPdf');
+
     modal.classList.add('show');
     launchConfetti();
+
+    if (window.TO_BADGE_PDF) {
+      if (mailEl) {
+        mailEl.className = 'celebration-mail-status pending';
+        mailEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generando tu insignia personalizada en PDF...';
+      }
+      try {
+        lastGeneratedPdf = await window.TO_BADGE_PDF.generateBadgePdf(b, teacher, scorePct);
+        if (dlBtn) {
+          dlBtn.onclick = () => window.TO_BADGE_PDF.triggerDownload(lastGeneratedPdf.pdfBlob, lastGeneratedPdf.fileName);
+        }
+        const mailRes = await window.TO_BADGE_PDF.sendBadgeEmail(b, teacher, scorePct, lastGeneratedPdf);
+        if (mailEl) {
+          mailEl.className = `celebration-mail-status ${mailRes.sent ? 'sent' : 'ready'}`;
+          mailEl.innerHTML = `<i class="fas ${mailRes.sent ? 'fa-paper-plane' : 'fa-file-pdf'}"></i> ${mailRes.message}`;
+        }
+      } catch (err) {
+        if (mailEl) {
+          mailEl.className = 'celebration-mail-status ready';
+          mailEl.textContent = 'Tu insignia quedó registrada en la vitrina.';
+        }
+      }
+    }
   }
 
   function awardBadge(badgeId, moduleId, scorePct, showModal = true) {

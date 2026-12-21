@@ -391,6 +391,7 @@
     let currentScene = 0;
     let playing = false;
     let muted = false;
+    let captionsOn = true;
     let activeCheckpoint = null;
     let audioEl = new Audio();
     audioEl.preload = 'metadata';
@@ -475,7 +476,7 @@
       const badge = container.querySelector('.scorm-cp-status');
       if (badge) {
         const allDone = passedCount === totalCP && watchedCount === scenes.length;
-        badge.textContent = `Escenas: ${watchedCount}/${scenes.length} · Pausas MBE: ${passedCount}/${totalCP}`;
+        badge.textContent = `Progreso: ${watchedCount}/${scenes.length} · Pausas: ${passedCount}/${totalCP}`;
         badge.className = 'scorm-cp-status ' + (allDone ? 'done' : '');
       }
 
@@ -551,7 +552,7 @@
       const letters = ['A', 'B', 'C', 'D'];
       overlay.innerHTML = `
         <div class="scorm-cp-card">
-          <div class="scorm-cp-kicker"><i class="fas fa-pause-circle"></i> Pausa MBE tipo ICFES · Analiza y responde para continuar</div>
+          <div class="scorm-cp-kicker"><i class="fas fa-pause-circle"></i> Pausa de análisis · Responde para continuar</div>
           ${cp.context ? `<div class="scorm-cp-context"><strong>Caso real:</strong> ${escapeHtml(cp.context)}</div>` : ''}
           <h4>${escapeHtml(cp.question)}</h4>
           <div class="scorm-cp-opts">
@@ -715,68 +716,60 @@
       if (wasPlaying) playCurrentScene();
     }
 
+    const cleanTitle = String(vid.title || '').replace(/^Cápsula SCORM:\s*/i, '');
     container.innerHTML = `
       <div class="scorm-player-box">
         <div class="media-head">
           <div>
-            <h4><i class="fas fa-film" style="color:var(--to-orange);margin-right:8px;"></i>${escapeHtml(vid.title)}</h4>
-            <div style="font-size:0.78rem;color:rgba(255,255,255,0.74);">Voz fluida en Español (Colombia) · Velocidad real 1.0x sin adelanto · Verificación SCORM</div>
+            <h4><i class="fas fa-play-circle" style="color:var(--to-orange);margin-right:8px;"></i>${escapeHtml(cleanTitle)}</h4>
+            <div style="font-size:0.78rem;color:rgba(255,255,255,0.74);">Recurso audiovisual interactivo · Reproducción continua</div>
           </div>
-          <span class="scorm-cp-status">Escenas: 0/${scenes.length} · Pausas MBE: 0/${totalCP}</span>
+          <span class="scorm-cp-status">Progreso: 0/${scenes.length} · Pausas: 0/${totalCP}</span>
         </div>
 
-        <div class="scorm-grid">
-          <div class="scorm-stage">
-            <img class="scorm-stage-img ken-burns" src="${escapeHtml(mod.coverImage || 'assets/illustrations/hero_docente_to.jpg')}" alt="${escapeHtml(vid.title)}">
-            <div class="scorm-stage-scrim"></div>
-            <div class="scorm-stage-hud">
-              <div class="scorm-hud-top">
-                <span class="scorm-stage-tag">Escena 1 de ${scenes.length}</span>
-                <div class="scorm-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-              </div>
-              <h5 class="scorm-stage-title"></h5>
-              <div class="scorm-stage-visual"></div>
+        <div class="scorm-stage full-cinema">
+          <img class="scorm-stage-img ken-burns" src="${escapeHtml(mod.coverImage || 'assets/illustrations/hero_docente_to.jpg')}" alt="${escapeHtml(cleanTitle)}">
+          <div class="scorm-stage-scrim"></div>
+          <div class="scorm-stage-hud">
+            <div class="scorm-hud-top">
+              <span class="scorm-stage-tag">Parte 1 de ${scenes.length}</span>
+              <div class="scorm-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
             </div>
-            <div class="scorm-stage-bottom">
-              <div class="scorm-captions" aria-live="polite"></div>
+            <h5 class="scorm-stage-title"></h5>
+            <div class="scorm-stage-visual"></div>
+          </div>
+
+          <div class="scorm-stage-bottom">
+            <div class="scorm-captions cc-visible" aria-live="polite"></div>
+
+            <div class="scorm-cinema-controls">
               <div class="scorm-audio-bar-wrap">
-                <div class="scorm-audio-track" title="Barra de avance en tiempo real (sin adelanto)">
+                <div class="scorm-audio-track" title="Avance en tiempo real">
                   <div class="scorm-audio-fill"></div>
                 </div>
                 <span class="scorm-audio-time">00:00 / 00:00</span>
               </div>
+
+              <div class="scorm-controls-row">
+                <div class="scorm-controls-left">
+                  <button type="button" class="btn-media scorm-play-btn"><i class="fas fa-play"></i> Reproducir</button>
+                  <button type="button" class="btn-media secondary scorm-mute-btn" title="Silenciar o activar audio"><i class="fas fa-volume-up"></i> Audio</button>
+                  <button type="button" class="btn-media secondary scorm-cc-btn active" title="Mostrar u ocultar subtítulos (Closed Captions)"><i class="fas fa-closed-captioning"></i> CC</button>
+                </div>
+                <div class="scorm-timeline-bar compact" aria-label="Progreso por partes">
+                  ${scenes.map((s, i) => {
+                    const cp = checkpoints.find(c => c.afterScene === i);
+                    return `
+                      <button type="button" class="scorm-step-dot ${i === 0 ? 'active' : ''}" data-go="${i}" title="Parte ${i + 1}: ${escapeHtml(s.title)}">${i + 1}</button>
+                      ${cp ? `<button type="button" class="scorm-cp-marker" data-cpid="${cp.id}" title="Pausa de análisis"><i class="fas fa-question"></i></button>` : ''}
+                    `;
+                  }).join('')}
+                </div>
+              </div>
             </div>
-            <div class="scorm-cp-overlay"></div>
           </div>
 
-          <div class="scorm-sidebar-scenes">
-            <div class="scorm-toolbar">
-              <button type="button" class="btn-media scorm-play-btn"><i class="fas fa-play"></i> Reproducir cápsula</button>
-              <button type="button" class="btn-media secondary scorm-mute-btn" title="Silenciar o activar audio"><i class="fas fa-volume-up"></i> Audio es-CO</button>
-              <span class="scorm-lock-badge" title="Velocidad bloqueada a 1.0x para asegurar verificación real"><i class="fas fa-shield-alt"></i> 1.0x Real</span>
-            </div>
-            <div class="scorm-timeline-bar" aria-label="Línea de tiempo con bloqueo anti-salto">
-              ${scenes.map((s, i) => {
-                const cp = checkpoints.find(c => c.afterScene === i);
-                return `
-                  <button type="button" class="scorm-step-dot ${i === 0 ? 'active' : ''}" data-go="${i}" title="Escena ${i + 1}: ${escapeHtml(s.title)}">${i + 1}</button>
-                  ${cp ? `<button type="button" class="scorm-cp-marker" data-cpid="${cp.id}" title="Pausa MBE obligatoria"><i class="fas fa-question"></i></button>` : ''}
-                `;
-              }).join('')}
-            </div>
-            <div class="scorm-scenes-list">
-              ${scenes.map((sc, i) => {
-                const cp = checkpoints.find(c => c.afterScene === i);
-                return `
-                  <div class="scene-card ${i === 0 ? 'active' : ''}" data-go="${i}">
-                    <div class="sc-time">${escapeHtml(sc.time)} · ${escapeHtml(sc.title)}</div>
-                    <p>${escapeHtml(sc.narration)}</p>
-                  </div>
-                  ${cp ? `<div class="scorm-cp-pill" data-open-cp="${cp.id}"><i class="fas fa-lock"></i> Pausa MBE bloqueada · Escucha primero la escena</div>` : ''}
-                `;
-              }).join('')}
-            </div>
-          </div>
+          <div class="scorm-cp-overlay"></div>
         </div>
       </div>
     `;
@@ -790,7 +783,15 @@
     muteBtn.addEventListener('click', () => {
       muted = !muted;
       audioEl.muted = muted;
-      muteBtn.innerHTML = muted ? '<i class="fas fa-volume-mute"></i> Silenciado' : '<i class="fas fa-volume-up"></i> Audio es-CO';
+      muteBtn.innerHTML = muted ? '<i class="fas fa-volume-mute"></i> Silencio' : '<i class="fas fa-volume-up"></i> Audio';
+    });
+
+    const ccBtn = container.querySelector('.scorm-cc-btn');
+    const ccBox = container.querySelector('.scorm-captions');
+    ccBtn.addEventListener('click', () => {
+      captionsOn = !captionsOn;
+      ccBtn.classList.toggle('active', captionsOn);
+      if (ccBox) ccBox.classList.toggle('cc-hidden', !captionsOn);
     });
 
     container.querySelectorAll('[data-go]').forEach(el => {
@@ -826,12 +827,17 @@
     const totalChecks = spots.filter(s => s.check).length;
     const letters = ['A', 'B', 'C', 'D'];
 
+    const cleanDiagTitle = String(diag.title || '')
+      .replace(/^Diagrama interactivo:\s*/i, '')
+      .replace(/\s*\(100\s*%\s*en\s*Espa[nñ]ol\)/gi, '')
+      .replace(/\s*en\s*Espa[nñ]ol/gi, '');
+
     container.innerHTML = `
       <div class="scorm-hotspot-box">
         <div class="scorm-hs-header">
           <div>
-            <h4><i class="fas fa-hand-pointer" style="color:var(--to-orange);margin-right:8px;"></i>${escapeHtml(diag.title)}</h4>
-            <p style="font-size:0.84rem;color:var(--to-muted);">${escapeHtml(diag.instructions || 'Haz clic en cada punto numerado del diagrama para explorar y contrastar tu conocimiento.')}</p>
+            <h4><i class="fas fa-hand-pointer" style="color:var(--to-orange);margin-right:8px;"></i>${escapeHtml(cleanDiagTitle)}</h4>
+            <p style="font-size:0.84rem;color:var(--to-muted);">Selecciona cada punto numerado del mapa para explorar y validar tu comprensión.</p>
           </div>
           <span class="mbe-chip" id="hsProgress_${mod.id}">Explorados: ${st.hotspotsVisited.length}/${spots.length}</span>
         </div>
@@ -890,7 +896,7 @@
         checkHtml = `
           <div class="hs-check-card">
             <div style="font-size:0.78rem;font-weight:800;color:var(--to-orange-deep);text-transform:uppercase;margin-bottom:6px;">
-              <i class="fas fa-bolt"></i> Caso de contraste MBE sobre el diagrama ${alreadyPassed ? '· Superado' : '· Requisito para evaluación'}
+              <i class="fas fa-bolt"></i> Contraste de comprensión ${alreadyPassed ? '· Superado' : '· Requisito para evaluación'}
             </div>
             ${sp.check.context ? `<div class="scorm-cp-context"><strong>Situación:</strong> ${escapeHtml(sp.check.context)}</div>` : ''}
             <p style="font-weight:700;margin-bottom:10px;color:var(--to-charcoal);">${escapeHtml(sp.check.question)}</p>
