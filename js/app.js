@@ -58,6 +58,32 @@
     }
   }
 
+  function saveTeacherDirectory(profile) {
+    try {
+      const dir = JSON.parse(localStorage.getItem('to_ova_teachers_v1') || '{}');
+      const docKey = String(profile.teacherDoc || '').replace(/[^a-zA-Z0-9_-]/g, '');
+      if (docKey) {
+        dir[docKey] = {
+          teacherName: profile.teacherName,
+          teacherDoc: profile.teacherDoc,
+          teacherEmail: profile.teacherEmail,
+          lastSeen: new Date().toISOString()
+        };
+        localStorage.setItem('to_ova_teachers_v1', JSON.stringify(dir));
+      }
+    } catch (e) { /* ignore */ }
+  }
+
+  function lookupTeacherByDoc(docVal) {
+    try {
+      const dir = JSON.parse(localStorage.getItem('to_ova_teachers_v1') || '{}');
+      const docKey = String(docVal || '').replace(/[^a-zA-Z0-9_-]/g, '');
+      return docKey && dir[docKey] ? dir[docKey] : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   function saveSession(profile) {
     const obj = {
       authenticated: true,
@@ -67,6 +93,7 @@
       enteredAt: new Date().toISOString()
     };
     try { sessionStorage.setItem(SESSION_STORAGE, JSON.stringify(obj)); } catch (e) { /* ignore */ }
+    saveTeacherDirectory(obj);
     return obj;
   }
 
@@ -143,6 +170,20 @@
         pwdInput.focus();
       }
     });
+
+    // Autocompletar si el docente ya había ingresado antes con ese documento
+    const docField = document.getElementById('regDocNumber');
+    if (docField) {
+      docField.addEventListener('blur', () => {
+        const found = lookupTeacherByDoc(docField.value);
+        if (found) {
+          const nf = document.getElementById('regFullName');
+          const ef = document.getElementById('regEmail');
+          if (nf && !nf.value.trim()) nf.value = found.teacherName || '';
+          if (ef && !ef.value.trim()) ef.value = found.teacherEmail || '';
+        }
+      });
+    }
 
     // Paso 2: Registro obligatorio (Nombre completo, Documento, Correo institucional)
     profileForm.addEventListener('submit', (e) => {

@@ -84,11 +84,22 @@
     }
   ];
 
-  const STORAGE_KEY = 'to_ova_progress_v1';
+  function getTeacherProgressKey() {
+    let doc = 'anon';
+    try {
+      const raw = sessionStorage.getItem('to_ova_session_v2');
+      if (raw) {
+        const s = JSON.parse(raw);
+        if (s && s.teacherDoc) doc = String(s.teacherDoc).replace(/[^a-zA-Z0-9_-]/g, '');
+      }
+    } catch (e) { /* ignore */ }
+    return `to_ova_progress_v2_${doc}`;
+  }
 
   function loadProgress() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const key = getTeacherProgressKey();
+      const raw = localStorage.getItem(key);
       if (raw) {
         const parsed = JSON.parse(raw);
         return {
@@ -97,13 +108,26 @@
           visitedModules: Array.isArray(parsed.visitedModules) ? parsed.visitedModules : []
         };
       }
+      // Migración única si existía progreso previo en to_ova_progress_v1
+      const legacy = localStorage.getItem('to_ova_progress_v1');
+      if (legacy && key !== 'to_ova_progress_v2_anon') {
+        const parsed = JSON.parse(legacy);
+        const migrated = {
+          earnedBadges: Array.isArray(parsed.earnedBadges) ? parsed.earnedBadges : [],
+          scores: parsed.scores && typeof parsed.scores === 'object' ? parsed.scores : {},
+          visitedModules: Array.isArray(parsed.visitedModules) ? parsed.visitedModules : []
+        };
+        localStorage.setItem(key, JSON.stringify(migrated));
+        localStorage.removeItem('to_ova_progress_v1');
+        return migrated;
+      }
     } catch (e) { /* storage disabled fallback */ }
     return { earnedBadges: [], scores: {}, visitedModules: [] };
   }
 
   function saveProgress(state) {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(getTeacherProgressKey(), JSON.stringify(state));
     } catch (e) { /* ignore quota errors */ }
   }
 
