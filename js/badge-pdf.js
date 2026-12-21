@@ -7,9 +7,8 @@
    ============================================================================ */
 
 (function () {
-  // Pega aquí la URL del Web App de Google Apps Script desplegado en pedro.noriega@gmail.com
-  // (ver scripts/gmail_apps_script.gs). Mientras esté vacío, permite descarga directa del PDF.
-  const GMAIL_WEBAPP_URL = '';
+  // URL oficial del Web App de Google Apps Script desplegado en pedro.noriega@gmail.com
+  const GMAIL_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyYl_pUZ6MyXXD_OthpKgfOFoJd1CmJOZfNU7Ge2nv2LZCswNUw4naLGrvJO_hkcIKOYQ/exec';
   const SENDER_EMAIL = 'pedro.noriega@gmail.com';
 
   function base64ToBytes(b64) {
